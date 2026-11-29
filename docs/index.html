@@ -362,7 +362,7 @@ function dexFilters(){
 function pageBuild(){return `<div class="ph"><div><h1>${L().buildH}</h1><p>${L().buildP}</p></div></div>`+dexFilters()}
 function fillDex(){
   const q=$("#dq").value.trim().toLowerCase(),t=$("#dt").value,y=$("#dy").value,r=$("#dr").value;
-  const key=a=>({name:full(a),tier:"SABCDUN".indexOf(a.tier)*1000-a.st.reduce((x,z)=>x+z,0),types:a.types[0],ab:a.q[0]?qn(a.q[0]):"",tot:a.st.reduce((x,z)=>x+z,0),sp:a.sp,img:full(a),...Object.fromEntries(a.st.map((v,i)=>["s"+i,v]))}[dexSort.k]);
+  const key=a=>({name:full(a),tier:"USABCDN".indexOf(a.tier)*10000-(a.st.reduce((x,z)=>x+z,0)+a.sp*40),types:a.types[0],ab:a.q[0]?qn(a.q[0]):"",tot:a.st.reduce((x,z)=>x+z,0),sp:a.sp,img:full(a),...Object.fromEntries(a.st.map((v,i)=>["s"+i,v]))}[dexSort.k]);
   const rows=D.animon.filter(a=>{const hay=(full(a)+" "+a.name+" "+a.q.map(x=>x.n+" "+x.ne).join(" ")+" "+a.sets.map(s=>s.mv.map(m=>m+" "+(D.moves[m]?.ne||"")).join(" ")+" "+s.ab+" "+s.abe+" "+s.it+" "+s.ite+" "+s.role).join(" ")).toLowerCase();
     return (!q||hay.includes(q))&&(!t||a.tier===t)&&(!y||a.types.includes(y))&&(!r||a.sets.some(s=>MACRO[s.role]===r))})
     .sort((a,b)=>{const x=key(a),z=key(b);return (typeof x==="number"?x-z:String(x).localeCompare(z))*dexSort.d});
