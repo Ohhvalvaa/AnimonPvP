@@ -448,11 +448,11 @@ function tfGet(){return Object.assign({},TF0,ls("apvp-tf")||{})}
 function teamsFilterHTML(){const f=tfGet();
   const styles=[...new Set(D.teams.map(t=>t.style))].sort();
   const sel=(id,lab,opts,v)=>`<label for="${id}">${lab}<select id="${id}" data-tf="${id.slice(2)}">${opts.map(([k,l])=>`<option value="${esc(k)}"${k===v?" selected":""}>${esc(l)}</option>`).join("")}</select></label>`;
-  const names=[...new Set(D.animon.map(a=>a.name))].sort();
+  
   return `<div class="ctrl tfbar">
    ${sel("tfcat",T2("Formato","Format"),[["",L().all],...CATS.map(c=>[c,CATN[LANG][c]])],f.cat)}
    ${sel("tfstyle",T2("Stile","Style"),[["",L().all],...styles.map(x=>[x,EN()?(STYLE_EN[x]||x):x])],f.style)}
-   <label for="tfmon">${T2("Con l'animon","With Animon")}<input id="tfmon" data-tf="mon" type="search" list="tfmonl" value="${esc(f.mon)}" placeholder="${T2("Nome…","Name…")}" autocomplete="off"><datalist id="tfmonl">${names.map(n=>`<option value="${esc(n)}">`).join("")}</datalist></label>
+   <label for="tfmon">${L().search}<input id="tfmon" data-tf="mon" type="search" value="${esc(f.mon)}" placeholder="${T2("Nome dell'animon…","Animon name…")}" autocomplete="off"></label>
    ${sel("tfcov",T2("Copre il tipo","Covers type"),[["",L().all],...TYPES.map(t=>[t,tn(t)])],f.cov)}
    ${sel("tfweak",L().sharedW,[["",L().all],["0",T2("Nessuna","None")],["1",T2("Al massimo 1","At most 1")]],f.weak)}
    ${sel("tfattr",T2("Sincronia","Synchronicity"),[["",L().all],...Object.keys(TR).map(x=>[x,x])],f.attr)}
