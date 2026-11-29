@@ -215,6 +215,12 @@ details.fmt>.teams{padding:0 14px 14px}
 #tbtext{min-height:180px}
 @media (max-width:980px){.tbwrap{grid-template-columns:1fr}.tbside{position:static}}
 @media (max-width:440px){.s6grid{grid-template-columns:1fr}}
+.sybadge{font-size:.66rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;border-radius:2px;padding:1px 6px;color:#fff;background:#8a4fd0;vertical-align:middle}
+.trl{font-size:.84rem;color:var(--muted);margin:6px 0 0}
+.trl b{color:var(--ink)}
+.syl{border-left:3px solid #8a4fd0;padding:8px 12px;background:rgba(138,79,208,.07);font-size:.9rem;margin:0 0 14px}
+.trt td,.trt th{vertical-align:top}
+.trmons{display:flex;flex-wrap:wrap;gap:4px}.trmons a img{width:34px;height:34px;object-fit:contain}
 .xv{display:block;font-family:var(--mono);font-size:.74rem;color:var(--teal);margin-top:2px}
 </style>
 </head>
@@ -244,6 +250,15 @@ const MACROS=["DPS","Support","Tank","Healer"];
 const CATS=["leg4","leg2","leg1","starter","nfe","std"];
 const CATN={it:{leg4:"Solo leggendari",leg2:"Due leggendari",leg1:"Un leggendario",starter:"Un solo starter",nfe:"Solo non evoluti",std:"Standard (senza leggendari)"},en:{leg4:"Legendaries only",leg2:"Two legendaries",leg1:"One legendary",starter:"One starter",nfe:"Unevolved only",std:"Standard (no legendaries)"}};
 const MCOL={DPS:"#d2452b",Support:"#2f7fd0",Tank:"#7a6a52",Healer:"#2c9a6a"};
+const TR={
+ Felicis:{it:"Dopo l'attacco cura ogni alleato in campo del 10% dei suoi PV massimi.",en:"After the attack it heals every ally on the field by 10% of their max HP.",syit:"20% dei PV massimi",syen:"20% of max HP",crit:"+15% (25%, con Sincronia 35%)",cren:"+15% (25%, with Synchronicity 35%)",use:["Sui Support e sui Tank che attaccano spesso: ogni colpo cura tutta la squadra.","On Supports and Tanks that attack often: every hit heals the whole team."]},
+ Mestus:{it:"Danno extra pari al 10% dei PV massimi del bersaglio (sui boss con più barre, di una barra).",en:"Extra damage equal to 10% of the target's max HP (on multi-bar bosses, of one bar).",syit:"20% dei PV massimi",syen:"20% of max HP",crit:"+5% (15%, con Sincronia 25%)",cren:"+5% (15%, with Synchronicity 25%)",use:["Ottimo contro i Tank e chi ha tanti PV: il danno extra non guarda le difese.","Great against Tanks and bulky targets: the extra damage ignores defences."]},
+ Furor:{it:"Il danno della mossa è moltiplicato per 1,31.",en:"The move's damage is multiplied by 1.31.",syit:"×1,6",syen:"×1.6",crit:"+0,15 (×1,46, con Sincronia ×1,75)",cren:"+0.15 (×1.46, with Synchronicity ×1.75)",use:["Sulla mossa più forte per chiudere un KO o rompere un muro.","On the strongest move to secure a KO or break a wall."]},
+ Horrens:{it:"Se il colpo, contato come superefficace (×1,5), manderebbe KO il bersaglio, diventa superefficace anche se lui resiste.",en:"If the hit, counted as super effective (×1.5), would KO the target, it becomes super effective even if the target resists.",syit:"vale anche se al KO manca fino all'8% dei PV massimi",syen:"also works when the KO is up to 8% of max HP short",crit:"+8% di margine (16%) solo con la Sincronia",cren:"+8% margin (16%) only with Synchronicity",use:["Per finire chi è sotto metà vita e resiste ai tuoi colpi.","To finish targets under half HP that resist your hits."]},
+ Sereum:{it:"+33,3 punti di probabilità di critico (la base è 8,7%). Un critico su una debolezza dà l'Azione TP.",en:"+33.3 points of crit chance (base is 8.7%). A crit on a weakness gives the TP Action.",syit:"+43,3 punti, e gli attacchi col Tratto danno anche un'Azione TP in più",syen:"+43.3 points, and Trait attacks also give an extra TP Action",crit:"+16,7 punti",cren:"+16.7 points",use:["Sulle mosse che colpiscono una debolezza: il critico vale l'Azione TP.","On moves that hit a weakness: the crit gives the TP Action."]}};
+const trTxt=at=>TR[at]?(EN()?TR[at].en:TR[at].it):"";
+const SYK=["ATT","DIF","ATS","DIS","AGI"];
+const syBadge=()=>`<span class="sybadge" title="${T2("Usa la Sincronia su questo animon","Use Synchronicity on this Animon")}">${T2("Sincronia","Synchro")}</span>`;
 const mb=s=>`<span class="role" style="background:${MCOL[MACRO[s.role]]}">${MACRO[s.role]}</span>`;
 const I18N={
  it:{nav:["Tier list","Build","Squadre","Team Builder","Database"],stats:["PV","ATT","DIF","ATS","DIS","AGI"],
@@ -267,8 +282,8 @@ const I18N={
   rules:"Strumenti e regole",dup:"Strumenti doppi: ",nodup:"Nessuno strumento doppio",rep:"Specie ripetuta",legs:n=>n+" leggendari (Uber)",nolegs:"Nessun leggendario",
   offcov:"Copertura offensiva",notcov:"Tipi non coperti: ",allcov:"Tutti i tipi coperti",weakT:"Debolezze",weakCol:"Deboli",nShared:"Nessuna debolezza condivisa da 2 o più membri",
   sharedTxt:(t,w,r)=>`${t}: ${w} deboli${r?`, ${r} resiste`:""}`,W:"D",R:"R",
-  dbH:"Database",dbP:"Dati presi dal gioco: statistiche, mosse con versioni + ed EX, abilità con i valori esatti del codice e strumenti tenibili.",
-  dbTabs:["Animon","Mosse","Abilità","Strumenti"],cat:"Categoria",allF:"Tutte",cost:"Costo SP",moveCol:"Mossa",catCol:"Cat.",pow:"Pot.",acc:"Prec.",target:"Bersaglio",effect:"Effetto",
+  dbH:"Database",dbP:"Dati presi dal gioco: statistiche, mosse con versioni + ed EX, abilità con i valori esatti del codice, strumenti tenibili, Tratti e Sincronia.",
+  dbTabs:["Animon","Mosse","Abilità","Strumenti","Tratti e Sincronia"],cat:"Categoria",allF:"Tutte",cost:"Costo SP",moveCol:"Mossa",catCol:"Cat.",pow:"Pot.",acc:"Prec.",target:"Bersaglio",effect:"Effetto",
   moves:n=>n+" mosse",who:"Chi la ha",exact:"Valore esatto",usedIn:"Usato in",setsN:n=>n+" set",loadErr:"Non riesco a caricare i dati. Ricarica la pagina.",title:"AnimonPvP"},
  en:{nav:["Tier list","Builds","Teams","Team Builder","Database"],stats:["HP","ATK","DEF","SPA","SPD","AGI"],
   tierNames:{S:"S",A:"A",B:"B",C:"C",D:"D",U:"Uber",N:"NFE"},tierSub:{S:"Top",A:"Strong",B:"Viable",C:"Niche",D:"Weak",U:"Uber",N:"Unevolved"},
@@ -291,8 +306,8 @@ const I18N={
   rules:"Items and rules",dup:"Duplicate items: ",nodup:"No duplicate items",rep:"Repeated species",legs:n=>n+" legendaries (Uber)",nolegs:"No legendaries",
   offcov:"Offensive coverage",notcov:"Types not covered: ",allcov:"Every type covered",weakT:"Weaknesses",weakCol:"Weak",nShared:"No weakness shared by 2 or more members",
   sharedTxt:(t,w,r)=>`${t}: ${w} weak${r?`, ${r} resist`:""}`,W:"W",R:"R",
-  dbH:"Database",dbP:"Data from the game: stats, moves with + and EX versions, abilities with exact values from the code, and held items.",
-  dbTabs:["Animon","Moves","Abilities","Items"],cat:"Category",allF:"All",cost:"SP cost",moveCol:"Move",catCol:"Cat.",pow:"Pow.",acc:"Acc.",target:"Target",effect:"Effect",
+  dbH:"Database",dbP:"Data from the game: stats, moves with + and EX versions, abilities with exact values from the code, held items, Traits and Synchronicity.",
+  dbTabs:["Animon","Moves","Abilities","Items","Traits and Synchronicity"],cat:"Category",allF:"All",cost:"SP cost",moveCol:"Move",catCol:"Cat.",pow:"Pow.",acc:"Acc.",target:"Target",effect:"Effect",
   moves:n=>n+" moves",who:"Who has it",exact:"Exact value",usedIn:"Used in",setsN:n=>n+" sets",loadErr:"Could not load the data. Reload the page.",title:"AnimonPvP"}};
 let LANG=(()=>{try{return localStorage.getItem("apvp-lang")||((navigator.language||"").startsWith("it")?"it":"en")}catch(e){return "it"}})();
 const L=()=>I18N[LANG];
@@ -372,7 +387,7 @@ function setHTML(a,s,i,ovIt,note,mi){
 ${s.mv.map(m=>`<span class="mvl" data-mv="${esc(m)}" role="button" tabindex="0">- ${esc(mvn(m))}</span>`).join("\n")}</pre>
   <div class="mvtab"><table>${rows}</table></div></div>
   <div class="mvdesc" hidden></div>
-  ${note?`<p class="settxt" style="color:var(--teal)"><b>${esc(note)}</b></p>`:""}<p class="settxt"><b>${esc(itn(itx))}:</b> ${esc(itd(itx))} ${esc(sTxt(s))}</p></div>`}
+  ${note?`<p class="settxt" style="color:var(--teal)"><b>${esc(note)}</b></p>`:""}<p class="settxt"><b>${esc(itn(itx))}:</b> ${esc(itd(itx))} ${esc(sTxt(s))}</p>${TR[a.attr]?`<p class="trl"><b>${T2("Tratto","Trait")} ${esc(a.attr)}</b> (+1 SP): ${esc(trTxt(a.attr))} ${esc(TR[a.attr].use[EN()?1:0])}</p>`:""}</div>`}
 function miniLinks(list){return list.length?`<div class="minis">${list.map(x=>{const b=BYID[x.id];return b?`<a class="mini" href="#a-${b.id}">${pic(b)}<span><b>${esc(full(b))}</b><small>${x.why.map(tn).join(", ")}</small></span></a>`:""}).join("")}</div>`:`<p class="overview" style="color:var(--muted)">${L().none}</p>`}
 function overview(a){
   const tot=a.st.reduce((x,y)=>x+y,0);
@@ -389,6 +404,7 @@ function pageAnimon(id){
   return `<div class="panel"><div class="ahead">${pic(a)}<div><h1>${esc(a.name)}${fm(a)?`<em>${esc(fm(a))}</em>`:""}</h1><div class="meta">${a.types.map((t,i)=>ty(t,i>0)).join("")}<span class="attr">${esc(a.attr)}</span><span title="SP">SP ${pips(a.sp)}</span><span style="color:var(--muted);font-size:.85rem">${esc(EN()?a.ruoloe:a.ruolo)}</span></div></div><div class="tbbox">${tb(a.tier)}</div></div></div>
   <div class="cols"><div class="side">
    <div class="panel"><div class="bar">${L().base}</div><div class="pad"><div class="stats">${a.st.map((v,i)=>`<div class="st"><span>${L().stats[i]}</span><span>${v}</span><span class="tr"><i style="width:${Math.min(100,v/170*100)}%;background:${stcol(v)}"></i></span></div>`).join("")}</div><div style="font-family:var(--mono);font-size:.78rem;color:var(--muted);margin-top:6px">${L().total} ${tot}</div></div></div>
+   <div class="panel"><div class="bar">${T2("Con la Sincronia","With Synchronicity")}</div><div class="pad" style="font-size:.86rem"><div class="stats">${SYK.map(k=>`<div class="st"><span>${stl(k)}</span><span>+${a.sy[k]}%</span><span class="tr"><i style="width:${Math.min(100,a.sy[k]/50*100)}%;background:#8a4fd0"></i></span></div>`).join("")}</div>${TR[a.attr]?`<p class="trl"><b>${T2("Tratto","Trait")} ${esc(a.attr)}:</b> ${esc(EN()?TR[a.attr].syen:TR[a.attr].syit)}</p>`:""}<p class="trl"><a href="#database" data-gotr>${T2("Come funziona","How it works")}</a></p></div></div>
    <div class="panel"><div class="bar">${L().abil}</div><div class="pad" style="display:grid;gap:8px;font-size:.86rem">${a.q.map(q=>`<div><b>${esc(qn(q))}</b>${q.h?`<span class="hidtag">${L().hidden}</span>`:""}<br><span style="color:var(--muted)">${esc(qd(q))}</span>${qx(q)?`<span class="xv">${esc(qx(q))}</span>`:""}</div>`).join("")||"—"}</div></div>
    <div class="panel"><div class="bar">${L().aff}</div><div class="pad aff">${aff("W",L().weak)}${aff("R",L().res)}${aff("I",L().imm)}${aff("X",L().refl)}</div></div>
   </div><div>
@@ -404,6 +420,7 @@ function pageAnimon(id){
 }
 function bindAnimon(id){
   const a=BYID[id];if(!a)return;
+  const g=document.querySelector("[data-gotr]");if(g)g.addEventListener("click",()=>{dbTab="tratti"});
   const showMv=mv=>{const box=mv.closest(".set").querySelector(".mvdesc");box.hidden=false;box.innerHTML=`<b>${esc(mvn(mv.dataset.mv))}</b>: ${esc(mvd(mv.dataset.mv))}`};
   $("#app").addEventListener("click",e=>{
     const mv=e.target.closest(".mvl");if(mv){showMv(mv);return}
@@ -420,13 +437,13 @@ function copy(text,btn){const done=()=>{const o=btn.textContent;btn.textContent=
 function teamName(t){const star=t.m.map(m=>BYID[m[0]]).find(a=>a&&(a.name+(a.form?" "+a.form:""))===t.star);return `${EN()?(STYLE_EN[t.style]||t.style):t.style} · ${star?full(star):t.star}`}
 function teamCard(t,i){
   return `<div class="team"><h3><a href="#t-${i}" style="color:inherit">${esc(teamName(t))}</a>${t.leg?'<span class="tb" style="background:var(--u);font-size:.7rem">Uber</span>':""}</h3>
-  <div class="tmem">${t.m.map(([id,si],k)=>{const a=BYID[id];const s=a.sets[si];return `<a href="#t-${i}" title="${esc(full(a))}: ${esc(sT(s))}">${pic(a)}<b>${esc(a.name)}</b>${mb(s)}<span style="color:var(--muted)">${esc(itn(t.items[k]))}</span></a>`}).join("")}</div>
+  <div class="tmem">${t.m.map(([id,si],k)=>{const a=BYID[id];const s=a.sets[si];return `<a href="#t-${i}" title="${esc(full(a))}: ${esc(sT(s))}">${pic(a)}<b>${esc(a.name)}</b>${mb(s)}${k===t.sy?syBadge():""}<span style="color:var(--muted)">${esc(itn(t.items[k]))}</span></a>`}).join("")}</div>
   <div class="tinfo"><div style="color:var(--ink)">${esc(EN()?t.whye:t.why)}</div><div><span class="lab">${L().spTurn}</span> <b>${t.sp}</b></div><div><span class="lab">${L().coverage}</span> ${t.cov.map(x=>ty(x)).join(" ")}</div>
   <div><span class="lab">${L().sharedW}</span> ${Object.keys(t.weak).length?Object.entries(t.weak).map(([k,v])=>ty(k)+` <small>x${v}</small>`).join(" "):`<span class='ok'>${L().noneW}</span>`}</div>
   <div style="display:flex;gap:6px;flex-wrap:wrap"><a class="btn" href="#t-${i}" style="padding:3px 10px;font-size:.8rem;text-decoration:none">${L().openTeam}</a><button class="btn ghost" data-open="${i}" style="padding:3px 10px;font-size:.8rem">${L().openTB}</button></div></div></div>`}
 function pageTeams(){
   const open=ls("apvp-open")||{};
-  return `<div class="ph"><div><h1>${L().teamsH}</h1><p>${L().teamsP}</p></div></div>
+  return `<div class="ph"><div><h1>${L().teamsH}</h1><p>${L().teamsP.replace("275",D.teams.length)} ${T2("Per ogni squadra è indicato chi deve usare la Sincronia (una sola volta per lotta).","Each team shows who should use Synchronicity (once per battle).")}</p></div></div>
   ${CATS.map(c=>{const list=D.teams.map((t,i)=>[t,i]).filter(([t])=>t.cat===c);return `<details class="fmt" data-cat="${c}"${open[c]?" open":""}><summary><span>${esc(CATN[LANG][c])}</span><small>${L().nTeams(list.length)}</small></summary><div class="teams">${list.map(([t,i])=>teamCard(t,i)).join("")}</div></details>`}).join("")}`}
 function bindTeams(){document.querySelectorAll("details.fmt").forEach(d=>d.addEventListener("toggle",()=>{const o=ls("apvp-open")||{};o[d.dataset.cat]=d.open;ls("apvp-open",o)}))}
 function pageTeam(i){
@@ -434,7 +451,8 @@ function pageTeam(i){
   const notes=EN()?t.inotee:t.inote;
   return `<div class="ph"><div><p style="margin:0"><a href="#squadre">${L().teamsH}</a> · ${esc(CATN[LANG][t.cat])}</p><h1>${esc(teamName(t))}</h1><p>${esc(EN()?t.whye:t.why)}</p></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost" id="tcopy">${L().copyTeam}</button><button class="btn" data-open="${i}">${L().openTB}</button></div></div>
   <div class="panel pad" style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-bottom:14px"><div><span class="lab">${L().spTurn}</span> <b class="big" style="font-size:1.2rem">${t.sp}</b></div><div><span class="lab">${L().coverage}</span> ${t.cov.map(x=>ty(x)).join(" ")}</div><div><span class="lab">${L().sharedW}</span> ${Object.keys(t.weak).length?Object.entries(t.weak).map(([k,v])=>ty(k)+` <small>x${v}</small>`).join(" "):`<span class="ok">${L().noneW}</span>`}</div></div>
-  ${t.m.map(([id,si],k)=>{const a=BYID[id];return `<div class="sec"><h2 style="display:flex;align-items:center;gap:10px"><a href="#a-${a.id}" style="display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none">${pic(a)}${esc(full(a))}</a> ${tb(a.tier)}</h2>${setHTML(a,a.sets[si],si,t.items[k],notes[k],k)}</div>`}).join("")}`}
+  ${t.syw?`<p class="syl">${esc(EN()?t.sywe:t.syw)}</p>`:""}
+  ${t.m.map(([id,si],k)=>{const a=BYID[id];return `<div class="sec"><h2 style="display:flex;align-items:center;gap:10px"><a href="#a-${a.id}" style="display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none">${pic(a)}${esc(full(a))}</a> ${tb(a.tier)} <span class="attr">${esc(a.attr)}</span>${k===t.sy?syBadge():""}</h2>${setHTML(a,a.sets[si],si,t.items[k],notes[k],k)}</div>`}).join("")}`}
 function bindTeam(i){const t=D.teams[i];if(!t)return;
   const b=$("#tcopy");if(b)b.addEventListener("click",()=>copy(t.m.map(([id,si],k)=>pasteText(BYID[id],BYID[id].sets[si],t.items[k])).join("\n\n"),b));
   $("#app").addEventListener("click",e=>{const mv=e.target.closest(".mvl");if(mv){const box=mv.closest(".set").querySelector(".mvdesc");box.hidden=false;box.innerHTML=`<b>${esc(mvn(mv.dataset.mv))}</b>: ${esc(mvd(mv.dataset.mv))}`}})}
@@ -495,6 +513,13 @@ function parseTeam(txt){const out=[];const errs=[];
         else if(/punti|points/.test(k)){v.split("/").forEach(p=>{const mm=p.trim().match(/^(\d+)\s+(\S+)/);if(mm&&lab[mm[2].toLowerCase()])sl.pts[lab[mm[2].toLowerCase()]]=Math.min(186,+mm[1])})}}}
     while(mv.length<5)mv.push("");sl.mv=mv;out.push(sl)}
   return{out,errs}}
+function synPick(field){const W={Furor:22,Mestus:16,Sereum:12,Felicis:9,Horrens:6};let best=null;
+  for(const x of field){if(x.sl.role!=="DPS"||x.sl.ab==="Dono d'uscita")continue;const ms=x.sl.mv.map(mi).filter(Boolean);
+    const o=ms.filter(m=>m.c==="Fisico").length>ms.filter(m=>m.c==="Speciale").length?"ATT":"ATS";
+    const v=x.a.sy[o]+0.5*x.a.sy.AGI+(W[x.a.attr]||0)+(x.sl.it==="Cromacarta"?6:0);if(!best||v>best.v)best={v,a:x.a,o}}
+  if(!best)return null;
+  best.txt=T2(`${stl(best.o)} +${best.a.sy[best.o]}%, ${stl("AGI")} +${best.a.sy.AGI}% per il resto della lotta; Tratto ${best.a.attr}: ${TR[best.a.attr]?.syit||""}. Attivala al primo attacco e non farlo uscire: se cambia, la perde.`,`${stl(best.o)} +${best.a.sy[best.o]}%, ${stl("AGI")} +${best.a.sy.AGI}% for the rest of the battle; ${best.a.attr} Trait: ${TR[best.a.attr]?.syen||""}. Turn it on with its first attack and keep it in: if it switches out, it is lost.`);
+  return best}
 function pageBuilder(){
   return `<div class="ph"><div><h1>${L().tbH}</h1><p>${T2("6 slot liberi: scegli l'animon, poi parti da un set pronto o costruiscilo tu (abilità, strumento, 5 mosse, punti). A destra SP per turno, ruoli, difesa e copertura. I primi 4 slot sono quelli che entrano in campo.","6 free slots: pick an Animon, then start from a ready set or build it yourself (ability, item, 5 moves, points). On the right: SP per turn, roles, defence and coverage. The first 4 slots are the ones that start on the field.")}</p></div></div>
   <div class="tbbar"><div class="tbmy"><select id="tbmysel" aria-label="${T2("Le mie squadre","My teams")}"></select><button class="btn ghost" id="tbmyload">${T2("Carica","Load")}</button><button class="btn ghost" id="tbmysave">${T2("Salva","Save")}</button><button class="btn ghost" id="tbmydel">${T2("Elimina","Delete")}</button></div>
@@ -541,6 +566,7 @@ function bindBuilder(){
     const roles=field.map(x=>x.sl.role);const dps=roles.filter(r=>r==="DPS").length,other=roles.length-dps;
     const ptsBad=M.filter(x=>ptsSum(x.sl.pts)>408||STK.some(k=>(+x.sl.pts[k]||0)>186)).map(x=>x.a.name);
     const noMoves=M.filter(x=>x.sl.mv.filter(Boolean).length<5).map(x=>x.a.name);
+    const syn=synPick(field);
     const cell=([t,v],pos)=>`<div class="tc6"><span class="ty" style="background:${TYPE_COL[t]}">${esc(tn(t))}</span><b class="${v>0?"ok":v<0?"ko":""}">${v>0?"+"+v:v}</b></div>`;
     $("#tbside").innerHTML=`
      <div class="box"><h3>${L().spTurn} <small>(${T2("slot 1-4","slots 1-4")})</small></h3><div class="big ${sp>=9?"ok":sp>=8?"wa":"ko"}">${field.length?sp:"—"}</div><small>${!field.length?"":sp>=9?L().great:sp>=8?L().enough:L().few}</small></div>
@@ -548,6 +574,7 @@ function bindBuilder(){
      <div class="box"><h3>${L().rules}</h3>${dup.length?`<div class="ko">${L().dup}${dup.map(esc).join(", ")}</div>`:`<div class="ok">${L().nodup}</div>`}${Object.values(spc).some(n=>n>1)?`<div class="wa">${L().rep}</div>`:""}<div class="${legs>2?"ko":legs?"wa":"ok"}">${legs?L().legs(legs):L().nolegs}</div>${ptsBad.length?`<div class="ko">${T2("Punti oltre il limite","Points over the limit")}: ${ptsBad.map(esc).join(", ")}</div>`:""}${noMoves.length?`<div class="wa">${T2("Mosse mancanti","Missing moves")}: ${noMoves.map(esc).join(", ")}</div>`:""}</div>
      <div class="box"><h3>${T2("Difesa della squadra","Team defence")}</h3><div class="grid6">${defs.map(cell).join("")}</div><small>${T2("+1 per chi resiste, è immune o riflette; -1 per chi è debole.","+1 for each resist, immunity or reflect; -1 for each weakness.")}</small></div>
      <div class="box"><h3>${T2("Copertura offensiva","Offensive coverage")}</h3><div class="grid6">${offs.map(cell).join("")}${typeless?`<div class="tc6"><span class="ty" style="background:${TYPE_COL["Senza tipo"]}">${esc(tn("Senza tipo"))}</span><b class="ok">+${typeless}</b></div>`:""}</div><small>${T2("Quanti membri hanno attacchi di quel tipo.","How many members have attacks of that type.")}</small></div>
+     <div class="box"><h3>${T2("Sincronia","Synchronicity")}</h3>${syn?`<div><b>${esc(full(syn.a))}</b> <span class="attr">${esc(syn.a.attr)}</span></div><small>${esc(syn.txt)}</small>`:`<small>${T2("Metti almeno un DPS nei primi 4 slot.","Put at least one DPS in the first 4 slots.")}</small>`}</div>
      <div class="box"><h3>${T2("Esporta / Importa","Export / Import")}</h3><textarea id="tbtext" aria-label="${L().exportLbl}">${esc(M.map(x=>paste(x.sl)).join("\n\n"))}</textarea>
       <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px"><button class="btn ghost" id="tbcopy">${T2("Copia","Copy")}</button><button class="btn" id="tbimp">${T2("Importa dal testo","Import from text")}</button></div><small id="tbmsg"></small></div>`;
     $("#tbcopy").onclick=e=>copy(M.map(x=>paste(x.sl)).join("\n\n"),e.target);
@@ -581,7 +608,7 @@ function bindBuilder(){
 let dbTab="animon",mvSort={k:"n",d:1};
 function pageDB(){
   return `<div class="ph"><div><h1>${L().dbH}</h1><p>${L().dbP}</p></div></div>
-  <div class="tabs" role="tablist">${["animon","mosse","abilita","strumenti"].map((k,i)=>`<button role="tab" data-db="${k}" aria-selected="${dbTab===k}">${L().dbTabs[i]}</button>`).join("")}</div><div id="dbc"></div>`}
+  <div class="tabs" role="tablist">${["animon","mosse","abilita","strumenti","tratti"].map((k,i)=>`<button role="tab" data-db="${k}" aria-selected="${dbTab===k}">${L().dbTabs[i]}</button>`).join("")}</div><div id="dbc"></div>`}
 function fillDB(){
   const c=$("#dbc");
   if(dbTab==="animon"){c.innerHTML=dexFilters();bindDex();return}
@@ -598,8 +625,25 @@ function fillDB(){
     $("#mvt thead").addEventListener("click",e=>{const th=e.target.closest("th");if(!th)return;mvSort=mvSort.k===th.dataset.k?{k:th.dataset.k,d:-mvSort.d}:{k:th.dataset.k,d:th.dataset.num!==undefined?-1:1};draw()});
     draw();return}
   if(dbTab==="abilita"){c.innerHTML=`<div class="panel scroll"><table class="dt"><thead><tr><th>${L().colAb}</th><th>${L().effect}</th><th>${L().exact}</th><th>${L().who}</th></tr></thead><tbody>${D.abil.slice().sort((a,b)=>(EN()?a.ne:a.n).localeCompare(EN()?b.ne:b.n)).map(x=>{const who=D.animon.filter(a=>!a.nfe&&a.q.some(q=>q.n===x.n));return `<tr><td class="nm">${esc(EN()?x.ne:x.n)}<br><small>${esc(EN()?x.n:x.ne)}</small></td><td>${esc(EN()?x.de:x.d)}</td><td><small>${esc(EN()?x.xe:x.x)}</small></td><td>${who.map(a=>`<a href="#a-${a.id}">${esc(full(a))}</a>`).join(", ")}</td></tr>`}).join("")}</tbody></table></div>`;return}
+  if(dbTab==="tratti"){c.innerHTML=traitsDB();return}
   if(dbTab==="strumenti"){c.innerHTML=`<div class="panel scroll"><table class="dt"><thead><tr><th>${L().item}</th><th>${L().effect}</th><th>${L().usedIn}</th></tr></thead><tbody>${Object.keys(D.items).map(n=>`<tr><td class="nm">${esc(itn(n))}<br><small>${esc(EN()?n:D.items[n].en)}</small></td><td>${esc(itd(n))}</td><td class="num" style="text-align:left">${L().setsN(D.animon.reduce((t,a)=>t+a.sets.filter(s=>s.it===n).length,0))}</td></tr>`).join("")}</tbody></table></div>`;return}
 }
+function traitsDB(){
+  const rows=Object.keys(TR).map(at=>{const who=D.animon.filter(a=>a.attr===at&&!a.nfe).sort((x,y)=>"USABCDN".indexOf(x.tier)-"USABCDN".indexOf(y.tier));const T=TR[at];
+    return `<tr><td class="nm">${esc(at)}</td><td>${esc(EN()?T.en:T.it)}<br><small style="color:var(--muted)">${esc(T.use[EN()?1:0])}</small></td><td>${esc(EN()?T.syen:T.syit)}</td><td><small>${esc(EN()?T.cren:T.crit)}</small></td><td><div class="trmons">${who.map(a=>`<a href="#a-${a.id}" title="${esc(full(a))}">${pic(a)}</a>`).join("")}</div><small>${who.length} ${T2("evoluti","evolved")}</small></td></tr>`}).join("");
+  const top=D.animon.filter(a=>!a.nfe).map(a=>{const k=SYK.reduce((b,x)=>a.sy[x]>a.sy[b]?x:b,"ATT");return{a,k,v:a.sy[k]}}).sort((x,y)=>y.v-x.v).slice(0,12);
+  return `<div class="panel pad" style="margin-bottom:14px;font-size:.92rem;line-height:1.55">
+   <h2 style="margin-top:0">${T2("Tratti","Traits")}</h2>
+   <p>${T2("Ogni animon ha un attributo e il suo Tratto. Nel menu delle mosse premi <b>R1</b> per attivarlo: la prossima mossa costa <b>1 SP in più</b> e riceve l'effetto del Tratto. Valori letti dal codice del gioco.","Every Animon has an attribute and its Trait. In the move menu press <b>R1</b> to turn it on: the next move costs <b>1 extra SP</b> and gets the Trait effect. Values read from the game code.")}</p>
+   <h2>${T2("Sincronia","Synchronicity")}</h2>
+   <p>${T2("Fuori dal menu delle mosse premi <b>R1</b>: l'animon entra in Sincronia per <b>il resto della lotta</b>. Si può usare <b>una sola volta per lotta</b> e si perde se l'animon esce dal campo (cambio o KO).","Outside the move menu press <b>R1</b>: the Animon enters Synchronicity for <b>the rest of the battle</b>. It can be used <b>once per battle</b> and is lost if the Animon leaves the field (switch or KO).")}</p>
+   <ul style="margin:6px 0 0 18px;padding:0">
+    <li>${T2("<b>Statistiche</b>: ogni statistica tranne i PV sale di 1,5 × statistica base ÷ totale delle statistiche base. In media è circa +25%, di più sulle statistiche migliori: un animon con un solo punto forte ci guadagna più di uno equilibrato.","<b>Stats</b>: every stat except HP rises by 1.5 × base stat ÷ base stat total. On average about +25%, more on the best stats: an Animon with one standout stat gains more than a balanced one.")}</li>
+    <li>${T2("<b>Tratto</b>: l'effetto del Tratto viene potenziato (colonna “Con Sincronia”). Il Tratto si attiva comunque con R1 e costa sempre +1 SP.","<b>Trait</b>: the Trait effect is boosted (column “With Synchronicity”). The Trait is still turned on with R1 and still costs +1 SP.")}</li>
+    <li>${T2("<b>A chi darla</b>: di solito al DPS principale che resta in campo, meglio se Furor o Mestus. Mai a chi deve cambiare spesso (per esempio con Dono d'uscita). Nelle squadre del sito è segnato con","<b>Who gets it</b>: usually the main DPS that stays on the field, ideally Furor or Mestus. Never one that switches often (for example with Parting Gift). In the site's teams it is marked with")} ${syBadge()}.</li>
+   </ul></div>
+  <div class="panel scroll"><table class="dt trt"><thead><tr><th>${T2("Attributo","Attribute")}</th><th>${T2("Tratto (+1 SP)","Trait (+1 SP)")}</th><th>${T2("Con Sincronia","With Synchronicity")}</th><th>${T2("Con Cromacarta","With Chromacatcher")}</th><th>${L().who}</th></tr></thead><tbody>${rows}</tbody></table></div>
+  <div class="sec"><h2>${T2("Chi guadagna di più dalla Sincronia","Who gains the most from Synchronicity")}</h2><div class="minis">${top.map(x=>`<a class="mini" href="#a-${x.a.id}">${pic(x.a)}<span><b>${esc(full(x.a))}</b><small>${stl(x.k)} +${x.v}% · ${esc(x.a.attr)}</small></span></a>`).join("")}</div></div>`}
 function bindDB(){$("#app").addEventListener("click",e=>{const b=e.target.closest("[data-db]");if(b){dbTab=b.dataset.db;document.querySelectorAll("[data-db]").forEach(x=>x.setAttribute("aria-selected",x===b));fillDB()}});fillDB()}
 
 /* ---------- ROUTER + LINGUA ---------- */
@@ -625,7 +669,7 @@ function render(keepScroll){
 document.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click",()=>{LANG=b.dataset.lang;try{localStorage.setItem("apvp-lang",LANG)}catch(e){}render(true)}));
 async function boot(){
   drawNav("tier");
-  try{D=await (await fetch("data.json?v=3",{cache:"no-cache"})).json()}catch(e){$("#app").innerHTML=`<div class="empty">${L().loadErr}</div>`;return}
+  try{D=await (await fetch("data.json?v=4",{cache:"no-cache"})).json()}catch(e){$("#app").innerHTML=`<div class="empty">${L().loadErr}</div>`;return}
   D.animon.forEach(a=>BYID[a.id]=a);
   window.addEventListener("hashchange",()=>render(false));render(false);
 }
