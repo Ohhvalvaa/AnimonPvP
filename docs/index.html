@@ -508,7 +508,7 @@ function render(keepScroll){
 document.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click",()=>{LANG=b.dataset.lang;try{localStorage.setItem("apvp-lang",LANG)}catch(e){}render(true)}));
 async function boot(){
   drawNav("tier");
-  try{D=await (await fetch("data.json")).json()}catch(e){$("#app").innerHTML=`<div class="empty">${L().loadErr}</div>`;return}
+  try{D=await (await fetch("data.json?v=2",{cache:"no-cache"})).json()}catch(e){$("#app").innerHTML=`<div class="empty">${L().loadErr}</div>`;return}
   D.animon.forEach(a=>BYID[a.id]=a);
   window.addEventListener("hashchange",()=>render(false));render(false);
 }
