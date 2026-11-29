@@ -70,7 +70,7 @@ main{max-width:1240px;margin:0 auto;padding-block:22px 60px;padding-left:max(16p
 .hidtag{font-size:.66rem;border:1px dashed var(--muted);color:var(--muted);padding:0 5px;border-radius:2px;margin-left:4px;vertical-align:middle}
 /* controls */
 .ctrl{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-bottom:12px}
-.team h3{flex-wrap:wrap}.tfmt{display:block;flex-basis:100%;font-family:var(--body);font-weight:500;font-size:.74rem;color:var(--muted);margin-top:2px}
+.team h3{flex-wrap:wrap}#dq{width:270px;max-width:100%}.tfmt{display:block;flex-basis:100%;font-family:var(--body);font-weight:500;font-size:.74rem;color:var(--muted);margin-top:2px}
 .tfbar label{min-width:0}.tfbar select,.tfbar input{max-width:200px}
 .ctrl label{display:grid;gap:3px;font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
 input,select,button{font:inherit}
@@ -267,8 +267,8 @@ const I18N={
   tierNames:{S:"S",A:"A",B:"B",C:"C",D:"D",U:"Uber",N:"NFE"},tierSub:{S:"Top",A:"Forti",B:"Validi",C:"Di nicchia",D:"Deboli",U:"Uber",N:"Non evoluti"},
   tierH:"Tier list",tierP:"Stima della forza in PvP (Lv 100, 4 contro 4) data da statistiche, SP portati alla squadra, abilità e qualità dei set. Tocca un animon per aprire le sue build.",
   tierFoot:"Uber = leggendari e boss, di solito vietati nelle amichevoli. NFE = non evoluti, giocabili con la Scatola Ambigua. Tutti i dati vengono dai file del gioco.",
-  buildH:"Build",buildP:"Tutti gli animon catturabili con i loro set competitivi. Tocca una riga per aprire la scheda.",search:"Cerca",searchPh:"Nome, abilità, mossa…",all:"Tutti",type:"Tipo",role:"Ruolo",
-  colAnimon:"Animon",colTypes:"Tipi",colTier:"Tier",colAb:"Abilità",colTot:"Tot",count:n=>n+" animon",
+  buildH:"Build",buildP:"Tutti gli animon catturabili con i loro set competitivi. Tocca una riga per aprire la scheda.",search:"Cerca",searchPh:"Nome, abilità, mossa, Tratto…",all:"Tutti",type:"Tipo",role:"Ruolo",
+  colAnimon:"Animon",colTypes:"Tipi e Tratto",colTier:"Tier",colAb:"Abilità",colTot:"Tot",count:n=>n+" animon",
   base:"Statistiche base",total:"Totale",abil:"Abilità",hidden:"nascosta",aff:"Affinità",weak:"Debole a",res:"Resiste a",imm:"Immune a",refl:"Riflette",
   overview:"Panoramica",sets:"Set",copy:"Copia",copied:"Copiato",toBuilder:"Nel Team Builder",item:"Strumento",level:"Livello",points:"Punti",ability:"Abilità",
   alt:"Altre opzioni",threats:"Minacce",threatsP:"Animon forti con mosse che colpiscono le sue debolezze.",walls:"Chi lo ferma",wallsP:"Resistono a quasi tutti i suoi tipi d'attacco.",
@@ -291,8 +291,8 @@ const I18N={
   tierNames:{S:"S",A:"A",B:"B",C:"C",D:"D",U:"Uber",N:"NFE"},tierSub:{S:"Top",A:"Strong",B:"Viable",C:"Niche",D:"Weak",U:"Uber",N:"Unevolved"},
   tierH:"Tier list",tierP:"Estimated PvP strength (Lv 100, 4 vs 4) based on stats, SP brought to the team, abilities and set quality. Tap an Animon to open its builds.",
   tierFoot:"Uber = legendaries and bosses, usually banned in friendlies. NFE = unevolved, playable with Ambigubox. All data comes from the game files.",
-  buildH:"Builds",buildP:"Every catchable Animon with its competitive sets. Tap a row to open its page.",search:"Search",searchPh:"Name, ability, move…",all:"All",type:"Type",role:"Role",
-  colAnimon:"Animon",colTypes:"Types",colTier:"Tier",colAb:"Abilities",colTot:"Tot",count:n=>n+" Animon",
+  buildH:"Builds",buildP:"Every catchable Animon with its competitive sets. Tap a row to open its page.",search:"Search",searchPh:"Name, ability, move, Trait…",all:"All",type:"Type",role:"Role",
+  colAnimon:"Animon",colTypes:"Types and Trait",colTier:"Tier",colAb:"Abilities",colTot:"Tot",count:n=>n+" Animon",
   base:"Base stats",total:"Total",abil:"Abilities",hidden:"hidden",aff:"Affinities",weak:"Weak to",res:"Resists",imm:"Immune to",refl:"Reflects",
   overview:"Overview",sets:"Sets",copy:"Copy",copied:"Copied",toBuilder:"To Team Builder",item:"Item",level:"Level",points:"Points",ability:"Ability",
   alt:"Other options",threats:"Threats",threatsP:"Strong Animon with moves that hit its weaknesses.",walls:"Checks",wallsP:"They resist almost all of its attacking types.",
@@ -363,10 +363,10 @@ function pageBuild(){return `<div class="ph"><div><h1>${L().buildH}</h1><p>${L()
 function fillDex(){
   const q=$("#dq").value.trim().toLowerCase(),t=$("#dt").value,y=$("#dy").value,r=$("#dr").value;
   const key=a=>({name:full(a),tier:"USABCDN".indexOf(a.tier)*10000-(a.st.reduce((x,z)=>x+z,0)+a.sp*40),types:a.types[0],ab:a.q[0]?qn(a.q[0]):"",tot:a.st.reduce((x,z)=>x+z,0),sp:a.sp,img:full(a),...Object.fromEntries(a.st.map((v,i)=>["s"+i,v]))}[dexSort.k]);
-  const rows=D.animon.filter(a=>{const hay=(full(a)+" "+a.name+" "+a.q.map(x=>x.n+" "+x.ne).join(" ")+" "+a.sets.map(s=>s.mv.map(m=>m+" "+(D.moves[m]?.ne||"")).join(" ")+" "+s.ab+" "+s.abe+" "+s.it+" "+s.ite+" "+s.role).join(" ")).toLowerCase();
+  const rows=D.animon.filter(a=>{const hay=(full(a)+" "+a.name+" "+a.attr+" "+a.q.map(x=>x.n+" "+x.ne).join(" ")+" "+a.sets.map(s=>s.mv.map(m=>m+" "+(D.moves[m]?.ne||"")).join(" ")+" "+s.ab+" "+s.abe+" "+s.it+" "+s.ite+" "+s.role).join(" ")).toLowerCase();
     return (!q||hay.includes(q))&&(!t||a.tier===t)&&(!y||a.types.includes(y))&&(!r||a.sets.some(s=>MACRO[s.role]===r))})
     .sort((a,b)=>{const x=key(a),z=key(b);return (typeof x==="number"?x-z:String(x).localeCompare(z))*dexSort.d});
-  $("#dex tbody").innerHTML=rows.map(a=>{const tot=a.st.reduce((x,y)=>x+y,0);return `<tr class="row" data-id="${a.id}" tabindex="0"><td>${pic(a)}</td><td class="nm">${esc(a.name)}${fm(a)?` <small>${esc(fm(a))}</small>`:""}</td><td>${a.types.map((t,i)=>ty(t,i>0)).join(" ")}</td><td>${tb(a.tier)}</td><td>${a.q.map(x=>esc(qn(x))+(x.h?'<span class="hidtag">N</span>':"")).join("<br>")}</td>${a.st.map(v=>`<td class="num">${v}</td>`).join("")}<td class="num"><b>${tot}</b></td><td class="num">${a.sp}</td></tr>`}).join("");
+  $("#dex tbody").innerHTML=rows.map(a=>{const tot=a.st.reduce((x,y)=>x+y,0);return `<tr class="row" data-id="${a.id}" tabindex="0"><td>${pic(a)}</td><td class="nm">${esc(a.name)}${fm(a)?` <small>${esc(fm(a))}</small>`:""}</td><td>${a.types.map((t,i)=>ty(t,i>0)).join(" ")} <span class="attr">${esc(a.attr)}</span></td><td>${tb(a.tier)}</td><td>${a.q.map(x=>esc(qn(x))+(x.h?'<span class="hidtag">N</span>':"")).join("<br>")}</td>${a.st.map(v=>`<td class="num">${v}</td>`).join("")}<td class="num"><b>${tot}</b></td><td class="num">${a.sp}</td></tr>`}).join("");
   $("#dc").textContent=L().count(rows.length);
 }
 function bindDex(){["dq","dt","dy","dr"].forEach(i=>$("#"+i).addEventListener("input",fillDex));
