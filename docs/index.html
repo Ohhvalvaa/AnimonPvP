@@ -243,7 +243,7 @@ const TIERS=[["U","--u"],["S","--s"],["A","--a"],["B","--b"],["C","--c"],["D","-
 const STK=["PV","ATT","DIF","ATS","DIS","AGI"];
 const ROLES=["Sweeper","Glass cannon","Wallbreaker","Setup","Tank","Supporto","Curatore","Hazard","Disturbo"];
 const ROLE_EN={Supporto:"Support",Curatore:"Healer",Disturbo:"Disruptor"};
-const STYLE_EN={"Catodo e Anodo":"Cathode & Anode",Offensiva:"Offense",Bilanciata:"Balance","Iper-offensiva":"Hyper Offense","Controllo Agilità":"Speed Control","Guardia del corpo":"Bodyguard","Ruba-SP":"SP Denial"};
+const STYLE_EN={"Catodo e Anodo":"Cathode & Anode",Offensiva:"Offense",Bilanciata:"Balance","Iper-offensiva":"Hyper Offense","Controllo Agilità":"Speed Control","Guardia del corpo":"Bodyguard","Ruba-SP":"SP Denial",Caos:"Chaos"};
 const AREA_EN={"tutti i nemici":"all enemies","tutti":"everyone","bersaglio + adiacenti":"target + adjacent","singolo":"single target"};
 const CAT_EN={Fisico:"Physical",Speciale:"Special",Stato:"Status"};
 const OFF=new Set(["Sweeper","Glass cannon","Wallbreaker","Setup"]);
@@ -276,7 +276,7 @@ const I18N={
   learn:"Mosse imparabili",lv:"Lv",memo:"Memopietra",notFound:"Animon non trovato.",back:"Torna alle build",
   ov:(a,tot,types,top,sp,roles)=>`${a} è un ${types.attr} di tipo ${types.list} (il secondo è il tipo nascosto) con ${tot} punti base; i suoi punti forti sono ${top}. ${sp}Qui funziona come ${roles}.`,
   sp3:"Porta 3 SP alla riserva comune, un vantaggio enorme in un formato dove gli SP sono condivisi. ",sp1:"Porta solo 1 SP: ogni sua azione pesa sulla squadra. ",
-  teamsH:"Squadre",teamsP:"275 squadre da 4 animon diversi, nessun quartetto ripetuto, in 6 formati: usa i filtri per scegliere quali vedere e in che ordine, e tocca una squadra per le 4 build pensate per giocare insieme. Ogni squadra ha 2 DPS e altri due ruoli diversi tra Support, Tank e Healer (le squadre di soli leggendari almeno un non-DPS; l'Iper-offensiva ha 3 DPS e un motore di SP). Gli stili Iper-offensiva, Controllo Agilità, Guardia del corpo e Ruba-SP seguono una strategia precisa, spiegata in ogni squadra. Sempre strumenti tutti diversi, buona copertura di tipi e nessuna debolezza comune a 3 membri.",nTeams:n=>n+" squadre",openTeam:"Apri la squadra",allSets:"Tutti i set",
+  teamsH:"Squadre",teamsP:"275 squadre da 4 animon diversi, nessun quartetto ripetuto, in 6 formati: usa i filtri per scegliere quali vedere e in che ordine, e tocca una squadra per le 4 build pensate per giocare insieme. Ogni squadra ha 2 DPS e altri due ruoli diversi tra Support, Tank e Healer (le squadre di soli leggendari almeno un non-DPS; l'Iper-offensiva ha 3 DPS e un motore di SP). Gli stili Iper-offensiva, Controllo Agilità, Guardia del corpo, Ruba-SP e Caos seguono una strategia precisa, spiegata in ogni squadra. Sempre strumenti tutti diversi, buona copertura di tipi e nessuna debolezza comune a 3 membri.",nTeams:n=>n+" squadre",openTeam:"Apri la squadra",allSets:"Tutti i set",
   tAll:"Tutte",tNo:"Senza leggendari",tUber:"Con leggendari",spTurn:"SP per turno",coverage:"Copertura",sharedW:"Debolezze condivise",noneW:"nessuna",openTB:"Apri nel Team Builder",
   tbH:"Team Builder",tbP:"Scegli 4 animon e un set per ciascuno: l'analisi mostra SP per turno, copertura, debolezze in comune e strumenti doppi. La squadra resta salvata in questo browser.",
   clear:"Svuota",copyTeam:"Copia squadra",slot:i=>"Animon "+i,setLbl:i=>"Set "+i,choose:"— scegli —",empty:"Slot vuoto",export:"Esporta",exportLbl:"Squadra in formato testo",
@@ -300,7 +300,7 @@ const I18N={
   learn:"Learnable moves",lv:"Lv",memo:"Memostone",notFound:"Animon not found.",back:"Back to builds",
   ov:(a,tot,types,top,sp,roles)=>`${a} is a ${types.attr} ${types.list} Animon (the second type is the hidden one) with ${tot} base stat points; its strengths are ${top}. ${sp}Here it plays as ${roles}.`,
   sp3:"It brings 3 SP to the shared pool, a huge advantage in a format where SP are shared. ",sp1:"It brings only 1 SP: every action it takes weighs on the team. ",
-  teamsH:"Teams",teamsP:"275 teams of 4 different Animon, no repeated quartet, in 6 formats: use the filters to choose which ones to see and in what order, and tap a team for the 4 builds made to play together. Every team has 2 DPS plus two different roles among Support, Tank and Healer (legendary-only teams at least one non-DPS; Hyper Offense has 3 DPS and an SP engine). The Hyper Offense, Speed Control, Bodyguard and SP Denial styles follow a specific plan, explained in each team. Always all different items, good type coverage and no weakness shared by 3 members.",nTeams:n=>n+" teams",openTeam:"Open team",allSets:"All sets",
+  teamsH:"Teams",teamsP:"275 teams of 4 different Animon, no repeated quartet, in 6 formats: use the filters to choose which ones to see and in what order, and tap a team for the 4 builds made to play together. Every team has 2 DPS plus two different roles among Support, Tank and Healer (legendary-only teams at least one non-DPS; Hyper Offense has 3 DPS and an SP engine). The Hyper Offense, Speed Control, Bodyguard, SP Denial and Chaos styles follow a specific plan, explained in each team. Always all different items, good type coverage and no weakness shared by 3 members.",nTeams:n=>n+" teams",openTeam:"Open team",allSets:"All sets",
   tAll:"All",tNo:"No legendaries",tUber:"With legendaries",spTurn:"SP per turn",coverage:"Coverage",sharedW:"Shared weaknesses",noneW:"none",openTB:"Open in Team Builder",
   tbH:"Team Builder",tbP:"Pick 4 Animon and a set for each: the analysis shows SP per turn, coverage, shared weaknesses and duplicate items. The team stays saved in this browser.",
   clear:"Clear",copyTeam:"Copy team",slot:i=>"Animon "+i,setLbl:i=>"Set "+i,choose:"— choose —",empty:"Empty slot",export:"Export",exportLbl:"Team as text",
@@ -742,7 +742,7 @@ function render(keepScroll){
 document.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click",()=>{LANG=b.dataset.lang;try{localStorage.setItem("apvp-lang",LANG)}catch(e){}render(true)}));
 async function boot(){
   drawNav("tier");
-  try{D=await (await fetch("data.json?v=6",{cache:"no-cache"})).json()}catch(e){$("#app").innerHTML=`<div class="empty">${L().loadErr}</div>`;return}
+  try{D=await (await fetch("data.json?v=7",{cache:"no-cache"})).json()}catch(e){$("#app").innerHTML=`<div class="empty">${L().loadErr}</div>`;return}
   D.animon.forEach(a=>BYID[a.id]=a);
   window.addEventListener("hashchange",()=>render(false));render(false);
 }
