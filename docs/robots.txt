@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ohhvalvaa.github.io/AnimonPvP/sitemap.xml

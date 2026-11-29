@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AnimonPvP · LumenTale PvP: tier list, build, squadre e team builder</title><link rel="icon" href="favicon.png">
+<meta property="og:title" content="AnimonPvP"><meta property="og:description" content="Tier list, build competitive, 100 squadre, team builder e database per il PvP di LumenTale."><meta property="og:type" content="website"><meta name="keywords" content="AnimonPvP, LumenTale, Animon, PvP, tier list, build, team builder, Lumen Tale">
+<meta name="description" content="AnimonPvP: tier list, build competitive stile Smogon, 100 squadre, team builder e database per il PvP di LumenTale (Animon). Italiano e inglese.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Barlow:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Layout: sito a strumenti in stile "dex" — barra superiore fissa con le sezioni, contenuto in pannelli; arancio del gioco come accento, griglia teal come sfondo */
+:root{
+  --bg:#edf2f1; --panel:#ffffff; --panel2:#f3f7f6; --ink:#15211f; --muted:#5a726e; --line:#d0dcd9;
+  --accent:#e2581a; --accent-ink:#ffffff; --teal:#0e8a80; --grid:rgba(14,138,128,.09); --nav:#12201e; --nav-ink:#e8f1ef;
+  --s:#e2581a; --a:#d6941a; --b:#2c9a6a; --c:#3c78b4; --d:#8a8f98; --u:#8b4fc0; --n:#7f9692;
+  --good:#2c9a6a; --warn:#d6941a; --bad:#c83a3a; --pip:#0e8a80; --pipoff:#d0dcd9;
+  --display:"Chakra Petch","Segoe UI",system-ui,sans-serif; --body:"Barlow","Segoe UI",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0b1416; --panel:#12201e; --panel2:#172926; --ink:#e3eeec; --muted:#8ea8a4; --line:#24403c;
+  --accent:#ff7a2e; --accent-ink:#1a0b02; --teal:#3fd0c2; --grid:rgba(63,208,194,.06); --nav:#070e0f; --nav-ink:#e3eeec;
+  --s:#ff7a2e; --a:#f0b43a; --b:#45c48b; --c:#5d9ee0; --d:#8f97a3; --u:#b37ae6; --n:#64807b;
+  --good:#45c48b; --warn:#f0b43a; --bad:#ff6b6b; --pip:#3fd0c2; --pipoff:#2a4542; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0b1416; --panel:#12201e; --panel2:#172926; --ink:#e3eeec; --muted:#8ea8a4; --line:#24403c;
+  --accent:#ff7a2e; --accent-ink:#1a0b02; --teal:#3fd0c2; --grid:rgba(63,208,194,.06); --nav:#070e0f; --nav-ink:#e3eeec;
+  --s:#ff7a2e; --a:#f0b43a; --b:#45c48b; --c:#5d9ee0; --d:#8f97a3; --u:#b37ae6; --n:#64807b;
+  --good:#45c48b; --warn:#f0b43a; --bad:#ff6b6b; --pip:#3fd0c2; --pipoff:#2a4542; color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0}img{max-width:100%}[hidden]{display:none!important}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:44px 44px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--nav)}
+a{color:var(--teal)}
+h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--nav);color:var(--nav-ink)}
+.topin{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;padding-block:10px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.logo{font-family:var(--display);font-weight:700;font-size:1.35rem;letter-spacing:.02em;color:var(--nav-ink);text-decoration:none}
+.logo b{color:var(--accent)}
+nav.main{display:flex;flex-wrap:wrap;gap:2px}
+nav.main a{font-family:var(--display);font-weight:600;font-size:.92rem;color:var(--nav-ink);text-decoration:none;padding:6px 11px;border-radius:3px;opacity:.8}
+nav.main a:hover,nav.main a:focus-visible{opacity:1;background:rgba(255,255,255,.08);outline:none}
+nav.main a[aria-current="page"]{opacity:1;background:var(--accent);color:var(--accent-ink)}
+main{max-width:1240px;margin:0 auto;padding-block:22px 60px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.ph{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:10px;margin-bottom:14px}
+.ph h1{font-size:clamp(1.6rem,4vw,2.2rem)}
+.ph p{margin:4px 0 0;color:var(--muted);max-width:70ch}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:3px}
+.bar{background:var(--accent);color:var(--accent-ink);font-family:var(--display);font-weight:700;letter-spacing:.05em;text-transform:uppercase;font-size:.85rem;padding:7px 12px;border-radius:3px 3px 0 0}
+.pad{padding:14px}
+/* tier list */
+.tier{display:grid;grid-template-columns:78px 1fr;border-bottom:1px solid var(--line)}
+.tier:last-child{border-bottom:0}
+.tl{font-family:var(--display);font-weight:700;font-size:1.6rem;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;padding:8px 4px;text-align:center}
+.tl small{font-size:.6rem;letter-spacing:.05em;margin-top:4px;font-weight:600}
+.tc{display:flex;flex-wrap:wrap;gap:4px;padding:8px;min-width:0}
+.mon{display:flex;flex-direction:column;align-items:center;width:84px;text-decoration:none;color:var(--ink);border-radius:3px;padding:4px 2px;border:1px solid transparent}
+.mon:hover,.mon:focus-visible{border-color:var(--accent);background:var(--panel2);outline:none}
+.mon img{width:72px;height:56px;object-fit:contain;image-rendering:auto}
+.mon span{font-family:var(--display);font-weight:600;font-size:.7rem;text-align:center;line-height:1.1;margin-top:2px}
+.ini{width:72px;height:56px;display:grid;place-items:center;font-family:var(--display);font-weight:700;color:var(--muted);background:var(--panel2);border-radius:3px}
+/* chips */
+.ty{display:inline-block;font-family:var(--display);font-weight:600;font-size:.72rem;padding:2px 8px;border-radius:2px;color:#fff;white-space:nowrap}
+.ty.hid{background:transparent!important;border:1px dashed var(--muted);color:var(--muted)}
+.tb{display:inline-block;font-family:var(--display);font-weight:700;color:#fff;border-radius:3px;padding:2px 9px;font-size:.85rem;min-width:30px;text-align:center}
+.attr{font-size:.76rem;font-weight:600;border:1px solid var(--line);border-radius:2px;padding:1px 7px}
+.pip{display:inline-block;width:9px;height:9px;border-radius:50%;border:2px solid var(--pip);margin-right:2px;vertical-align:middle}
+.pip.on{background:var(--pip)}
+.hidtag{font-size:.66rem;border:1px dashed var(--muted);color:var(--muted);padding:0 5px;border-radius:2px;margin-left:4px;vertical-align:middle}
+/* controls */
+.ctrl{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-bottom:12px}
+.ctrl label{display:grid;gap:3px;font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
+input,select,button{font:inherit}
+.ctrl input,.ctrl select,.slot select,.slot input{font-size:.95rem;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:3px;padding:7px 10px;min-width:0;max-width:100%}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.btn{font-family:var(--display);font-weight:600;background:var(--accent);color:var(--accent-ink);border:0;border-radius:3px;padding:7px 14px;cursor:pointer}
+.btn.ghost{background:var(--panel2);color:var(--ink);border:1px solid var(--line)}
+.count{color:var(--muted);font-size:.85rem;margin-left:auto;align-self:center}
+/* tables */
+.scroll{overflow-x:auto}
+table.dt{width:100%;border-collapse:collapse;font-size:.88rem}
+.dt th{font-family:var(--display);font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);text-align:left;padding:7px 6px;border-bottom:2px solid var(--line);cursor:pointer;white-space:nowrap;user-select:none}
+.dt th[data-num]{text-align:right}
+.dt td{padding:5px 6px;border-bottom:1px solid var(--line);vertical-align:middle}
+.dt td.num{text-align:right;font-family:var(--mono);font-size:.8rem;font-variant-numeric:tabular-nums}
+.dt tr.row{cursor:pointer}
+.dt tr.row:hover td{background:var(--panel2)}
+.dt img{width:44px;height:34px;object-fit:contain;vertical-align:middle}
+.dt .nm{font-family:var(--display);font-weight:600}
+.dt small{color:var(--muted)}
+/* animon page */
+.ahead{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;padding:14px}
+.ahead img{width:150px;height:116px;object-fit:contain}
+.ahead h1{font-size:clamp(1.6rem,4vw,2.4rem)}
+.ahead h1 em{font-style:normal;font-size:1rem;color:var(--muted);margin-left:8px}
+.ahead .meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px}
+.cols{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:16px;margin-top:16px;align-items:start}
+.side{display:grid;gap:16px}
+.stats{display:grid;gap:5px}
+.st{display:grid;grid-template-columns:34px 34px 1fr;gap:8px;align-items:center;font-family:var(--mono);font-size:.78rem}
+.st span:first-child{color:var(--muted)}
+.tr{height:8px;background:var(--pipoff);border-radius:1px;overflow:hidden}
+.tr i{display:block;height:100%}
+.aff{display:grid;gap:6px;font-size:.82rem}
+.aff div{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.lab{font-size:.68rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:700;width:100%}
+.sec{margin-top:16px}
+.sec h2{font-size:1.25rem;margin-bottom:8px}
+.overview{font-size:.95rem;max-width:72ch;margin:0}
+.set{border:1px solid var(--line);border-radius:3px;background:var(--panel);margin-bottom:14px}
+.seth{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:8px 12px;background:var(--panel2);border-bottom:1px solid var(--line)}
+.seth h3{font-size:1.05rem}
+.role{font-size:.72rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;border-radius:2px;padding:2px 7px;color:#fff;background:var(--teal)}
+.setb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0}
+.paste{font-family:var(--mono);font-size:.82rem;line-height:1.65;padding:12px;margin:0;white-space:pre-wrap;border-right:1px solid var(--line);min-width:0}
+.paste .k{color:var(--muted)}
+.paste .mvl{cursor:pointer}
+.paste .mvl:hover{color:var(--accent)}
+.mvtab{padding:8px 10px;min-width:0}
+.mvtab table{width:100%;border-collapse:collapse;font-size:.8rem}
+.mvtab td{padding:4px 3px;border-bottom:1px solid var(--line)}
+.mvtab td.num{text-align:right;font-family:var(--mono);font-size:.75rem;white-space:nowrap}
+.cost i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--pip);margin-left:2px}
+.area{display:block;font-size:.66rem;color:var(--teal);font-weight:600}
+.settxt{padding:10px 12px;border-top:1px solid var(--line);font-size:.92rem;margin:0}
+.mvdesc{padding:6px 12px;border-top:1px dashed var(--line);font-size:.82rem;color:var(--muted)}
+.minis{display:flex;flex-wrap:wrap;gap:6px}
+.mini{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:3px;padding:3px 8px 3px 3px;text-decoration:none;color:var(--ink);background:var(--panel)}
+.mini:hover,.mini:focus-visible{border-color:var(--accent);outline:none}
+.mini img{width:38px;height:30px;object-fit:contain}
+.mini b{font-family:var(--display);font-size:.82rem}
+.mini small{display:block;font-size:.7rem;color:var(--muted)}
+.chiplist{display:flex;flex-wrap:wrap;gap:5px}
+.chip{font-size:.8rem;border:1px solid var(--line);border-radius:3px;padding:2px 8px;background:var(--panel2)}
+/* teams */
+.teams{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:12px}
+.team{border:1px solid var(--line);border-radius:3px;background:var(--panel);display:grid;min-width:0}
+.team h3{font-size:1rem;padding:8px 12px;background:var(--panel2);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:8px;align-items:center}
+.tmem{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;padding:8px}
+.tmem a{display:flex;flex-direction:column;align-items:center;text-decoration:none;color:var(--ink);font-size:.7rem;text-align:center;line-height:1.15;border-radius:3px;padding:2px}
+.tmem a:hover,.tmem a:focus-visible{background:var(--panel2);outline:none}
+.tmem img{width:64px;height:50px;object-fit:contain}
+.tmem b{font-family:var(--display);font-size:.74rem}
+.tinfo{padding:0 12px 10px;font-size:.8rem;display:grid;gap:5px}
+.tinfo .lab{width:auto;margin-right:4px}
+/* builder */
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:12px}
+.slot{border:1px solid var(--line);border-radius:3px;background:var(--panel);padding:10px;display:grid;gap:8px;min-width:0;align-content:start}
+.slot .pick{display:flex;gap:8px;align-items:center}
+.slot img{width:64px;height:50px;object-fit:contain;flex:none}
+.slot ul{margin:0;padding-left:18px;font-size:.82rem}
+.ana{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin-top:14px}
+.box{border:1px solid var(--line);border-radius:3px;background:var(--panel);padding:12px;min-width:0}
+.box h3{font-size:.95rem;margin-bottom:6px}
+.big{font-family:var(--mono);font-size:1.6rem;font-weight:700}
+.ok{color:var(--good)} .wa{color:var(--warn)} .ko{color:var(--bad)}
+table.wm{border-collapse:collapse;font-size:.76rem;width:100%}
+.wm td,.wm th{border:1px solid var(--line);padding:2px 4px;text-align:center}
+.wm th{font-weight:600}
+.wm td.w{background:color-mix(in srgb,var(--bad) 30%,transparent)}
+.wm td.r{background:color-mix(in srgb,var(--good) 30%,transparent)}
+textarea{width:100%;min-height:200px;font-family:var(--mono);font-size:.8rem;background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:3px;padding:10px}
+.tabs{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:12px}
+.tabs button{font-family:var(--display);font-weight:600;background:var(--panel2);border:1px solid var(--line);color:var(--ink);padding:6px 12px;border-radius:3px;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.learn{font-size:.85rem;columns:2 220px;gap:20px}
+.learn div{break-inside:avoid;display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid var(--line);padding:2px 0}
+.learn span{font-family:var(--mono);color:var(--muted);font-size:.76rem}
+.empty{padding:30px;text-align:center;color:var(--muted)}
+.foot{color:var(--muted);font-size:.82rem;margin-top:30px;max-width:80ch}
+@media (max-width:760px){.cols{grid-template-columns:1fr}.setb{grid-template-columns:1fr}.paste{border-right:0;border-bottom:1px solid var(--line)}.ahead{grid-template-columns:auto 1fr}.ahead .tbbox{grid-column:1/-1}.ahead img{width:96px;height:76px}.tier{grid-template-columns:56px 1fr}.mon{width:72px}.mon img{width:62px;height:48px}}
+</style>
+
+<style>
+.lang{margin-left:auto;display:flex;border:1px solid rgba(255,255,255,.25);border-radius:3px;overflow:hidden}
+.lang button{font-family:var(--display);font-weight:700;font-size:.8rem;background:transparent;color:var(--nav-ink);border:0;padding:5px 10px;cursor:pointer;opacity:.7}
+.lang button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);opacity:1}
+details.fmt{background:var(--panel);border:1px solid var(--line);border-radius:3px;margin-bottom:10px}
+details.fmt>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;font-family:var(--display);font-weight:700;font-size:1.1rem}
+details.fmt>summary::-webkit-details-marker{display:none}
+details.fmt>summary::after{content:"+";font-size:1.4rem;color:var(--accent)}
+details.fmt[open]>summary::after{content:"−"}
+details.fmt>summary small{margin-left:auto;font-family:var(--body);font-weight:500;color:var(--muted);font-size:.85rem}
+details.fmt>.teams{padding:0 14px 14px}
+.sec h2{flex-wrap:wrap;min-width:0}.sec h2 img,.sec h2 .ini{width:64px;height:50px;object-fit:contain;flex:none}.sec h2 a{min-width:0;overflow-wrap:anywhere}
+.xv{display:block;font-family:var(--mono);font-size:.74rem;color:var(--teal);margin-top:2px}
+</style>
+</head>
+<body>
+<header class="top"><div class="topin">
+  <a class="logo" href="#tier">Animon<b>PvP</b></a>
+  <nav class="main" aria-label="Sezioni" id="mainnav"></nav>
+  <div class="lang" role="group" aria-label="Lingua / Language"><button type="button" data-lang="it">IT</button><button type="button" data-lang="en">EN</button></div>
+</div></header>
+<main id="app"><div class="empty">AnimonPvP…</div></main>
+<footer style="max-width:1240px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px)) 30px;color:var(--muted);font-size:.8rem">AnimonPvP · Fan site non ufficiale / unofficial fan site. LumenTale, gli Animon e le loro immagini appartengono ai rispettivi proprietari.</footer>
+
+<script>
+const TYPE_COL={Chakra:"#d9734e",Elettro:"#b89300",Aura:"#c0599a",Anomalo:"#7a4fc4",Geo:"#9a6a3a",Virus:"#6f9a1f",Ghiaccio:"#2b9fc4",Antico:"#a8842a",Fuoco:"#e0482b",Demone:"#a3283f",Acqua:"#2f6fd6",Data:"#4a56c9",Erba:"#2f9a48",Normale:"#7d8584","Senza tipo":"#5f6b6a"};
+const TYPE_EN={Elettro:"Electric",Anomalo:"Anomalous",Ghiaccio:"Ice",Antico:"Ancient",Fuoco:"Fire",Demone:"Demon",Acqua:"Water",Erba:"Grass",Normale:"Normal","Senza tipo":"Typeless"};
+const TYPES=["Acqua","Anomalo","Antico","Aura","Chakra","Data","Demone","Elettro","Erba","Fuoco","Geo","Ghiaccio","Virus"];
+const TIERS=[["S","--s"],["A","--a"],["B","--b"],["C","--c"],["D","--d"],["U","--u"],["N","--n"]];
+const STK=["PV","ATT","DIF","ATS","DIS","AGI"];
+const ROLES=["Sweeper","Glass cannon","Wallbreaker","Setup","Tank","Supporto","Curatore","Hazard","Disturbo"];
+const ROLE_EN={Supporto:"Support",Curatore:"Healer",Disturbo:"Disruptor"};
+const STYLE_EN={"Catodo e Anodo":"Cathode & Anode",Offensiva:"Offense",Bilanciata:"Balance"};
+const AREA_EN={"tutti i nemici":"all enemies","tutti":"everyone","bersaglio + adiacenti":"target + adjacent","singolo":"single target"};
+const CAT_EN={Fisico:"Physical",Speciale:"Special",Stato:"Status"};
+const OFF=new Set(["Sweeper","Glass cannon","Wallbreaker","Setup"]);
+const MACRO={Sweeper:"DPS","Glass cannon":"DPS",Wallbreaker:"DPS",Setup:"DPS",Tank:"Tank",Curatore:"Healer",Supporto:"Support",Hazard:"Support",Disturbo:"Support"};
+const MACROS=["DPS","Support","Tank","Healer"];
+const CATS=["leg4","leg2","leg1","starter","nfe","std"];
+const CATN={it:{leg4:"Solo leggendari",leg2:"Due leggendari",leg1:"Un leggendario",starter:"Un solo starter",nfe:"Solo non evoluti",std:"Standard (senza leggendari)"},en:{leg4:"Legendaries only",leg2:"Two legendaries",leg1:"One legendary",starter:"One starter",nfe:"Unevolved only",std:"Standard (no legendaries)"}};
+const MCOL={DPS:"#d2452b",Support:"#2f7fd0",Tank:"#7a6a52",Healer:"#2c9a6a"};
+const mb=s=>`<span class="role" style="background:${MCOL[MACRO[s.role]]}">${MACRO[s.role]}</span>`;
+const I18N={
+ it:{nav:["Tier list","Build","Squadre","Team Builder","Database"],stats:["PV","ATT","DIF","ATS","DIS","AGI"],
+  tierNames:{S:"S",A:"A",B:"B",C:"C",D:"D",U:"Uber",N:"NFE"},tierSub:{S:"Top",A:"Forti",B:"Validi",C:"Di nicchia",D:"Deboli",U:"Uber",N:"Non evoluti"},
+  tierH:"Tier list",tierP:"Stima della forza in PvP (Lv 100, 4 contro 4) data da statistiche, SP portati alla squadra, abilità e qualità dei set. Tocca un animon per aprire le sue build.",
+  tierFoot:"Uber = leggendari e boss, di solito vietati nelle amichevoli. NFE = non evoluti, giocabili con la Scatola Ambigua. Tutti i dati vengono dai file del gioco.",
+  buildH:"Build",buildP:"Tutti gli animon catturabili con i loro set competitivi. Tocca una riga per aprire la scheda.",search:"Cerca",searchPh:"Nome, abilità, mossa…",all:"Tutti",type:"Tipo",role:"Ruolo",
+  colAnimon:"Animon",colTypes:"Tipi",colTier:"Tier",colAb:"Abilità",colTot:"Tot",count:n=>n+" animon",
+  base:"Statistiche base",total:"Totale",abil:"Abilità",hidden:"nascosta",aff:"Affinità",weak:"Debole a",res:"Resiste a",imm:"Immune a",refl:"Riflette",
+  overview:"Panoramica",sets:"Set",copy:"Copia",copied:"Copiato",toBuilder:"Nel Team Builder",item:"Strumento",level:"Livello",points:"Punti",ability:"Abilità",
+  alt:"Altre opzioni",threats:"Minacce",threatsP:"Animon forti con mosse che colpiscono le sue debolezze.",walls:"Chi lo ferma",wallsP:"Resistono a quasi tutti i suoi tipi d'attacco.",
+  mates:"Compagni consigliati",matesP:"Resistono ai tipi a cui è debole, senza condividerne le debolezze.",none:"Nessuno in particolare tra i tier S, A e B.",teamsWith:n=>"Squadre con "+n,
+  learn:"Mosse imparabili",lv:"Lv",memo:"Memopietra",notFound:"Animon non trovato.",back:"Torna alle build",
+  ov:(a,tot,types,top,sp,roles)=>`${a} è un ${types.attr} di tipo ${types.list} (il secondo è il tipo nascosto) con ${tot} punti base; i suoi punti forti sono ${top}. ${sp}Qui funziona come ${roles}.`,
+  sp3:"Porta 3 SP alla riserva comune, un vantaggio enorme in un formato dove gli SP sono condivisi. ",sp1:"Porta solo 1 SP: ogni sua azione pesa sulla squadra. ",
+  teamsH:"Squadre",teamsP:"100 squadre da 4 animon diversi, divise per formato: apri un riquadro per vedere le sue squadre e tocca una squadra per le 4 build pensate per giocare insieme. Ogni squadra ha 2 DPS e altri due ruoli diversi tra Support, Tank e Healer (le squadre di soli leggendari almeno un non-DPS), strumenti tutti diversi, buona copertura di tipi e nessuna debolezza comune a 3 membri.",nTeams:n=>n+" squadre",openTeam:"Apri la squadra",allSets:"Tutti i set",
+  tAll:"Tutte",tNo:"Senza leggendari",tUber:"Con leggendari",spTurn:"SP per turno",coverage:"Copertura",sharedW:"Debolezze condivise",noneW:"nessuna",openTB:"Apri nel Team Builder",
+  tbH:"Team Builder",tbP:"Scegli 4 animon e un set per ciascuno: l'analisi mostra SP per turno, copertura, debolezze in comune e strumenti doppi. La squadra resta salvata in questo browser.",
+  clear:"Svuota",copyTeam:"Copia squadra",slot:i=>"Animon "+i,setLbl:i=>"Set "+i,choose:"— scegli —",empty:"Slot vuoto",export:"Esporta",exportLbl:"Squadra in formato testo",
+  great:"Ottimo",enough:"Sufficiente",few:"Poco: aggiungi un animon da 3 SP o Supercarica/Incitamento",roles:"Ruoli",need2:"Servono almeno 2 attaccanti. ",needDef:"Manca un difensore o supporto. ",balanced:"Equilibrio buono.",
+  rules:"Strumenti e regole",dup:"Strumenti doppi: ",nodup:"Nessuno strumento doppio",rep:"Specie ripetuta",legs:n=>n+" leggendari (Uber)",nolegs:"Nessun leggendario",
+  offcov:"Copertura offensiva",notcov:"Tipi non coperti: ",allcov:"Tutti i tipi coperti",weakT:"Debolezze",weakCol:"Deboli",nShared:"Nessuna debolezza condivisa da 2 o più membri",
+  sharedTxt:(t,w,r)=>`${t}: ${w} deboli${r?`, ${r} resiste`:""}`,W:"D",R:"R",
+  dbH:"Database",dbP:"Dati presi dal gioco: statistiche, mosse con versioni + ed EX, abilità con i valori esatti del codice e strumenti tenibili.",
+  dbTabs:["Animon","Mosse","Abilità","Strumenti"],cat:"Categoria",allF:"Tutte",cost:"Costo SP",moveCol:"Mossa",catCol:"Cat.",pow:"Pot.",acc:"Prec.",target:"Bersaglio",effect:"Effetto",
+  moves:n=>n+" mosse",who:"Chi la ha",exact:"Valore esatto",usedIn:"Usato in",setsN:n=>n+" set",loadErr:"Non riesco a caricare i dati. Ricarica la pagina.",title:"AnimonPvP"},
+ en:{nav:["Tier list","Builds","Teams","Team Builder","Database"],stats:["HP","ATK","DEF","SPA","SPD","AGI"],
+  tierNames:{S:"S",A:"A",B:"B",C:"C",D:"D",U:"Uber",N:"NFE"},tierSub:{S:"Top",A:"Strong",B:"Viable",C:"Niche",D:"Weak",U:"Uber",N:"Unevolved"},
+  tierH:"Tier list",tierP:"Estimated PvP strength (Lv 100, 4 vs 4) based on stats, SP brought to the team, abilities and set quality. Tap an Animon to open its builds.",
+  tierFoot:"Uber = legendaries and bosses, usually banned in friendlies. NFE = unevolved, playable with Ambigubox. All data comes from the game files.",
+  buildH:"Builds",buildP:"Every catchable Animon with its competitive sets. Tap a row to open its page.",search:"Search",searchPh:"Name, ability, move…",all:"All",type:"Type",role:"Role",
+  colAnimon:"Animon",colTypes:"Types",colTier:"Tier",colAb:"Abilities",colTot:"Tot",count:n=>n+" Animon",
+  base:"Base stats",total:"Total",abil:"Abilities",hidden:"hidden",aff:"Affinities",weak:"Weak to",res:"Resists",imm:"Immune to",refl:"Reflects",
+  overview:"Overview",sets:"Sets",copy:"Copy",copied:"Copied",toBuilder:"To Team Builder",item:"Item",level:"Level",points:"Points",ability:"Ability",
+  alt:"Other options",threats:"Threats",threatsP:"Strong Animon with moves that hit its weaknesses.",walls:"Checks",wallsP:"They resist almost all of its attacking types.",
+  mates:"Recommended partners",matesP:"They resist the types it is weak to, without sharing its weaknesses.",none:"No particular one among tiers S, A and B.",teamsWith:n=>"Teams with "+n,
+  learn:"Learnable moves",lv:"Lv",memo:"Memostone",notFound:"Animon not found.",back:"Back to builds",
+  ov:(a,tot,types,top,sp,roles)=>`${a} is a ${types.attr} ${types.list} Animon (the second type is the hidden one) with ${tot} base stat points; its strengths are ${top}. ${sp}Here it plays as ${roles}.`,
+  sp3:"It brings 3 SP to the shared pool, a huge advantage in a format where SP are shared. ",sp1:"It brings only 1 SP: every action it takes weighs on the team. ",
+  teamsH:"Teams",teamsP:"100 teams of 4 different Animon, grouped by format: open a box to see its teams and tap a team for the 4 builds made to play together. Every team has 2 DPS plus two different roles among Support, Tank and Healer (legendary-only teams at least one non-DPS), all different items, good type coverage and no weakness shared by 3 members.",nTeams:n=>n+" teams",openTeam:"Open team",allSets:"All sets",
+  tAll:"All",tNo:"No legendaries",tUber:"With legendaries",spTurn:"SP per turn",coverage:"Coverage",sharedW:"Shared weaknesses",noneW:"none",openTB:"Open in Team Builder",
+  tbH:"Team Builder",tbP:"Pick 4 Animon and a set for each: the analysis shows SP per turn, coverage, shared weaknesses and duplicate items. The team stays saved in this browser.",
+  clear:"Clear",copyTeam:"Copy team",slot:i=>"Animon "+i,setLbl:i=>"Set "+i,choose:"— choose —",empty:"Empty slot",export:"Export",exportLbl:"Team as text",
+  great:"Great",enough:"Enough",few:"Low: add a 3 SP Animon or Supercharge/Encourage",roles:"Roles",need2:"You need at least 2 attackers. ",needDef:"A defender or support is missing. ",balanced:"Good balance.",
+  rules:"Items and rules",dup:"Duplicate items: ",nodup:"No duplicate items",rep:"Repeated species",legs:n=>n+" legendaries (Uber)",nolegs:"No legendaries",
+  offcov:"Offensive coverage",notcov:"Types not covered: ",allcov:"Every type covered",weakT:"Weaknesses",weakCol:"Weak",nShared:"No weakness shared by 2 or more members",
+  sharedTxt:(t,w,r)=>`${t}: ${w} weak${r?`, ${r} resist`:""}`,W:"W",R:"R",
+  dbH:"Database",dbP:"Data from the game: stats, moves with + and EX versions, abilities with exact values from the code, and held items.",
+  dbTabs:["Animon","Moves","Abilities","Items"],cat:"Category",allF:"All",cost:"SP cost",moveCol:"Move",catCol:"Cat.",pow:"Pow.",acc:"Acc.",target:"Target",effect:"Effect",
+  moves:n=>n+" moves",who:"Who has it",exact:"Exact value",usedIn:"Used in",setsN:n=>n+" sets",loadErr:"Could not load the data. Reload the page.",title:"AnimonPvP"}};
+let LANG=(()=>{try{return localStorage.getItem("apvp-lang")||((navigator.language||"").startsWith("it")?"it":"en")}catch(e){return "it"}})();
+const L=()=>I18N[LANG];
+const EN=()=>LANG==="en";
+let D=null, BYID={};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const tn=t=>EN()?(TYPE_EN[t]||t):t;
+const rn=r=>EN()?(ROLE_EN[r]||r):r;
+const fm=a=>EN()?a.forme:a.form;
+const full=a=>fm(a)?`${a.name} (${fm(a)})`:a.name;
+const mvn=m=>EN()?(D.moves[m]?.ne||m):m;
+const mvd=m=>EN()?(D.moves[m]?.de||""):(D.moves[m]?.d||"");
+const itn=i=>EN()?(D.items[i]?.en||i):i;
+const itd=i=>EN()?(D.items[i]?.de||""):(D.items[i]?.d||"");
+const sT=s=>EN()?s.te:s.t, sAb=s=>EN()?s.abe:s.ab, sTxt=s=>EN()?s.txte:s.txt;
+const qn=q=>EN()?q.ne:q.n, qd=q=>EN()?q.de:q.d, qx=q=>EN()?q.xe:q.x;
+const tcol=t=>`var(${(TIERS.find(x=>x[0]===t)||["","--d"])[1]})`;
+const ty=(t,h)=>`<span class="ty${h?" hid":""}" style="background:${TYPE_COL[t]||"#777"}">${esc(tn(t))}</span>`;
+const pic=a=>a.img?`<img src="${a.img}" alt="${esc(full(a))}" loading="lazy">`:`<span class="ini">${esc(a.name.slice(0,2))}</span>`;
+const pips=n=>[0,1,2].map(i=>`<i class="pip ${i<n?"on":""}"></i>`).join("");
+const tb=t=>`<span class="tb" style="background:${tcol(t)}">${L().tierNames[t]}</span>`;
+const stcol=v=>v>=120?"var(--good)":v>=90?"var(--teal)":v>=70?"var(--warn)":"var(--bad)";
+const stl=k=>L().stats[STK.indexOf(k)];
+function ls(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
+
+/* ---------- TIER LIST ---------- */
+function pageTier(){
+  const order=a=>-(a.st.reduce((x,y)=>x+y,0)+a.sp*40);
+  const f=ls("apvp-tr")||"all";
+  let h=`<div class="ph"><div><h1>${L().tierH}</h1><p>${L().tierP}</p></div></div>
+  <div class="tabs" role="tablist">${[["all",L().all],...MACROS.map(m=>[m,m])].map(([k,l])=>`<button role="tab" data-tr="${k}" aria-selected="${f===k}">${l}</button>`).join("")}</div><div class="panel">`;
+  for(const [t,v] of TIERS){
+    const list=D.animon.filter(a=>a.tier===t&&(f==="all"||a.sets.some(s=>MACRO[s.role]===f))).sort((a,b)=>order(a)-order(b));
+    if(!list.length)continue;
+    h+=`<div class="tier"><div class="tl" style="background:var(${v})">${L().tierNames[t]}<small>${L().tierSub[t]}</small></div><div class="tc">${list.map(a=>`<a class="mon" href="#a-${a.id}" title="${esc(full(a))}">${pic(a)}<span>${esc(a.name)}${fm(a)?`<br><small>${esc(fm(a))}</small>`:""}</span></a>`).join("")}</div></div>`;
+  }
+  return h+`</div><p class="foot">${L().tierFoot}</p>`;
+}
+
+/* ---------- BUILD (dex) ---------- */
+let dexSort={k:"tier",d:1};
+function dexFilters(){
+  return `<div class="ctrl"><label for="dq">${L().search}<input id="dq" type="search" placeholder="${L().searchPh}" autocomplete="off"></label>
+  <label for="dt">Tier<select id="dt"><option value="">${L().all}</option>${TIERS.map(t=>`<option value="${t[0]}">${L().tierNames[t[0]]}</option>`).join("")}</select></label>
+  <label for="dy">${L().type}<select id="dy"><option value="">${L().all}</option>${TYPES.map(t=>`<option value="${t}">${tn(t)}</option>`).join("")}</select></label>
+  <label for="dr">${L().role}<select id="dr"><option value="">${L().all}</option>${MACROS.map(t=>`<option>${t}</option>`).join("")}</select></label>
+  <span class="count" id="dc"></span></div>
+  <div class="panel scroll"><table class="dt" id="dex"><thead><tr><th data-k="img"></th><th data-k="name">${L().colAnimon}</th><th data-k="types">${L().colTypes}</th><th data-k="tier">${L().colTier}</th><th data-k="ab">${L().colAb}</th>${L().stats.map((s,i)=>`<th data-k="s${i}" data-num>${s}</th>`).join("")}<th data-k="tot" data-num>${L().colTot}</th><th data-k="sp" data-num>SP</th></tr></thead><tbody></tbody></table></div>`}
+function pageBuild(){return `<div class="ph"><div><h1>${L().buildH}</h1><p>${L().buildP}</p></div></div>`+dexFilters()}
+function fillDex(){
+  const q=$("#dq").value.trim().toLowerCase(),t=$("#dt").value,y=$("#dy").value,r=$("#dr").value;
+  const key=a=>({name:full(a),tier:"SABCDUN".indexOf(a.tier)*1000-a.st.reduce((x,z)=>x+z,0),types:a.types[0],ab:a.q[0]?qn(a.q[0]):"",tot:a.st.reduce((x,z)=>x+z,0),sp:a.sp,img:full(a),...Object.fromEntries(a.st.map((v,i)=>["s"+i,v]))}[dexSort.k]);
+  const rows=D.animon.filter(a=>{const hay=(full(a)+" "+a.name+" "+a.q.map(x=>x.n+" "+x.ne).join(" ")+" "+a.sets.map(s=>s.mv.map(m=>m+" "+(D.moves[m]?.ne||"")).join(" ")+" "+s.ab+" "+s.abe+" "+s.it+" "+s.ite+" "+s.role).join(" ")).toLowerCase();
+    return (!q||hay.includes(q))&&(!t||a.tier===t)&&(!y||a.types.includes(y))&&(!r||a.sets.some(s=>MACRO[s.role]===r))})
+    .sort((a,b)=>{const x=key(a),z=key(b);return (typeof x==="number"?x-z:String(x).localeCompare(z))*dexSort.d});
+  $("#dex tbody").innerHTML=rows.map(a=>{const tot=a.st.reduce((x,y)=>x+y,0);return `<tr class="row" data-id="${a.id}" tabindex="0"><td>${pic(a)}</td><td class="nm">${esc(a.name)}${fm(a)?` <small>${esc(fm(a))}</small>`:""}</td><td>${a.types.map((t,i)=>ty(t,i>0)).join(" ")}</td><td>${tb(a.tier)}</td><td>${a.q.map(x=>esc(qn(x))+(x.h?'<span class="hidtag">N</span>':"")).join("<br>")}</td>${a.st.map(v=>`<td class="num">${v}</td>`).join("")}<td class="num"><b>${tot}</b></td><td class="num">${a.sp}</td></tr>`}).join("");
+  $("#dc").textContent=L().count(rows.length);
+}
+function bindDex(){["dq","dt","dy","dr"].forEach(i=>$("#"+i).addEventListener("input",fillDex));
+  $("#dex thead").addEventListener("click",e=>{const th=e.target.closest("th");if(!th||th.dataset.k==="img")return;dexSort=dexSort.k===th.dataset.k?{k:th.dataset.k,d:-dexSort.d}:{k:th.dataset.k,d:th.dataset.num!==undefined?-1:1};fillDex()});
+  $("#dex tbody").addEventListener("click",e=>{const tr=e.target.closest("tr.row");if(tr)location.hash="a-"+tr.dataset.id});
+  $("#dex tbody").addEventListener("keydown",e=>{const tr=e.target.closest("tr.row");if(tr&&e.key==="Enter")location.hash="a-"+tr.dataset.id});
+  fillDex()}
+
+/* ---------- PAGINA ANIMON ---------- */
+const ptsTxt=s=>STK.filter(k=>s.pts[k]).map(k=>`${s.pts[k]} ${stl(k)}`).join(" / ");
+function pasteText(a,s,ovIt){return `${full(a)} @ ${itn(ovIt||s.it)}\n${L().ability}: ${sAb(s)}\n${L().level}: 100\n${L().points}: ${ptsTxt(s)}\n${s.mv.map(m=>"- "+mvn(m)).join("\n")}`}
+function setHTML(a,s,i,ovIt,note,mi){
+  const itx=ovIt||s.it;
+  const rows=s.mv.map(m=>{const x=D.moves[m];return `<tr><td>${esc(mvn(m))}${x.area?`<span class="area">${esc(EN()?AREA_EN[x.area]:x.area)}</span>`:""}</td><td>${ty(x.t)}</td><td class="num">${x.p||"—"}${x.a<100?` <small>${x.a}%</small>`:""}</td><td class="num"><span class="cost" title="${x.sp} SP">${"<i></i>".repeat(x.sp)||"0"}</span></td></tr>`}).join("");
+  return `<div class="set"><div class="seth"><h3>${esc(sT(s))}</h3><span>${mb(s)}${MACRO[s.role]!==rn(s.role)?` <span class="role">${esc(rn(s.role))}</span>`:""} ${mi===undefined?`<button class="btn ghost" data-copy="${i}" style="padding:3px 10px;font-size:.8rem">${L().copy}</button> <button class="btn ghost" data-tb="${i}" style="padding:3px 10px;font-size:.8rem">${L().toBuilder}</button>`:`<a class="btn ghost" href="#a-${a.id}" style="padding:3px 10px;font-size:.8rem;text-decoration:none">${L().allSets}</a>`}</span></div>
+  <div class="setb"><pre class="paste">${esc(full(a))} <span class="k">@</span> ${esc(itn(itx))}
+<span class="k">${L().ability}:</span> ${esc(sAb(s))}${s.abH?` (${L().hidden})`:""}
+<span class="k">${L().level}:</span> 100
+<span class="k">${L().points}:</span> ${esc(ptsTxt(s))}
+${s.mv.map(m=>`<span class="mvl" data-mv="${esc(m)}" role="button" tabindex="0">- ${esc(mvn(m))}</span>`).join("\n")}</pre>
+  <div class="mvtab"><table>${rows}</table></div></div>
+  <div class="mvdesc" hidden></div>
+  ${note?`<p class="settxt" style="color:var(--teal)"><b>${esc(note)}</b></p>`:""}<p class="settxt"><b>${esc(itn(itx))}:</b> ${esc(itd(itx))} ${esc(sTxt(s))}</p></div>`}
+function miniLinks(list){return list.length?`<div class="minis">${list.map(x=>{const b=BYID[x.id];return b?`<a class="mini" href="#a-${b.id}">${pic(b)}<span><b>${esc(full(b))}</b><small>${x.why.map(tn).join(", ")}</small></span></a>`:""}).join("")}</div>`:`<p class="overview" style="color:var(--muted)">${L().none}</p>`}
+function overview(a){
+  const tot=a.st.reduce((x,y)=>x+y,0);
+  const roles=[...new Set(a.sets.map(s=>rn(s.role)))].join(", ").toLowerCase();
+  const sp=a.sp>=3?L().sp3:a.sp===1?L().sp1:"";
+  const top=a.top.map(stl).join(EN()?" and ":" e ");
+  return esc(L().ov(full(a),tot,{attr:a.attr,list:a.types.map(tn).join(" / ")},top,sp,roles))+((EN()?a.notae:a.nota)?" "+esc(EN()?a.notae:a.nota):"")}
+function pageAnimon(id){
+  const a=BYID[id];if(!a)return `<div class="empty">${L().notFound} <a href="#build">${L().back}</a></div>`;
+  const tot=a.st.reduce((x,y)=>x+y,0);
+  const aff=(k,l)=>a.w[k].length?`<div><span class="lab">${l}</span>${a.w[k].map(t=>ty(t)).join("")}</div>`:"";
+  const inTeams=D.teams.map((t,i)=>[t,i]).filter(([t])=>t.m.some(m=>m[0]===a.id));
+  const Lr=D.learn[a.id]||{lv:[],memo:[]};
+  return `<div class="panel"><div class="ahead">${pic(a)}<div><h1>${esc(a.name)}${fm(a)?`<em>${esc(fm(a))}</em>`:""}</h1><div class="meta">${a.types.map((t,i)=>ty(t,i>0)).join("")}<span class="attr">${esc(a.attr)}</span><span title="SP">SP ${pips(a.sp)}</span><span style="color:var(--muted);font-size:.85rem">${esc(EN()?a.ruoloe:a.ruolo)}</span></div></div><div class="tbbox">${tb(a.tier)}</div></div></div>
+  <div class="cols"><div class="side">
+   <div class="panel"><div class="bar">${L().base}</div><div class="pad"><div class="stats">${a.st.map((v,i)=>`<div class="st"><span>${L().stats[i]}</span><span>${v}</span><span class="tr"><i style="width:${Math.min(100,v/170*100)}%;background:${stcol(v)}"></i></span></div>`).join("")}</div><div style="font-family:var(--mono);font-size:.78rem;color:var(--muted);margin-top:6px">${L().total} ${tot}</div></div></div>
+   <div class="panel"><div class="bar">${L().abil}</div><div class="pad" style="display:grid;gap:8px;font-size:.86rem">${a.q.map(q=>`<div><b>${esc(qn(q))}</b>${q.h?`<span class="hidtag">${L().hidden}</span>`:""}<br><span style="color:var(--muted)">${esc(qd(q))}</span>${qx(q)?`<span class="xv">${esc(qx(q))}</span>`:""}</div>`).join("")||"—"}</div></div>
+   <div class="panel"><div class="bar">${L().aff}</div><div class="pad aff">${aff("W",L().weak)}${aff("R",L().res)}${aff("I",L().imm)}${aff("X",L().refl)}</div></div>
+  </div><div>
+   <div class="sec" style="margin-top:0"><h2>${L().overview}</h2><p class="overview">${overview(a)}</p></div>
+   <div class="sec"><h2>${L().sets}</h2>${a.sets.map((s,i)=>setHTML(a,s,i)).join("")}</div>
+   ${a.alt.length?`<div class="sec"><h2>${L().alt}</h2><div class="chiplist">${a.alt.map(m=>`<span class="chip" title="${esc(mvd(m))}">${esc(mvn(m))} <small style="color:var(--muted)">${D.moves[m]?.p||""}</small></span>`).join("")}</div></div>`:""}
+   <div class="sec"><h2>${L().threats}</h2><p class="overview" style="color:var(--muted);margin-bottom:6px">${L().threatsP}</p>${miniLinks(a.threats)}</div>
+   <div class="sec"><h2>${L().walls}</h2><p class="overview" style="color:var(--muted);margin-bottom:6px">${L().wallsP}</p>${miniLinks(a.walls)}</div>
+   <div class="sec"><h2>${L().mates}</h2><p class="overview" style="color:var(--muted);margin-bottom:6px">${L().matesP}</p>${miniLinks(a.mates)}</div>
+   ${inTeams.length?`<div class="sec"><h2>${esc(L().teamsWith(a.name))}</h2><div class="teams">${inTeams.map(([t,i])=>teamCard(t,i)).join("")}</div></div>`:""}
+   <div class="sec"><h2>${L().learn}</h2><div class="panel pad"><div class="learn">${Lr.lv.map(([n,ne,l])=>`<div>${esc(EN()?ne:n)}<span>${L().lv} ${l||1}</span></div>`).join("")}${Lr.memo.map(([n,ne])=>`<div>${esc(EN()?ne:n)}<span>${L().memo}</span></div>`).join("")}</div></div></div>
+  </div></div>`;
+}
+function bindAnimon(id){
+  const a=BYID[id];if(!a)return;
+  const showMv=mv=>{const box=mv.closest(".set").querySelector(".mvdesc");box.hidden=false;box.innerHTML=`<b>${esc(mvn(mv.dataset.mv))}</b>: ${esc(mvd(mv.dataset.mv))}`};
+  $("#app").addEventListener("click",e=>{
+    const mv=e.target.closest(".mvl");if(mv){showMv(mv);return}
+    const c=e.target.closest("[data-copy]");if(c){copy(pasteText(a,a.sets[+c.dataset.copy]),c);return}
+    const t=e.target.closest("[data-tb]");if(t){const st=ls("apvp-team")||[null,null,null,null];const k=st.findIndex(x=>!x);st[k<0?3:k]=[a.id,+t.dataset.tb];ls("apvp-team",st);location.hash="builder"}
+  });
+  $("#app").addEventListener("keydown",e=>{const mv=e.target.closest(".mvl");if(mv&&(e.key==="Enter"||e.key===" ")){e.preventDefault();showMv(mv)}});
+}
+function copy(text,btn){const done=()=>{const o=btn.textContent;btn.textContent=L().copied;setTimeout(()=>btn.textContent=o,1200)};
+  const fallback=()=>{const ta=document.createElement("textarea");ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");done()}catch(e){}ta.remove()};
+  try{navigator.clipboard.writeText(text).then(done,fallback)}catch(e){fallback()}}
+
+/* ---------- SQUADRE ---------- */
+function teamName(t){const star=t.m.map(m=>BYID[m[0]]).find(a=>a&&(a.name+(a.form?" "+a.form:""))===t.star);return `${EN()?(STYLE_EN[t.style]||t.style):t.style} · ${star?full(star):t.star}`}
+function teamCard(t,i){
+  return `<div class="team"><h3><a href="#t-${i}" style="color:inherit">${esc(teamName(t))}</a>${t.leg?'<span class="tb" style="background:var(--u);font-size:.7rem">Uber</span>':""}</h3>
+  <div class="tmem">${t.m.map(([id,si],k)=>{const a=BYID[id];const s=a.sets[si];return `<a href="#t-${i}" title="${esc(full(a))}: ${esc(sT(s))}">${pic(a)}<b>${esc(a.name)}</b>${mb(s)}<span style="color:var(--muted)">${esc(itn(t.items[k]))}</span></a>`}).join("")}</div>
+  <div class="tinfo"><div style="color:var(--ink)">${esc(EN()?t.whye:t.why)}</div><div><span class="lab">${L().spTurn}</span> <b>${t.sp}</b></div><div><span class="lab">${L().coverage}</span> ${t.cov.map(x=>ty(x)).join(" ")}</div>
+  <div><span class="lab">${L().sharedW}</span> ${Object.keys(t.weak).length?Object.entries(t.weak).map(([k,v])=>ty(k)+` <small>x${v}</small>`).join(" "):`<span class='ok'>${L().noneW}</span>`}</div>
+  <div style="display:flex;gap:6px;flex-wrap:wrap"><a class="btn" href="#t-${i}" style="padding:3px 10px;font-size:.8rem;text-decoration:none">${L().openTeam}</a><button class="btn ghost" data-open="${i}" style="padding:3px 10px;font-size:.8rem">${L().openTB}</button></div></div></div>`}
+function pageTeams(){
+  const open=ls("apvp-open")||{};
+  return `<div class="ph"><div><h1>${L().teamsH}</h1><p>${L().teamsP}</p></div></div>
+  ${CATS.map(c=>{const list=D.teams.map((t,i)=>[t,i]).filter(([t])=>t.cat===c);return `<details class="fmt" data-cat="${c}"${open[c]?" open":""}><summary><span>${esc(CATN[LANG][c])}</span><small>${L().nTeams(list.length)}</small></summary><div class="teams">${list.map(([t,i])=>teamCard(t,i)).join("")}</div></details>`}).join("")}`}
+function bindTeams(){document.querySelectorAll("details.fmt").forEach(d=>d.addEventListener("toggle",()=>{const o=ls("apvp-open")||{};o[d.dataset.cat]=d.open;ls("apvp-open",o)}))}
+function pageTeam(i){
+  const t=D.teams[i];if(!t)return `<div class="empty">${L().notFound}</div>`;
+  const notes=EN()?t.inotee:t.inote;
+  return `<div class="ph"><div><p style="margin:0"><a href="#squadre">${L().teamsH}</a> · ${esc(CATN[LANG][t.cat])}</p><h1>${esc(teamName(t))}</h1><p>${esc(EN()?t.whye:t.why)}</p></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost" id="tcopy">${L().copyTeam}</button><button class="btn" data-open="${i}">${L().openTB}</button></div></div>
+  <div class="panel pad" style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-bottom:14px"><div><span class="lab">${L().spTurn}</span> <b class="big" style="font-size:1.2rem">${t.sp}</b></div><div><span class="lab">${L().coverage}</span> ${t.cov.map(x=>ty(x)).join(" ")}</div><div><span class="lab">${L().sharedW}</span> ${Object.keys(t.weak).length?Object.entries(t.weak).map(([k,v])=>ty(k)+` <small>x${v}</small>`).join(" "):`<span class="ok">${L().noneW}</span>`}</div></div>
+  ${t.m.map(([id,si],k)=>{const a=BYID[id];return `<div class="sec"><h2 style="display:flex;align-items:center;gap:10px"><a href="#a-${a.id}" style="display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none">${pic(a)}${esc(full(a))}</a> ${tb(a.tier)}</h2>${setHTML(a,a.sets[si],si,t.items[k],notes[k],k)}</div>`}).join("")}`}
+function bindTeam(i){const t=D.teams[i];if(!t)return;
+  const b=$("#tcopy");if(b)b.addEventListener("click",()=>copy(t.m.map(([id,si],k)=>pasteText(BYID[id],BYID[id].sets[si],t.items[k])).join("\n\n"),b));
+  $("#app").addEventListener("click",e=>{const mv=e.target.closest(".mvl");if(mv){const box=mv.closest(".set").querySelector(".mvdesc");box.hidden=false;box.innerHTML=`<b>${esc(mvn(mv.dataset.mv))}</b>: ${esc(mvd(mv.dataset.mv))}`}})}
+document.addEventListener("click",e=>{const o=e.target.closest("[data-open]");if(o&&D){const t=D.teams[+o.dataset.open];ls("apvp-team",t.m.map((x,k)=>[x[0],x[1],t.items[k]]));location.hash="builder"}});
+
+/* ---------- TEAM BUILDER ---------- */
+function atkTypes(a,s){if(s.ab==="Noncuranza")return["Senza tipo"];return [...new Set(s.mv.map(m=>D.moves[m]).filter(x=>x&&x.c!=="Stato"&&x.p>0&&x.t!=="Normale").map(x=>x.t))]}
+function pageBuilder(){
+  const opts=`<option value="">${L().choose}</option>`+D.animon.slice().sort((a,b)=>full(a).localeCompare(full(b))).map(a=>`<option value="${a.id}">${esc(full(a))} (${L().tierNames[a.tier]})</option>`).join("");
+  return `<div class="ph"><div><h1>${L().tbH}</h1><p>${L().tbP}</p></div><div style="display:flex;gap:8px"><button class="btn ghost" id="tbclear">${L().clear}</button><button class="btn" id="tbcopy">${L().copyTeam}</button></div></div>
+  <div class="slots">${[0,1,2,3].map(i=>`<div class="slot" data-s="${i}"><label for="tm${i}" class="lab">${L().slot(i+1)}</label><select id="tm${i}">${opts}</select><select id="ts${i}" aria-label="${L().setLbl(i+1)}"></select><select id="ti${i}" aria-label="${L().item} ${i+1}"></select><div class="info"></div></div>`).join("")}</div>
+  <div class="ana" id="ana"></div>
+  <div class="sec"><h2>${L().export}</h2><textarea id="tbtext" readonly aria-label="${L().exportLbl}"></textarea></div>`}
+function bindBuilder(){
+  let team=ls("apvp-team")||[null,null,null,null];
+  const sync=()=>{ls("apvp-team",team);analyse()};
+  [0,1,2,3].forEach(i=>{
+    const m=$("#tm"+i),s=$("#ts"+i);
+    const it=$("#ti"+i);
+    const fillItems=()=>{const a=BYID[m.value];it.innerHTML=a?Object.keys(D.items).map(n=>`<option value="${esc(n)}">${esc(itn(n))}</option>`).join(""):"";it.disabled=!a;if(a&&team[i])it.value=team[i][2]||a.sets[team[i][1]||0].it};
+    const fillSets=()=>{const a=BYID[m.value];s.innerHTML=a?a.sets.map((x,k)=>`<option value="${k}">${esc(sT(x))} · ${esc(rn(x.role))}</option>`).join(""):"";s.disabled=!a};
+    if(team[i]&&BYID[team[i][0]]){m.value=team[i][0];fillSets();s.value=team[i][1]||0;fillItems()}else{fillSets();fillItems()}
+    m.addEventListener("change",()=>{fillSets();team[i]=m.value?[m.value,0,null]:null;fillItems();sync()});
+    s.addEventListener("change",()=>{if(team[i]){team[i][1]=+s.value;team[i][2]=null;fillItems();sync()}});
+    it.addEventListener("change",()=>{if(team[i]){team[i][2]=it.value;sync()}});
+  });
+  $("#tbclear").addEventListener("click",()=>{team=[null,null,null,null];[0,1,2,3].forEach(i=>{$("#tm"+i).value="";$("#ts"+i).innerHTML="";$("#ti"+i).innerHTML=""});sync()});
+  $("#tbcopy").addEventListener("click",e=>copy($("#tbtext").value,e.target));
+  function analyse(){
+    const mem=team.map(x=>x&&BYID[x[0]]?{a:BYID[x[0]],s:BYID[x[0]].sets[x[1]||0],it:x[2]||BYID[x[0]].sets[x[1]||0].it}:null);
+    mem.forEach((x,i)=>{const box=document.querySelector(`.slot[data-s="${i}"] .info`);box.innerHTML=x?`<div class="pick">${pic(x.a)}<div>${mb(x.s)} ${x.a.types.map((t,k)=>ty(t,k>0)).join(" ")}<br><small>${esc(sAb(x.s))}</small></div></div><ul>${x.s.mv.map(m=>`<li>${esc(mvn(m))}</li>`).join("")}</ul>`:`<small style='color:var(--muted)'>${L().empty}</small>`});
+    const M=mem.filter(Boolean);
+    if(!M.length){$("#ana").innerHTML="";$("#tbtext").value="";return}
+    const sp=M.reduce((t,x)=>t+x.a.sp+(x.s.ab==="Supercarica"?1:0)+(x.s.ab==="Secondo i piani"?1:0)-(x.s.ab==="Tuttofare"?1:0),0);
+    const cov=new Set(M.flatMap(x=>atkTypes(x.a,x.s)));
+    const items={};M.forEach(x=>items[x.it]=(items[x.it]||0)+1);
+    const dup=Object.entries(items).filter(([,n])=>n>1).map(([k])=>itn(k));
+    const species={};M.forEach(x=>species[x.a.name]=(species[x.a.name]||0)+1);
+    const roles=M.map(x=>x.s.role);const off=roles.filter(r=>OFF.has(r)).length,df=roles.length-off;
+    const legs=M.filter(x=>x.a.tier==="U").length;
+    let wm=`<table class="wm"><tr><th></th>${M.map(x=>`<th title="${esc(full(x.a))}">${esc(x.a.name.slice(0,4))}</th>`).join("")}<th>${L().weakCol}</th></tr>`;
+    const shared=[];
+    for(const t of TYPES){let w=0,r=0;const cells=M.map(x=>{if(x.a.w.W.includes(t)){w++;return`<td class="w">${L().W}</td>`}if(x.a.w.R.includes(t)||x.a.w.I.includes(t)||x.a.w.X.includes(t)){r++;return`<td class="r">${L().R}</td>`}return"<td></td>"}).join("");
+      if(w>=2)shared.push([t,w,r]);wm+=`<tr><th style="text-align:left">${tn(t)}</th>${cells}<td class="${w>=3?"ko":w==2&&!r?"wa":""}">${w||""}</td></tr>`}
+    wm+="</table>";
+    const notcov=TYPES.filter(t=>!cov.has(t)).map(tn);
+    $("#ana").innerHTML=`<div class="box"><h3>${L().spTurn}</h3><div class="big ${sp>=9?"ok":sp>=8?"wa":"ko"}">${sp}</div><small>${sp>=9?L().great:sp>=8?L().enough:L().few}</small></div>
+    <div class="box"><h3>${L().roles}</h3><div>${M.map(x=>mb(x.s)+(MACRO[x.s.role]!==rn(x.s.role)?` <span class="chip">${esc(rn(x.s.role))}</span>`:"")).join(" ")}</div><small class="${off>=2&&df>=1?"ok":"wa"}">${off<2?L().need2:""}${df<1?L().needDef:""}${off>=2&&df>=1?L().balanced:""}</small></div>
+    <div class="box"><h3>${L().rules}</h3>${dup.length?`<div class="ko">${L().dup}${dup.map(esc).join(", ")}</div>`:`<div class="ok">${L().nodup}</div>`}${Object.values(species).some(n=>n>1)&&!M.every(x=>x.a.name==="Veveso")?`<div class="wa">${L().rep}</div>`:""}<div class="${legs>2?"ko":legs?"wa":"ok"}">${legs?L().legs(legs):L().nolegs}</div></div>
+    <div class="box"><h3>${L().offcov}</h3><div>${[...cov].map(t=>ty(t)).join(" ")||"—"}</div>${cov.has("Senza tipo")?"":`<small>${notcov.length?L().notcov+notcov.join(", "):L().allcov}</small>`}</div>
+    <div class="box" style="grid-column:1/-1"><h3>${L().weakT}</h3><div class="scroll">${wm}</div><small>${shared.length?shared.map(([t,w,r])=>L().sharedTxt(tn(t),w,r)).join(" · "):L().nShared}</small></div>`;
+    $("#tbtext").value=M.map(x=>pasteText(x.a,x.s,x.it)).join("\n\n");
+  }
+  analyse();
+}
+
+/* ---------- DATABASE ---------- */
+let dbTab="animon",mvSort={k:"n",d:1};
+function pageDB(){
+  return `<div class="ph"><div><h1>${L().dbH}</h1><p>${L().dbP}</p></div></div>
+  <div class="tabs" role="tablist">${["animon","mosse","abilita","strumenti"].map((k,i)=>`<button role="tab" data-db="${k}" aria-selected="${dbTab===k}">${L().dbTabs[i]}</button>`).join("")}</div><div id="dbc"></div>`}
+function fillDB(){
+  const c=$("#dbc");
+  if(dbTab==="animon"){c.innerHTML=dexFilters();bindDex();return}
+  if(dbTab==="mosse"){
+    c.innerHTML=`<div class="ctrl"><label for="mq">${L().search}<input id="mq" type="search" placeholder="${L().searchPh}" autocomplete="off"></label><label for="mt">${L().type}<select id="mt"><option value="">${L().all}</option>${[...TYPES,"Normale"].map(t=>`<option value="${t}">${tn(t)}</option>`).join("")}</select></label><label for="mc">${L().cat}<select id="mc"><option value="">${L().allF}</option>${["Fisico","Speciale","Stato"].map(c=>`<option value="${c}">${EN()?CAT_EN[c]:c}</option>`).join("")}</select></label><label for="ms">${L().cost}<select id="ms"><option value="">${L().all}</option>${[0,1,2,3,4,5].map(n=>`<option>${n}</option>`).join("")}</select></label><span class="count" id="mcnt"></span></div>
+    <div class="panel scroll"><table class="dt" id="mvt"><thead><tr><th data-k="n">${L().moveCol}</th><th data-k="t">${L().type}</th><th data-k="c">${L().catCol}</th><th data-k="p" data-num>${L().pow}</th><th data-k="pp" data-num>+</th><th data-k="px" data-num>EX</th><th data-k="a" data-num>${L().acc}</th><th data-k="sp" data-num>SP</th><th data-k="area">${L().target}</th><th data-k="d">${L().effect}</th></tr></thead><tbody></tbody></table></div>`;
+    const draw=()=>{const q=$("#mq").value.trim().toLowerCase(),t=$("#mt").value,ca=$("#mc").value,s=$("#ms").value;
+      const nm=m=>EN()?m.en:m.n;
+      const rows=D.dbmoves.filter(m=>!/test/i.test(m.en)&&(!q||(m.n+" "+m.en+" "+m.d+" "+m.de).toLowerCase().includes(q))&&(!t||m.t===t)&&(!ca||m.c===ca)&&(s===""||m.sp===+s))
+        .sort((a,b)=>{const k=mvSort.k==="n"?null:mvSort.k;const x=k?a[k]:nm(a),y=k?b[k]:nm(b);return (typeof x==="number"||typeof y==="number"?(x??-1)-(y??-1):String(x).localeCompare(String(y)))*mvSort.d});
+      $("#mvt tbody").innerHTML=rows.map(m=>`<tr><td class="nm">${esc(nm(m))}<br><small>${esc(EN()?m.n:m.en)}</small></td><td>${ty(m.t)}</td><td>${EN()?CAT_EN[m.c]:m.c}</td><td class="num">${m.p||"—"}</td><td class="num">${m.pp??""}</td><td class="num">${m.px??""}</td><td class="num">${m.a}</td><td class="num">${m.sp}</td><td><small>${esc(EN()?AREA_EN[m.area||"singolo"]:(m.area||"singolo"))}</small></td><td><small>${esc(EN()?m.de:m.d)}</small></td></tr>`).join("");
+      $("#mcnt").textContent=L().moves(rows.length)};
+    ["mq","mt","mc","ms"].forEach(i=>$("#"+i).addEventListener("input",draw));
+    $("#mvt thead").addEventListener("click",e=>{const th=e.target.closest("th");if(!th)return;mvSort=mvSort.k===th.dataset.k?{k:th.dataset.k,d:-mvSort.d}:{k:th.dataset.k,d:th.dataset.num!==undefined?-1:1};draw()});
+    draw();return}
+  if(dbTab==="abilita"){c.innerHTML=`<div class="panel scroll"><table class="dt"><thead><tr><th>${L().colAb}</th><th>${L().effect}</th><th>${L().exact}</th><th>${L().who}</th></tr></thead><tbody>${D.abil.slice().sort((a,b)=>(EN()?a.ne:a.n).localeCompare(EN()?b.ne:b.n)).map(x=>{const who=D.animon.filter(a=>!a.nfe&&a.q.some(q=>q.n===x.n));return `<tr><td class="nm">${esc(EN()?x.ne:x.n)}<br><small>${esc(EN()?x.n:x.ne)}</small></td><td>${esc(EN()?x.de:x.d)}</td><td><small>${esc(EN()?x.xe:x.x)}</small></td><td>${who.map(a=>`<a href="#a-${a.id}">${esc(full(a))}</a>`).join(", ")}</td></tr>`}).join("")}</tbody></table></div>`;return}
+  if(dbTab==="strumenti"){c.innerHTML=`<div class="panel scroll"><table class="dt"><thead><tr><th>${L().item}</th><th>${L().effect}</th><th>${L().usedIn}</th></tr></thead><tbody>${Object.keys(D.items).map(n=>`<tr><td class="nm">${esc(itn(n))}<br><small>${esc(EN()?n:D.items[n].en)}</small></td><td>${esc(itd(n))}</td><td class="num" style="text-align:left">${L().setsN(D.animon.reduce((t,a)=>t+a.sets.filter(s=>s.it===n).length,0))}</td></tr>`).join("")}</tbody></table></div>`;return}
+}
+function bindDB(){$("#app").addEventListener("click",e=>{const b=e.target.closest("[data-db]");if(b){dbTab=b.dataset.db;document.querySelectorAll("[data-db]").forEach(x=>x.setAttribute("aria-selected",x===b));fillDB()}});fillDB()}
+
+/* ---------- ROUTER + LINGUA ---------- */
+const ROUTES=["tier","build","squadre","builder","database"];
+function drawNav(sec){$("#mainnav").innerHTML=ROUTES.map((r,i)=>`<a href="#${r}" data-r="${r}"${r===sec?' aria-current="page"':""}>${L().nav[i]}</a>`).join("");
+  document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===LANG));document.documentElement.lang=LANG}
+function render(keepScroll){
+  const h=(location.hash||"#tier").slice(1);const app=$("#app");
+  const fresh=app.cloneNode(false);app.replaceWith(fresh);
+  const sec=h.startsWith("a-")?"build":h.startsWith("t-")?"squadre":(ROUTES.includes(h)?h:"tier");
+  drawNav(sec);
+  const T=L().title;
+  if(h==="tier"||!ROUTES.includes(h)&&!h.startsWith("a-")&&!h.startsWith("t-"))setTimeout(()=>{document.querySelectorAll("[data-tr]").forEach(b=>b.addEventListener("click",()=>{ls("apvp-tr",b.dataset.tr);render(true)}))},0);
+  if(h.startsWith("t-")){fresh.innerHTML=pageTeam(+h.slice(2));bindTeam(+h.slice(2));document.title=`${D.teams[+h.slice(2)]?teamName(D.teams[+h.slice(2)]):""} · ${T}`}
+  else if(h.startsWith("a-")){fresh.innerHTML=pageAnimon(h.slice(2));bindAnimon(h.slice(2));document.title=`${BYID[h.slice(2)]?full(BYID[h.slice(2)]):"Animon"} · ${T}`}
+  else if(h==="build"){fresh.innerHTML=pageBuild();bindDex();document.title=`${L().nav[1]} · ${T}`}
+  else if(h==="squadre"){fresh.innerHTML=pageTeams();bindTeams();document.title=`${L().nav[2]} · ${T}`}
+  else if(h==="builder"){fresh.innerHTML=pageBuilder();bindBuilder();document.title=`${L().nav[3]} · ${T}`}
+  else if(h==="database"){fresh.innerHTML=pageDB();bindDB();document.title=`${L().nav[4]} · ${T}`}
+  else {fresh.innerHTML=pageTier();document.title=T}
+  if(!keepScroll)window.scrollTo(0,0);
+}
+document.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click",()=>{LANG=b.dataset.lang;try{localStorage.setItem("apvp-lang",LANG)}catch(e){}render(true)}));
+async function boot(){
+  drawNav("tier");
+  try{D=await (await fetch("data.json")).json()}catch(e){$("#app").innerHTML=`<div class="empty">${L().loadErr}</div>`;return}
+  D.animon.forEach(a=>BYID[a.id]=a);
+  window.addEventListener("hashchange",()=>render(false));render(false);
+}
+boot();
+</script>
+
+</body>
+</html>
