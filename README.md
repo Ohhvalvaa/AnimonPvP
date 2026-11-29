@@ -7,7 +7,7 @@ Competitive PvP resource for **LumenTale**: tier list, Smogon-style builds for e
 ## Sections
 - **Tier list** – estimated PvP strength (Lv 100, 4 vs 4), filterable by DPS / Support / Tank / Healer.
 - **Builds** – 1–3 sets per Animon: ability, held item, 5 moves (with EX upgrades), stat points, explanation, threats, checks and partners.
-- **Teams** – 445 teams of 4 different Animon (no repeated quartet), each with the member that should use Synchronicity, in 6 formats (legendaries only, two legendaries, one legendary, one starter, unevolved only, standard).
+- **Teams** – 445 teams of 4 different Animon (no repeated quartet), each with the member that should use Synchronicity, in 6 formats (legendaries only, two legendaries, one legendary, one starter, unevolved only, ranked), with filters and sorting.
 - **Team Builder** – 6 editable slots (ability, item, 5 moves, stat points or a ready set), SP per turn, roles, team defence and offensive coverage, saved teams, text import/export.
 - **Database** – Animon stats and learnsets, every move with + / EX values, abilities with exact values from the game code, held items.
 

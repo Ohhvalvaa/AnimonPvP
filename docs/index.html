@@ -70,6 +70,7 @@ main{max-width:1240px;margin:0 auto;padding-block:22px 60px;padding-left:max(16p
 .hidtag{font-size:.66rem;border:1px dashed var(--muted);color:var(--muted);padding:0 5px;border-radius:2px;margin-left:4px;vertical-align:middle}
 /* controls */
 .ctrl{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-bottom:12px}
+.team h3{flex-wrap:wrap}.tfmt{display:block;flex-basis:100%;font-family:var(--body);font-weight:500;font-size:.74rem;color:var(--muted);margin-top:2px}
 .tfbar label{min-width:0}.tfbar select,.tfbar input{max-width:200px}
 .ctrl label{display:grid;gap:3px;font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
 input,select,button{font:inherit}
@@ -249,7 +250,7 @@ const OFF=new Set(["Sweeper","Glass cannon","Wallbreaker","Setup"]);
 const MACRO={Sweeper:"DPS","Glass cannon":"DPS",Wallbreaker:"DPS",Setup:"DPS",Tank:"Tank",Curatore:"Healer",Supporto:"Support",Hazard:"Support",Disturbo:"Support"};
 const MACROS=["DPS","Support","Tank","Healer"];
 const CATS=["leg4","leg2","leg1","starter","nfe","std"];
-const CATN={it:{leg4:"Solo leggendari",leg2:"Due leggendari",leg1:"Un leggendario",starter:"Un solo starter",nfe:"Solo non evoluti",std:"Standard (senza leggendari)"},en:{leg4:"Legendaries only",leg2:"Two legendaries",leg1:"One legendary",starter:"One starter",nfe:"Unevolved only",std:"Standard (no legendaries)"}};
+const CATN={it:{leg4:"Solo leggendari",leg2:"Due leggendari",leg1:"Un leggendario",starter:"Un solo starter",nfe:"Solo non evoluti",std:"Competitiva (senza leggendari)"},en:{leg4:"Legendaries only",leg2:"Two legendaries",leg1:"One legendary",starter:"One starter",nfe:"Unevolved only",std:"Ranked (no legendaries)"}};
 const MCOL={DPS:"#d2452b",Support:"#2f7fd0",Tank:"#7a6a52",Healer:"#2c9a6a"};
 const TR={
  Felicis:{it:"Dopo l'attacco cura ogni alleato in campo del 10% dei suoi PV massimi.",en:"After the attack it heals every ally on the field by 10% of their max HP.",syit:"20% dei PV massimi",syen:"20% of max HP",crit:"+15% (25%, con Sincronia 35%)",cren:"+15% (25%, with Synchronicity 35%)",use:["Sui Support e sui Tank che attaccano spesso: ogni colpo cura tutta la squadra.","On Supports and Tanks that attack often: every hit heals the whole team."]},
@@ -275,7 +276,7 @@ const I18N={
   learn:"Mosse imparabili",lv:"Lv",memo:"Memopietra",notFound:"Animon non trovato.",back:"Torna alle build",
   ov:(a,tot,types,top,sp,roles)=>`${a} è un ${types.attr} di tipo ${types.list} (il secondo è il tipo nascosto) con ${tot} punti base; i suoi punti forti sono ${top}. ${sp}Qui funziona come ${roles}.`,
   sp3:"Porta 3 SP alla riserva comune, un vantaggio enorme in un formato dove gli SP sono condivisi. ",sp1:"Porta solo 1 SP: ogni sua azione pesa sulla squadra. ",
-  teamsH:"Squadre",teamsP:"275 squadre da 4 animon diversi, nessun quartetto ripetuto, divise per formato: apri un riquadro per vedere le sue squadre e tocca una squadra per le 4 build pensate per giocare insieme. Ogni squadra ha 2 DPS e altri due ruoli diversi tra Support, Tank e Healer (le squadre di soli leggendari almeno un non-DPS), strumenti tutti diversi, buona copertura di tipi e nessuna debolezza comune a 3 membri.",nTeams:n=>n+" squadre",openTeam:"Apri la squadra",allSets:"Tutti i set",
+  teamsH:"Squadre",teamsP:"275 squadre da 4 animon diversi, nessun quartetto ripetuto, in 6 formati: usa i filtri per scegliere quali vedere e in che ordine, e tocca una squadra per le 4 build pensate per giocare insieme. Ogni squadra ha 2 DPS e altri due ruoli diversi tra Support, Tank e Healer (le squadre di soli leggendari almeno un non-DPS), strumenti tutti diversi, buona copertura di tipi e nessuna debolezza comune a 3 membri.",nTeams:n=>n+" squadre",openTeam:"Apri la squadra",allSets:"Tutti i set",
   tAll:"Tutte",tNo:"Senza leggendari",tUber:"Con leggendari",spTurn:"SP per turno",coverage:"Copertura",sharedW:"Debolezze condivise",noneW:"nessuna",openTB:"Apri nel Team Builder",
   tbH:"Team Builder",tbP:"Scegli 4 animon e un set per ciascuno: l'analisi mostra SP per turno, copertura, debolezze in comune e strumenti doppi. La squadra resta salvata in questo browser.",
   clear:"Svuota",copyTeam:"Copia squadra",slot:i=>"Animon "+i,setLbl:i=>"Set "+i,choose:"— scegli —",empty:"Slot vuoto",export:"Esporta",exportLbl:"Squadra in formato testo",
@@ -299,7 +300,7 @@ const I18N={
   learn:"Learnable moves",lv:"Lv",memo:"Memostone",notFound:"Animon not found.",back:"Back to builds",
   ov:(a,tot,types,top,sp,roles)=>`${a} is a ${types.attr} ${types.list} Animon (the second type is the hidden one) with ${tot} base stat points; its strengths are ${top}. ${sp}Here it plays as ${roles}.`,
   sp3:"It brings 3 SP to the shared pool, a huge advantage in a format where SP are shared. ",sp1:"It brings only 1 SP: every action it takes weighs on the team. ",
-  teamsH:"Teams",teamsP:"275 teams of 4 different Animon, no repeated quartet, grouped by format: open a box to see its teams and tap a team for the 4 builds made to play together. Every team has 2 DPS plus two different roles among Support, Tank and Healer (legendary-only teams at least one non-DPS), all different items, good type coverage and no weakness shared by 3 members.",nTeams:n=>n+" teams",openTeam:"Open team",allSets:"All sets",
+  teamsH:"Teams",teamsP:"275 teams of 4 different Animon, no repeated quartet, in 6 formats: use the filters to choose which ones to see and in what order, and tap a team for the 4 builds made to play together. Every team has 2 DPS plus two different roles among Support, Tank and Healer (legendary-only teams at least one non-DPS), all different items, good type coverage and no weakness shared by 3 members.",nTeams:n=>n+" teams",openTeam:"Open team",allSets:"All sets",
   tAll:"All",tNo:"No legendaries",tUber:"With legendaries",spTurn:"SP per turn",coverage:"Coverage",sharedW:"Shared weaknesses",noneW:"none",openTB:"Open in Team Builder",
   tbH:"Team Builder",tbP:"Pick 4 Animon and a set for each: the analysis shows SP per turn, coverage, shared weaknesses and duplicate items. The team stays saved in this browser.",
   clear:"Clear",copyTeam:"Copy team",slot:i=>"Animon "+i,setLbl:i=>"Set "+i,choose:"— choose —",empty:"Empty slot",export:"Export",exportLbl:"Team as text",
@@ -437,7 +438,7 @@ function copy(text,btn){const done=()=>{const o=btn.textContent;btn.textContent=
 /* ---------- SQUADRE ---------- */
 function teamName(t){const star=t.m.map(m=>BYID[m[0]]).find(a=>a&&(a.name+(a.form?" "+a.form:""))===t.star);return `${EN()?(STYLE_EN[t.style]||t.style):t.style} · ${star?full(star):t.star}`}
 function teamCard(t,i){
-  return `<div class="team"><h3><a href="#t-${i}" style="color:inherit">${esc(teamName(t))}</a>${t.leg?'<span class="tb" style="background:var(--u);font-size:.7rem">Uber</span>':""}</h3>
+  return `<div class="team"><h3><a href="#t-${i}" style="color:inherit">${esc(teamName(t))}</a>${t.leg?'<span class="tb" style="background:var(--u);font-size:.7rem">Uber</span>':""}<small class="tfmt">${esc(CATN[LANG][t.cat])} · #${i+1}</small></h3>
   <div class="tmem">${t.m.map(([id,si],k)=>{const a=BYID[id];const s=a.sets[si];return `<a href="#t-${i}" title="${esc(full(a))}: ${esc(sT(s))}">${pic(a)}<b>${esc(a.name)}</b>${mb(s)}${k===t.sy?syBadge():""}<span style="color:var(--muted)">${esc(itn(t.items[k]))}</span></a>`}).join("")}</div>
   <div class="tinfo"><div style="color:var(--ink)">${esc(EN()?t.whye:t.why)}</div><div><span class="lab">${L().spTurn}</span> <b>${t.sp}</b></div><div><span class="lab">${L().coverage}</span> ${t.cov.map(x=>ty(x)).join(" ")}</div>
   <div><span class="lab">${L().sharedW}</span> ${Object.keys(t.weak).length?Object.entries(t.weak).map(([k,v])=>ty(k)+` <small>x${v}</small>`).join(" "):`<span class='ok'>${L().noneW}</span>`}</div>
@@ -467,16 +468,14 @@ function teamsFiltered(){const f=tfGet();const q=f.mon.trim().toLowerCase();
   if(f.sort==="name")L0.sort((x,y)=>teamName(x[0]).localeCompare(teamName(y[0])));else L0.sort((x,y)=>by(x)-by(y));
   return L0}
 function teamsListHTML(){const f=tfGet();const list=teamsFiltered();
-  const active=JSON.stringify(f)!==JSON.stringify(TF0);const open=ls("apvp-open")||{};
-  const boxes=CATS.map(c=>{const l=list.filter(([t])=>t.cat===c);if(!l.length)return "";
-    return `<details class="fmt" data-cat="${c}"${(active||open[c])?" open":""}><summary><span>${esc(CATN[LANG][c])}</span><small>${L().nTeams(l.length)}</small></summary><div class="teams">${l.map(([t,i])=>teamCard(t,i)).join("")}</div></details>`}).join("");
-  return {html:boxes||`<div class="empty">${T2("Nessuna squadra con questi filtri.","No team matches these filters.")}</div>`,n:list.length}}
+  const html=list.length?`<div class="teams">${list.map(([t,i])=>teamCard(t,i)).join("")}</div>`:"";
+  return {html:html||`<div class="empty">${T2("Nessuna squadra con questi filtri.","No team matches these filters.")}</div>`,n:list.length}}
 function pageTeams(){
   return `<div class="ph"><div><h1>${L().teamsH}</h1><p>${L().teamsP.replace("275",D.teams.length)} ${T2("Per ogni squadra è indicato chi deve usare la Sincronia (una sola volta per lotta).","Each team shows who should use Synchronicity (once per battle).")}</p></div></div>
   ${teamsFilterHTML()}<div id="tlist"></div>`}
 function bindTeams(){
   const draw=()=>{const r=teamsListHTML();$("#tlist").innerHTML=r.html;$("#tfcount").textContent=T2(`${r.n} squadre su ${D.teams.length}`,`${r.n} of ${D.teams.length} teams`);
-    if(JSON.stringify(tfGet())===JSON.stringify(TF0))document.querySelectorAll("#tlist details.fmt").forEach(d=>d.addEventListener("toggle",()=>{const o=ls("apvp-open")||{};o[d.dataset.cat]=d.open;ls("apvp-open",o)}))};
+};
   document.querySelectorAll("[data-tf]").forEach(el=>el.addEventListener("input",()=>{const f=tfGet();f[el.dataset.tf]=el.value;ls("apvp-tf",f);draw()}));
   $("#tfreset").onclick=()=>{ls("apvp-tf",TF0);render(true)};
   draw()}
