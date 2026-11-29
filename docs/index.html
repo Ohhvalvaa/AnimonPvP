@@ -554,8 +554,18 @@ function synPick(field){const W={Furor:22,Mestus:16,Sereum:12,Felicis:9,Horrens:
   best.txt=T2(`${stl(best.o)} +${best.a.sy[best.o]}%, ${stl("AGI")} +${best.a.sy.AGI}% per il resto della lotta; Tratto ${best.a.attr}: ${TR[best.a.attr]?.syit||""}. Attivala al primo attacco e non farlo uscire: se cambia, la perde.`,`${stl(best.o)} +${best.a.sy[best.o]}%, ${stl("AGI")} +${best.a.sy.AGI}% for the rest of the battle; ${best.a.attr} Trait: ${TR[best.a.attr]?.syen||""}. Turn it on with its first attack and keep it in: if it switches out, it is lost.`);
   return best}
 /* Completa squadra: riempie gli slot vuoti con set pronti, cercando la squadra migliore (beam search) */
-function autoFill(team){
-  const TW={U:10,S:9,A:7,B:5,C:3,D:1,N:4};
+/* Strutture per "Completa squadra": chi serve (mosse con nome italiano, EX tolto) e quanti */
+const TBMODES=[["best","Migliore","Best"],["iper","Iper-offensiva","Hyper Offense"],["guard","Guardia del corpo","Bodyguard"],["speed","Controllo Agilità","Speed Control"],["drain","Ruba-SP","SP Denial"],["caos","Caos","Chaos"]];
+const MVSET=sl=>new Set(sl.mv.filter(Boolean).map(m=>m.replace(/ EX$/,"")));
+const STRUCT_NEED={
+  iper:{n:1,who:x=>x.sl.role!=="DPS"&&["Zefirospinta","Regista","Incitamento"].some(m=>MVSET(x.sl).has(m))},
+  guard:{n:1,who:x=>x.sl.role!=="DPS"&&["Attirattacco","Attraspore","Provocatio Anima","Magnetonda"].some(m=>MVSET(x.sl).has(m)),
+    n2:1,who2:x=>x.sl.role==="DPS"&&["Affinatura","Flessioni","Sit-Up","Pugno Serio","Cor Leonis","Cor Draconis","Cor Chelys","Fotosintesi","Troncallenamento","Plus Ultra","Trance","Overclock","Illuminazione","Focalipunto"].some(m=>MVSET(x.sl).has(m))},
+  speed:{n:1,who:x=>["Fangotrappola","Bagliore Solare"].some(m=>MVSET(x.sl).has(m))||["Lag_Switch","Attraspore","Lacrimoni","Congestione","Spavento","Lumibaleno"].filter(m=>MVSET(x.sl).has(m)).length>=2},
+  drain:{n:2,who:x=>x.sl.ab==="Tensione"||["Urlodemone","Elettrocuzione","Criolancia","Obbrobrionda"].some(m=>MVSET(x.sl).has(m))},
+  caos:{n:2,who:x=>["Vettore","Sviamento","Tradimento"].some(m=>MVSET(x.sl).has(m))}};
+function autoFill(team,mode){
+  const TW={U:10,S:9,A:7,B:5,C:3,D:1,N:4};const SN=STRUCT_NEED[mode];const tgt=mode==="iper"?3:2;
   const IALT={};D.teams.forEach(t=>t.m.forEach(([id,si],k)=>{const key=id+"|"+(si||0),it=t.items&&t.items[k];if(!it)return;(IALT[key]=IALT[key]||{})[it]=(IALT[key][it]||0)+1}));
   const itemsFor=(id,si,s)=>{const c=IALT[id+"|"+si]||{};return [s.it,...Object.keys(c).sort((x,y)=>c[y]-c[x])].filter((x,k,a)=>x&&a.indexOf(x)===k)};
   const have=team.map((sl,i)=>sl?{i,a:BYID[sl.id],sl}:null).filter(Boolean);
@@ -571,7 +581,11 @@ function autoFill(team){
   function score(st){const b=build(st);const miss=b.pop();const M=b.filter(Boolean),field=b.slice(0,4).filter(Boolean);let v=-3*miss;
     M.forEach(x=>{if(!x.user)v+=1.2*(TW[x.a.tier]||0)});
     const dps=field.filter(x=>x.sl.role==="DPS").length,oth=field.filter(x=>x.sl.role!=="DPS").map(x=>x.sl.role);
-    v-=8*Math.max(0,dps-2)+8*Math.max(0,oth.length-2)+6*(oth.length-new Set(oth).size);v+=3*Math.min(dps,2)+3*new Set(oth).size;
+    v-=8*Math.max(0,dps-tgt)+8*Math.max(0,oth.length-(4-tgt))+(mode==="caos"?0:6*(oth.length-new Set(oth).size));v+=3*Math.min(dps,tgt)+3*new Set(oth).size;
+    if(SN){const full4=field.length===4;
+      const c1=field.filter(SN.who).length;v+=12*Math.min(c1,SN.n);if(full4&&c1<SN.n)v-=40*(SN.n-c1);
+      if(SN.who2){const c2=field.filter(SN.who2).length;v+=12*Math.min(c2,SN.n2);if(full4&&c2<SN.n2)v-=40}
+      if(mode==="speed")field.forEach(x=>{if(x.sl.role==="DPS"&&x.a.st[5]>85)v-=6})}
     const bench=b.slice(4).filter(Boolean).map(x=>x.sl.role);if(bench.length===2&&bench[0]===bench[1])v-=2;
     const sp=field.reduce((t,x)=>t+slotSP(x.a,x.sl),0);v+=2*Math.min(sp,10);if(field.length===4&&sp<8)v-=10*(8-sp);
     TYPES.forEach(t=>{let n=0;M.forEach(x=>{if(x.a.w.W.includes(t))n--;else if(x.a.w.R.includes(t)||x.a.w.I.includes(t)||x.a.w.X.includes(t))n++});v+=n<=-2?-4*(-n-1)-2:n===-1?-1.5:Math.min(n,2)*0.6});
@@ -589,7 +603,7 @@ function autoFill(team){
 function pageBuilder(){
   return `<div class="ph"><div><h1>${L().tbH}</h1><p>${T2("6 slot liberi: scegli l'animon, poi parti da un set pronto o costruiscilo tu (abilità, strumento, 5 mosse, punti). A destra SP per turno, ruoli, difesa e copertura. I primi 4 slot sono quelli che entrano in campo.","6 free slots: pick an Animon, then start from a ready set or build it yourself (ability, item, 5 moves, points). On the right: SP per turn, roles, defence and coverage. The first 4 slots are the ones that start on the field.")}</p></div></div>
   <div class="tbbar"><div class="tbmy"><select id="tbmysel" aria-label="${T2("Le mie squadre","My teams")}"></select><button class="btn ghost" id="tbmyload">${T2("Carica","Load")}</button><button class="btn ghost" id="tbmysave">${T2("Salva","Save")}</button><button class="btn ghost" id="tbmydel">${T2("Elimina","Delete")}</button></div>
-  <div class="tbact"><button class="btn" id="tbfill" title="${T2("Riempie gli slot vuoti con i set che rendono la squadra più forte (ruoli, SP, difesa, copertura, sinergie). Serve almeno un animon.","Fills the empty slots with the sets that make the team strongest (roles, SP, defence, coverage, synergies). Needs at least one Animon.")}">${T2("Completa squadra","Complete team")}</button><button class="btn ghost" id="tbrand">${T2("Squadra casuale","Random team")}</button><button class="btn ghost" id="tbclear">${L().clear}</button></div></div>
+  <div class="tbact"><select id="tbmode" aria-label="${T2("Struttura","Structure")}" title="${T2("Struttura da seguire quando completi la squadra","Structure to follow when completing the team")}">${TBMODES.map(([k,i,e])=>`<option value="${k}"${(ls("apvp-tbmode")||"best")===k?" selected":""}>${k==="best"?T2("Struttura: migliore","Structure: best"):EN()?e:i}</option>`).join("")}</select><button class="btn" id="tbfill" title="${T2("Riempie gli slot vuoti con i set che rendono la squadra più forte (ruoli, SP, difesa, copertura, sinergie). Serve almeno un animon.","Fills the empty slots with the sets that make the team strongest (roles, SP, defence, coverage, synergies). Needs at least one Animon.")}">${T2("Completa squadra","Complete team")}</button><button class="btn ghost" id="tbrand">${T2("Squadra casuale","Random team")}</button><button class="btn ghost" id="tbclear">${L().clear}</button></div></div>
   <small id="tbfillmsg" style="display:block;margin:-4px 0 10px"></small>
   <div class="tbwrap"><div class="slots6" id="slots"></div><aside class="tbside" id="tbside"></aside></div>`}
 function bindBuilder(){
@@ -668,9 +682,13 @@ function bindBuilder(){
   $("#tbfill").onclick=()=>{const m=$("#tbfillmsg");const n=team.filter(Boolean).length;
     if(!n){m.className="wa";m.textContent=T2("Scegli almeno un animon, poi premi Completa squadra.","Pick at least one Animon, then press Complete team.");return}
     if(n===6){m.className="";m.textContent=T2("La squadra è già completa: togli uno slot per farti consigliare.","The team is already full: clear a slot to get a suggestion.");return}
-    const before=team.map(Boolean);team=autoFill(team);save();drawSlots();
+    const mode=$("#tbmode").value;ls("apvp-tbmode",mode);
+    const before=team.map(Boolean);team=autoFill(team,mode);save();drawSlots();
     const added=team.filter((s,i)=>s&&!before[i]).map(s=>full(BYID[s.id]));
-    m.className="ok";m.textContent=T2("Aggiunti: ","Added: ")+added.join(", ")+T2(". Puoi cambiarli, oppure togliere quelli che non vuoi e premere di nuovo.",". You can change them, or remove the ones you don't want and press again.")};
+    const SN=STRUCT_NEED[mode];let ok=true;
+    if(SN){const field=team.slice(0,4).map(sl=>sl?{sl,a:BYID[sl.id]}:null).filter(Boolean);ok=field.filter(SN.who).length>=SN.n&&(!SN.who2||field.filter(SN.who2).length>=SN.n2)}
+    const nm=TBMODES.find(x=>x[0]===mode);
+    m.className=ok?"ok":"wa";m.textContent=T2("Aggiunti: ","Added: ")+added.join(", ")+(SN?(ok?T2(` (struttura ${nm[1]}).`,` (${nm[2]} structure).`):T2(`. Con gli animon già scelti non si riesce a fare una vera ${nm[1]}: prova a togliere o spostare qualcuno.`,`. With the Animon already chosen a real ${nm[2]} is not possible: try removing or moving someone.`)):".")+T2(" Puoi cambiarli, oppure togliere quelli che non vuoi e premere di nuovo."," You can change them, or remove the ones you don't want and press again.")};
   $("#tbmysave").onclick=()=>{const my=ls(MYK)||[];const name=(team.filter(Boolean).map(s=>BYID[s.id].name).join(" / ")||"—")+" · "+new Date().toLocaleDateString();my.unshift({name,team});ls(MYK,my.slice(0,30));drawMy()};
   $("#tbmyload").onclick=()=>{const k=$("#tbmysel").value;if(k==="")return;const my=ls(MYK)||[];if(!my[+k])return;team=my[+k].team.map(s=>s&&BYID[s.id]?s:null);while(team.length<6)team.push(null);save();drawSlots()};
   $("#tbmydel").onclick=()=>{const k=$("#tbmysel").value;if(k==="")return;const my=ls(MYK)||[];my.splice(+k,1);ls(MYK,my);drawMy()};
