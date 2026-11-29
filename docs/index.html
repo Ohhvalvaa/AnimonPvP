@@ -351,26 +351,26 @@ function pageTier(){
 }
 
 /* ---------- BUILD (dex) ---------- */
-let dexSort={k:"tier",d:1};
-function dexFilters(){
+const dexSorts={build:{k:"tier",d:1},db:{k:"dex",d:1}};let dexCtx="build";
+function dexFilters(ctx){dexCtx=ctx||"build";const db=dexCtx==="db";
   return `<div class="ctrl"><label for="dq">${L().search}<input id="dq" type="search" placeholder="${L().searchPh}" autocomplete="off"></label>
   <label for="dt">Tier<select id="dt"><option value="">${L().all}</option>${TIERS.map(t=>`<option value="${t[0]}">${L().tierNames[t[0]]}</option>`).join("")}</select></label>
   <label for="dy">${L().type}<select id="dy"><option value="">${L().all}</option>${TYPES.map(t=>`<option value="${t}">${tn(t)}</option>`).join("")}</select></label>
   <label for="dr">${L().role}<select id="dr"><option value="">${L().all}</option>${MACROS.map(t=>`<option>${t}</option>`).join("")}</select></label>
   <span class="count" id="dc"></span></div>
-  <div class="panel scroll"><table class="dt" id="dex"><thead><tr><th data-k="img"></th><th data-k="name">${L().colAnimon}</th><th data-k="types">${L().colTypes}</th><th data-k="tier">${L().colTier}</th><th data-k="ab">${L().colAb}</th>${L().stats.map((s,i)=>`<th data-k="s${i}" data-num>${s}</th>`).join("")}<th data-k="tot" data-num>${L().colTot}</th><th data-k="sp" data-num>SP</th></tr></thead><tbody></tbody></table></div>`}
-function pageBuild(){return `<div class="ph"><div><h1>${L().buildH}</h1><p>${L().buildP}</p></div></div>`+dexFilters()}
+  <div class="panel scroll"><table class="dt" id="dex"><thead><tr>${db?`<th data-k="dex" data-num>N°</th>`:""}<th data-k="img"></th><th data-k="name">${L().colAnimon}</th><th data-k="types">${L().colTypes}</th><th data-k="tier">${L().colTier}</th><th data-k="ab">${L().colAb}</th>${L().stats.map((s,i)=>`<th data-k="s${i}" data-num>${s}</th>`).join("")}<th data-k="tot" data-num>${L().colTot}</th><th data-k="sp" data-num>SP</th></tr></thead><tbody></tbody></table></div>`}
+function pageBuild(){return `<div class="ph"><div><h1>${L().buildH}</h1><p>${L().buildP}</p></div></div>`+dexFilters("build")}
 function fillDex(){
   const q=$("#dq").value.trim().toLowerCase(),t=$("#dt").value,y=$("#dy").value,r=$("#dr").value;
-  const key=a=>({name:full(a),tier:"USABCDN".indexOf(a.tier)*10000-(a.st.reduce((x,z)=>x+z,0)+a.sp*40),types:a.types[0],ab:a.q[0]?qn(a.q[0]):"",tot:a.st.reduce((x,z)=>x+z,0),sp:a.sp,img:full(a),...Object.fromEntries(a.st.map((v,i)=>["s"+i,v]))}[dexSort.k]);
+  const dexSort=dexSorts[dexCtx],db=dexCtx==="db";const key=a=>({dex:a.dexo,name:full(a),tier:"USABCDN".indexOf(a.tier)*10000-(a.st.reduce((x,z)=>x+z,0)+a.sp*40),types:a.types[0],ab:a.q[0]?qn(a.q[0]):"",tot:a.st.reduce((x,z)=>x+z,0),sp:a.sp,img:full(a),...Object.fromEntries(a.st.map((v,i)=>["s"+i,v]))}[dexSort.k]);
   const rows=D.animon.filter(a=>{const hay=(full(a)+" "+a.name+" "+a.attr+" "+a.q.map(x=>x.n+" "+x.ne).join(" ")+" "+a.sets.map(s=>s.mv.map(m=>m+" "+(D.moves[m]?.ne||"")).join(" ")+" "+s.ab+" "+s.abe+" "+s.it+" "+s.ite+" "+s.role).join(" ")).toLowerCase();
     return (!q||hay.includes(q))&&(!t||a.tier===t)&&(!y||a.types.includes(y))&&(!r||a.sets.some(s=>MACRO[s.role]===r))})
     .sort((a,b)=>{const x=key(a),z=key(b);return (typeof x==="number"?x-z:String(x).localeCompare(z))*dexSort.d});
-  $("#dex tbody").innerHTML=rows.map(a=>{const tot=a.st.reduce((x,y)=>x+y,0);return `<tr class="row" data-id="${a.id}" tabindex="0"><td>${pic(a)}</td><td class="nm">${esc(a.name)}${fm(a)?` <small>${esc(fm(a))}</small>`:""}</td><td>${a.types.map((t,i)=>ty(t,i>0)).join(" ")} <span class="attr">${esc(a.attr)}</span></td><td>${tb(a.tier)}</td><td>${a.q.map(x=>esc(qn(x))+(x.h?'<span class="hidtag">N</span>':"")).join("<br>")}</td>${a.st.map(v=>`<td class="num">${v}</td>`).join("")}<td class="num"><b>${tot}</b></td><td class="num">${a.sp}</td></tr>`}).join("");
+  $("#dex tbody").innerHTML=rows.map(a=>{const tot=a.st.reduce((x,y)=>x+y,0);return `<tr class="row" data-id="${a.id}" tabindex="0">${db?`<td class="num">#${String(a.dex).padStart(3,"0")}</td>`:""}<td>${pic(a)}</td><td class="nm">${esc(a.name)}${fm(a)?` <small>${esc(fm(a))}</small>`:""}</td><td>${a.types.map((t,i)=>ty(t,i>0)).join(" ")} <span class="attr">${esc(a.attr)}</span></td><td>${tb(a.tier)}</td><td>${a.q.map(x=>esc(qn(x))+(x.h?'<span class="hidtag">N</span>':"")).join("<br>")}</td>${a.st.map(v=>`<td class="num">${v}</td>`).join("")}<td class="num"><b>${tot}</b></td><td class="num">${a.sp}</td></tr>`}).join("");
   $("#dc").textContent=L().count(rows.length);
 }
 function bindDex(){["dq","dt","dy","dr"].forEach(i=>$("#"+i).addEventListener("input",fillDex));
-  $("#dex thead").addEventListener("click",e=>{const th=e.target.closest("th");if(!th||th.dataset.k==="img")return;dexSort=dexSort.k===th.dataset.k?{k:th.dataset.k,d:-dexSort.d}:{k:th.dataset.k,d:th.dataset.num!==undefined?-1:1};fillDex()});
+  $("#dex thead").addEventListener("click",e=>{const th=e.target.closest("th");if(!th||th.dataset.k==="img")return;const ds=dexSorts[dexCtx];dexSorts[dexCtx]=ds.k===th.dataset.k?{k:th.dataset.k,d:-ds.d}:{k:th.dataset.k,d:th.dataset.num!==undefined&&th.dataset.k!=="dex"?-1:1};fillDex()});
   $("#dex tbody").addEventListener("click",e=>{const tr=e.target.closest("tr.row");if(tr)location.hash="a-"+tr.dataset.id});
   $("#dex tbody").addEventListener("keydown",e=>{const tr=e.target.closest("tr.row");if(tr&&e.key==="Enter")location.hash="a-"+tr.dataset.id});
   fillDex()}
@@ -644,7 +644,7 @@ function pageDB(){
   <div class="tabs" role="tablist">${["animon","mosse","abilita","strumenti","tratti"].map((k,i)=>`<button role="tab" data-db="${k}" aria-selected="${dbTab===k}">${L().dbTabs[i]}</button>`).join("")}</div><div id="dbc"></div>`}
 function fillDB(){
   const c=$("#dbc");
-  if(dbTab==="animon"){c.innerHTML=dexFilters();bindDex();return}
+  if(dbTab==="animon"){c.innerHTML=dexFilters("db");bindDex();return}
   if(dbTab==="mosse"){
     c.innerHTML=`<div class="ctrl"><label for="mq">${L().search}<input id="mq" type="search" placeholder="${L().searchPh}" autocomplete="off"></label><label for="mt">${L().type}<select id="mt"><option value="">${L().all}</option>${[...TYPES,"Normale"].map(t=>`<option value="${t}">${tn(t)}</option>`).join("")}</select></label><label for="mc">${L().cat}<select id="mc"><option value="">${L().allF}</option>${["Fisico","Speciale","Stato"].map(c=>`<option value="${c}">${EN()?CAT_EN[c]:c}</option>`).join("")}</select></label><label for="ms">${L().cost}<select id="ms"><option value="">${L().all}</option>${[0,1,2,3,4,5].map(n=>`<option>${n}</option>`).join("")}</select></label><span class="count" id="mcnt"></span></div>
     <div class="panel scroll"><table class="dt" id="mvt"><thead><tr><th data-k="n">${L().moveCol}</th><th data-k="t">${L().type}</th><th data-k="c">${L().catCol}</th><th data-k="p" data-num>${L().pow}</th><th data-k="pp" data-num>+</th><th data-k="px" data-num>EX</th><th data-k="a" data-num>${L().acc}</th><th data-k="sp" data-num>SP</th><th data-k="area">${L().target}</th><th data-k="d">${L().effect}</th></tr></thead><tbody></tbody></table></div>`;
@@ -702,7 +702,7 @@ function render(keepScroll){
 document.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click",()=>{LANG=b.dataset.lang;try{localStorage.setItem("apvp-lang",LANG)}catch(e){}render(true)}));
 async function boot(){
   drawNav("tier");
-  try{D=await (await fetch("data.json?v=4",{cache:"no-cache"})).json()}catch(e){$("#app").innerHTML=`<div class="empty">${L().loadErr}</div>`;return}
+  try{D=await (await fetch("data.json?v=5",{cache:"no-cache"})).json()}catch(e){$("#app").innerHTML=`<div class="empty">${L().loadErr}</div>`;return}
   D.animon.forEach(a=>BYID[a.id]=a);
   window.addEventListener("hashchange",()=>render(false));render(false);
 }
