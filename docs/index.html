@@ -276,12 +276,12 @@ const I18N={
   learn:"Mosse imparabili",lv:"Lv",memo:"Memopietra",notFound:"Animon non trovato.",back:"Torna alle build",
   ov:(a,tot,types,top,sp,roles)=>`${a} è un ${types.attr} di tipo ${types.list} (il secondo è il tipo nascosto) con ${tot} punti base; i suoi punti forti sono ${top}. ${sp}Qui funziona come ${roles}.`,
   sp3:"Porta 3 SP alla riserva comune, un vantaggio enorme in un formato dove gli SP sono condivisi. ",sp1:"Porta solo 1 SP: ogni sua azione pesa sulla squadra. ",
-  teamsH:"Squadre",teamsP:"275 squadre da 4 animon diversi, nessun quartetto ripetuto, in 6 formati: usa i filtri per scegliere quali vedere e in che ordine, e tocca una squadra per le 4 build pensate per giocare insieme. Ogni squadra ha 2 DPS e altri due ruoli diversi tra Support, Tank e Healer (le squadre di soli leggendari almeno un non-DPS; l'Iper-offensiva ha 3 DPS e un motore di SP). Gli stili Iper-offensiva, Controllo Agilità, Guardia del corpo, Ruba-SP e Caos seguono una strategia precisa, spiegata in ogni squadra. Sempre strumenti tutti diversi, buona copertura di tipi e nessuna debolezza comune a 3 membri.",nTeams:n=>n+" squadre",openTeam:"Apri la squadra",allSets:"Tutti i set",
+  teamsH:"Squadre",teamsP:"275 squadre da 4 animon diversi, nessun quartetto ripetuto, in 6 formati: usa i filtri per scegliere quali vedere e in che ordine, e tocca una squadra per le 4 build pensate per giocare insieme. Ogni squadra ha 2 DPS e altri due ruoli diversi tra Support, Tank e Healer (le squadre di soli leggendari almeno un non-DPS; l'Iper-offensiva ha 3 DPS e un motore di SP). Gli stili Iper-offensiva, Controllo Agilità, Guardia del corpo, Ruba-SP e Caos seguono una strategia precisa, spiegata in ogni squadra. Sempre buona copertura di tipi e nessuna debolezza comune a 3 membri; ogni animon porta lo strumento ideale della sua build (strumenti uguali ammessi).",nTeams:n=>n+" squadre",openTeam:"Apri la squadra",allSets:"Tutti i set",
   tAll:"Tutte",tNo:"Senza leggendari",tUber:"Con leggendari",spTurn:"SP per turno",coverage:"Copertura",sharedW:"Debolezze condivise",noneW:"nessuna",openTB:"Apri nel Team Builder",
-  tbH:"Team Builder",tbP:"Scegli 4 animon e un set per ciascuno: l'analisi mostra SP per turno, copertura, debolezze in comune e strumenti doppi. La squadra resta salvata in questo browser.",
+  tbH:"Team Builder",tbP:"Scegli 4 animon e un set per ciascuno: l'analisi mostra SP per turno, copertura e debolezze in comune. La squadra resta salvata in questo browser.",
   clear:"Svuota",copyTeam:"Copia squadra",slot:i=>"Animon "+i,setLbl:i=>"Set "+i,choose:"— scegli —",empty:"Slot vuoto",export:"Esporta",exportLbl:"Squadra in formato testo",
   great:"Ottimo",enough:"Sufficiente",few:"Poco: aggiungi un animon da 3 SP o Supercarica/Incitamento",roles:"Ruoli",need2:"Servono almeno 2 attaccanti. ",needDef:"Manca un difensore o supporto. ",balanced:"Equilibrio buono.",
-  rules:"Strumenti e regole",dup:"Strumenti doppi: ",nodup:"Nessuno strumento doppio",rep:"Specie ripetuta",legs:n=>n+" leggendari (Uber)",nolegs:"Nessun leggendario",
+  rules:"Regole",rep:"Specie ripetuta",legs:n=>n+" leggendari (Uber)",nolegs:"Nessun leggendario",
   offcov:"Copertura offensiva",notcov:"Tipi non coperti: ",allcov:"Tutti i tipi coperti",weakT:"Debolezze",weakCol:"Deboli",nShared:"Nessuna debolezza condivisa da 2 o più membri",
   sharedTxt:(t,w,r)=>`${t}: ${w} deboli${r?`, ${r} resiste`:""}`,W:"D",R:"R",
   dbH:"Database",dbP:"Dati presi dal gioco: statistiche, mosse con versioni + ed EX, abilità con i valori esatti del codice, strumenti tenibili, Tratti e Sincronia.",
@@ -300,12 +300,12 @@ const I18N={
   learn:"Learnable moves",lv:"Lv",memo:"Memostone",notFound:"Animon not found.",back:"Back to builds",
   ov:(a,tot,types,top,sp,roles)=>`${a} is a ${types.attr} ${types.list} Animon (the second type is the hidden one) with ${tot} base stat points; its strengths are ${top}. ${sp}Here it plays as ${roles}.`,
   sp3:"It brings 3 SP to the shared pool, a huge advantage in a format where SP are shared. ",sp1:"It brings only 1 SP: every action it takes weighs on the team. ",
-  teamsH:"Teams",teamsP:"275 teams of 4 different Animon, no repeated quartet, in 6 formats: use the filters to choose which ones to see and in what order, and tap a team for the 4 builds made to play together. Every team has 2 DPS plus two different roles among Support, Tank and Healer (legendary-only teams at least one non-DPS; Hyper Offense has 3 DPS and an SP engine). The Hyper Offense, Speed Control, Bodyguard, SP Denial and Chaos styles follow a specific plan, explained in each team. Always all different items, good type coverage and no weakness shared by 3 members.",nTeams:n=>n+" teams",openTeam:"Open team",allSets:"All sets",
+  teamsH:"Teams",teamsP:"275 teams of 4 different Animon, no repeated quartet, in 6 formats: use the filters to choose which ones to see and in what order, and tap a team for the 4 builds made to play together. Every team has 2 DPS plus two different roles among Support, Tank and Healer (legendary-only teams at least one non-DPS; Hyper Offense has 3 DPS and an SP engine). The Hyper Offense, Speed Control, Bodyguard, SP Denial and Chaos styles follow a specific plan, explained in each team. Always good type coverage and no weakness shared by 3 members; every Animon holds the ideal item of its build (duplicate items allowed).",nTeams:n=>n+" teams",openTeam:"Open team",allSets:"All sets",
   tAll:"All",tNo:"No legendaries",tUber:"With legendaries",spTurn:"SP per turn",coverage:"Coverage",sharedW:"Shared weaknesses",noneW:"none",openTB:"Open in Team Builder",
-  tbH:"Team Builder",tbP:"Pick 4 Animon and a set for each: the analysis shows SP per turn, coverage, shared weaknesses and duplicate items. The team stays saved in this browser.",
+  tbH:"Team Builder",tbP:"Pick 4 Animon and a set for each: the analysis shows SP per turn, coverage and shared weaknesses. The team stays saved in this browser.",
   clear:"Clear",copyTeam:"Copy team",slot:i=>"Animon "+i,setLbl:i=>"Set "+i,choose:"— choose —",empty:"Empty slot",export:"Export",exportLbl:"Team as text",
   great:"Great",enough:"Enough",few:"Low: add a 3 SP Animon or Supercharge/Encourage",roles:"Roles",need2:"You need at least 2 attackers. ",needDef:"A defender or support is missing. ",balanced:"Good balance.",
-  rules:"Items and rules",dup:"Duplicate items: ",nodup:"No duplicate items",rep:"Repeated species",legs:n=>n+" legendaries (Uber)",nolegs:"No legendaries",
+  rules:"Rules",rep:"Repeated species",legs:n=>n+" legendaries (Uber)",nolegs:"No legendaries",
   offcov:"Offensive coverage",notcov:"Types not covered: ",allcov:"Every type covered",weakT:"Weaknesses",weakCol:"Weak",nShared:"No weakness shared by 2 or more members",
   sharedTxt:(t,w,r)=>`${t}: ${w} weak${r?`, ${r} resist`:""}`,W:"W",R:"R",
   dbH:"Database",dbP:"Data from the game: stats, moves with + and EX versions, abilities with exact values from the code, held items, Traits and Synchronicity.",
@@ -584,8 +584,8 @@ function autoFill(team,mode,fmt){
   for(const a of D.animon){if(FM){if(!FM(a))continue}else{if(allNfe?!a.nfe:a.nfe)continue;if(a.leg&&!legs0)continue}
     a.sets.forEach((s,si)=>cands.push({a,si,s,role:MACRO[s.role],its:itemsFor(a.id,si,s)}))}
   function build(st){/* st: array of 6 {a,sl} */
-    const used=new Set(st.filter(x=>x&&x.user&&x.sl.it).map(x=>x.sl.it));let miss=0;
-    return st.map(x=>{if(!x||x.user)return x;const it=x.c.its.find(v=>!used.has(v))||"";if(it)used.add(it);else miss++;
+    let miss=0; /* strumenti uguali ammessi: ognuno porta quello ideale del suo set */
+    return st.map(x=>{if(!x||x.user)return x;const it=x.c.its[0]||"";if(!it)miss++;
       const sl=slotFromSet(x.c.a.id,x.c.si,it);return{a:x.c.a,sl,c:x.c}}).concat([miss])}
   function score(st){const b=build(st);const miss=b.pop();const M=b.filter(Boolean),field=b.slice(0,4).filter(Boolean);let v=-3*miss;
     M.forEach(x=>{if(!x.user)v+=1.2*(TW[x.a.tier]||0)});
@@ -653,8 +653,6 @@ function bindBuilder(){
     const defs=TYPES.map(t=>{let v=0;M.forEach(x=>{if(x.a.w.W.includes(t))v--;else if(x.a.w.R.includes(t)||x.a.w.I.includes(t)||x.a.w.X.includes(t))v++});return[t,v]});
     const offs=TYPES.map(t=>[t,M.filter(x=>slotAtk(x.sl).includes(t)).length]);
     const typeless=M.filter(x=>slotAtk(x.sl).includes("Senza tipo")).length;
-    const items={};M.forEach(x=>{if(x.sl.it)items[x.sl.it]=(items[x.sl.it]||0)+1});
-    const dup=Object.entries(items).filter(([,n])=>n>1).map(([k])=>itn(k));
     const spc={};M.forEach(x=>spc[x.a.name]=(spc[x.a.name]||0)+1);
     const legs=M.filter(x=>x.a.tier==="U").length;
     const roles=field.map(x=>x.sl.role);const dps=roles.filter(r=>r==="DPS").length,other=roles.length-dps;
@@ -665,7 +663,7 @@ function bindBuilder(){
     $("#tbside").innerHTML=`
      <div class="box"><h3>${L().spTurn} <small>(${T2("slot 1-4","slots 1-4")})</small></h3><div class="big ${sp>=9?"ok":sp>=8?"wa":"ko"}">${field.length?sp:"—"}</div><small>${!field.length?"":sp>=9?L().great:sp>=8?L().enough:L().few}</small></div>
      <div class="box"><h3>${L().roles}</h3><div>${field.map(x=>`<span class="role" style="background:${MCOL[x.sl.role]}">${x.sl.role}</span>`).join(" ")||"—"}</div><small class="${dps>=2&&other>=1?"ok":"wa"}">${field.length<4?T2("Riempi i primi 4 slot.","Fill the first 4 slots."):dps<2?L().need2:other<1?L().needDef:L().balanced}</small></div>
-     <div class="box"><h3>${L().rules}</h3>${dup.length?`<div class="ko">${L().dup}${dup.map(esc).join(", ")}</div>`:`<div class="ok">${L().nodup}</div>`}${Object.values(spc).some(n=>n>1)?`<div class="wa">${L().rep}</div>`:""}<div class="${legs>2?"ko":legs?"wa":"ok"}">${legs?L().legs(legs):L().nolegs}</div>${ptsBad.length?`<div class="ko">${T2("Punti oltre il limite","Points over the limit")}: ${ptsBad.map(esc).join(", ")}</div>`:""}${noMoves.length?`<div class="wa">${T2("Mosse mancanti","Missing moves")}: ${noMoves.map(esc).join(", ")}</div>`:""}</div>
+     <div class="box"><h3>${L().rules}</h3>${Object.values(spc).some(n=>n>1)?`<div class="wa">${L().rep}</div>`:""}<div class="${legs>2?"ko":legs?"wa":"ok"}">${legs?L().legs(legs):L().nolegs}</div>${ptsBad.length?`<div class="ko">${T2("Punti oltre il limite","Points over the limit")}: ${ptsBad.map(esc).join(", ")}</div>`:""}${noMoves.length?`<div class="wa">${T2("Mosse mancanti","Missing moves")}: ${noMoves.map(esc).join(", ")}</div>`:""}</div>
      <div class="box"><h3>${T2("Difesa della squadra","Team defence")}</h3><div class="grid6">${defs.map(cell).join("")}</div><small>${T2("+1 per chi resiste, è immune o riflette; -1 per chi è debole.","+1 for each resist, immunity or reflect; -1 for each weakness.")}</small></div>
      <div class="box"><h3>${T2("Copertura offensiva","Offensive coverage")}</h3><div class="grid6">${offs.map(cell).join("")}${typeless?`<div class="tc6"><span class="ty" style="background:${TYPE_COL["Senza tipo"]}">${esc(tn("Senza tipo"))}</span><b class="ok">+${typeless}</b></div>`:""}</div><small>${T2("Quanti membri hanno attacchi di quel tipo.","How many members have attacks of that type.")}</small></div>
      <div class="box"><h3>${T2("Sincronia","Synchronicity")}</h3>${syn?`<div><b>${esc(full(syn.a))}</b> <span class="attr">${esc(syn.a.attr)}</span></div><small>${esc(syn.txt)}</small>`:`<small>${T2("Metti almeno un DPS nei primi 4 slot.","Put at least one DPS in the first 4 slots.")}</small>`}</div>
@@ -773,7 +771,7 @@ function render(keepScroll){
 document.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click",()=>{LANG=b.dataset.lang;try{localStorage.setItem("apvp-lang",LANG)}catch(e){}render(true)}));
 async function boot(){
   drawNav("tier");
-  try{D=await (await fetch("data.json?v=7",{cache:"no-cache"})).json()}catch(e){$("#app").innerHTML=`<div class="empty">${L().loadErr}</div>`;return}
+  try{D=await (await fetch("data.json?v=8",{cache:"no-cache"})).json()}catch(e){$("#app").innerHTML=`<div class="empty">${L().loadErr}</div>`;return}
   D.animon.forEach(a=>BYID[a.id]=a);
   window.addEventListener("hashchange",()=>render(false));render(false);
 }
