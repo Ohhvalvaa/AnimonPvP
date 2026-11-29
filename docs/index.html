@@ -70,6 +70,7 @@ main{max-width:1240px;margin:0 auto;padding-block:22px 60px;padding-left:max(16p
 .hidtag{font-size:.66rem;border:1px dashed var(--muted);color:var(--muted);padding:0 5px;border-radius:2px;margin-left:4px;vertical-align:middle}
 /* controls */
 .ctrl{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-bottom:12px}
+.tfbar label{min-width:0}.tfbar select,.tfbar input{max-width:200px}
 .ctrl label{display:grid;gap:3px;font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
 input,select,button{font:inherit}
 .ctrl input,.ctrl select,.slot select,.slot input{font-size:.95rem;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:3px;padding:7px 10px;min-width:0;max-width:100%}
@@ -441,11 +442,44 @@ function teamCard(t,i){
   <div class="tinfo"><div style="color:var(--ink)">${esc(EN()?t.whye:t.why)}</div><div><span class="lab">${L().spTurn}</span> <b>${t.sp}</b></div><div><span class="lab">${L().coverage}</span> ${t.cov.map(x=>ty(x)).join(" ")}</div>
   <div><span class="lab">${L().sharedW}</span> ${Object.keys(t.weak).length?Object.entries(t.weak).map(([k,v])=>ty(k)+` <small>x${v}</small>`).join(" "):`<span class='ok'>${L().noneW}</span>`}</div>
   <div style="display:flex;gap:6px;flex-wrap:wrap"><a class="btn" href="#t-${i}" style="padding:3px 10px;font-size:.8rem;text-decoration:none">${L().openTeam}</a><button class="btn ghost" data-open="${i}" style="padding:3px 10px;font-size:.8rem">${L().openTB}</button></div></div></div>`}
+const TF0={cat:"",style:"",mon:"",cov:"",weak:"",attr:"",sort:"num"};
+function tfGet(){return Object.assign({},TF0,ls("apvp-tf")||{})}
+function teamsFilterHTML(){const f=tfGet();
+  const styles=[...new Set(D.teams.map(t=>t.style))].sort();
+  const sel=(id,lab,opts,v)=>`<label for="${id}">${lab}<select id="${id}" data-tf="${id.slice(2)}">${opts.map(([k,l])=>`<option value="${esc(k)}"${k===v?" selected":""}>${esc(l)}</option>`).join("")}</select></label>`;
+  const names=[...new Set(D.animon.map(a=>a.name))].sort();
+  return `<div class="ctrl tfbar">
+   ${sel("tfcat",T2("Formato","Format"),[["",L().all],...CATS.map(c=>[c,CATN[LANG][c]])],f.cat)}
+   ${sel("tfstyle",T2("Stile","Style"),[["",L().all],...styles.map(x=>[x,EN()?(STYLE_EN[x]||x):x])],f.style)}
+   <label for="tfmon">${T2("Con l'animon","With Animon")}<input id="tfmon" data-tf="mon" type="search" list="tfmonl" value="${esc(f.mon)}" placeholder="${T2("Nome…","Name…")}" autocomplete="off"><datalist id="tfmonl">${names.map(n=>`<option value="${esc(n)}">`).join("")}</datalist></label>
+   ${sel("tfcov",T2("Copre il tipo","Covers type"),[["",L().all],...TYPES.map(t=>[t,tn(t)])],f.cov)}
+   ${sel("tfweak",L().sharedW,[["",L().all],["0",T2("Nessuna","None")],["1",T2("Al massimo 1","At most 1")]],f.weak)}
+   ${sel("tfattr",T2("Sincronia","Synchronicity"),[["",L().all],...Object.keys(TR).map(x=>[x,x])],f.attr)}
+   ${sel("tfsort",T2("Ordina per","Sort by"),[["num",T2("Numero","Number")],["sp",T2("Più SP per turno","Most SP per turn")],["cov",T2("Più copertura","Most coverage")],["weak",T2("Meno debolezze condivise","Fewest shared weaknesses")],["tier",T2("Tier medio più alto","Best average tier")],["name",T2("Nome","Name")]],f.sort)}
+   <button class="btn ghost" id="tfreset" style="align-self:end">${T2("Azzera","Reset")}</button>
+   <span class="count" id="tfcount"></span></div>`}
+function teamsFiltered(){const f=tfGet();const q=f.mon.trim().toLowerCase();
+  const tierOf=t=>t.m.reduce((x,[id])=>x+"USABCDN".indexOf(BYID[id].tier),0)/t.m.length;
+  let L0=D.teams.map((t,i)=>[t,i]).filter(([t])=>(!f.cat||t.cat===f.cat)&&(!f.style||t.style===f.style)&&(!f.cov||t.cov.includes(f.cov))
+    &&(f.weak===""||Object.keys(t.weak).length<=+f.weak)&&(!f.attr||BYID[t.m[t.sy]?.[0]]?.attr===f.attr)
+    &&(!q||t.m.some(([id])=>{const a=BYID[id];return a.name.toLowerCase().includes(q)||full(a).toLowerCase().includes(q)})));
+  const by={num:([,i])=>i,sp:([t,i])=>-t.sp*1000+i,cov:([t,i])=>-t.cov.length*1000+i,weak:([t,i])=>Object.keys(t.weak).length*1000+Object.values(t.weak).reduce((x,y)=>x+y,0)*10+i/1000,tier:([t,i])=>tierOf(t)*1000+i/1000}[f.sort];
+  if(f.sort==="name")L0.sort((x,y)=>teamName(x[0]).localeCompare(teamName(y[0])));else L0.sort((x,y)=>by(x)-by(y));
+  return L0}
+function teamsListHTML(){const f=tfGet();const list=teamsFiltered();
+  const active=JSON.stringify(f)!==JSON.stringify(TF0);const open=ls("apvp-open")||{};
+  const boxes=CATS.map(c=>{const l=list.filter(([t])=>t.cat===c);if(!l.length)return "";
+    return `<details class="fmt" data-cat="${c}"${(active||open[c])?" open":""}><summary><span>${esc(CATN[LANG][c])}</span><small>${L().nTeams(l.length)}</small></summary><div class="teams">${l.map(([t,i])=>teamCard(t,i)).join("")}</div></details>`}).join("");
+  return {html:boxes||`<div class="empty">${T2("Nessuna squadra con questi filtri.","No team matches these filters.")}</div>`,n:list.length}}
 function pageTeams(){
-  const open=ls("apvp-open")||{};
   return `<div class="ph"><div><h1>${L().teamsH}</h1><p>${L().teamsP.replace("275",D.teams.length)} ${T2("Per ogni squadra è indicato chi deve usare la Sincronia (una sola volta per lotta).","Each team shows who should use Synchronicity (once per battle).")}</p></div></div>
-  ${CATS.map(c=>{const list=D.teams.map((t,i)=>[t,i]).filter(([t])=>t.cat===c);return `<details class="fmt" data-cat="${c}"${open[c]?" open":""}><summary><span>${esc(CATN[LANG][c])}</span><small>${L().nTeams(list.length)}</small></summary><div class="teams">${list.map(([t,i])=>teamCard(t,i)).join("")}</div></details>`}).join("")}`}
-function bindTeams(){document.querySelectorAll("details.fmt").forEach(d=>d.addEventListener("toggle",()=>{const o=ls("apvp-open")||{};o[d.dataset.cat]=d.open;ls("apvp-open",o)}))}
+  ${teamsFilterHTML()}<div id="tlist"></div>`}
+function bindTeams(){
+  const draw=()=>{const r=teamsListHTML();$("#tlist").innerHTML=r.html;$("#tfcount").textContent=T2(`${r.n} squadre su ${D.teams.length}`,`${r.n} of ${D.teams.length} teams`);
+    if(JSON.stringify(tfGet())===JSON.stringify(TF0))document.querySelectorAll("#tlist details.fmt").forEach(d=>d.addEventListener("toggle",()=>{const o=ls("apvp-open")||{};o[d.dataset.cat]=d.open;ls("apvp-open",o)}))};
+  document.querySelectorAll("[data-tf]").forEach(el=>el.addEventListener("input",()=>{const f=tfGet();f[el.dataset.tf]=el.value;ls("apvp-tf",f);draw()}));
+  $("#tfreset").onclick=()=>{ls("apvp-tf",TF0);render(true)};
+  draw()}
 function pageTeam(i){
   const t=D.teams[i];if(!t)return `<div class="empty">${L().notFound}</div>`;
   const notes=EN()?t.inotee:t.inote;
