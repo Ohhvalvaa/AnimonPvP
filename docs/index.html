@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>AnimonPvP · LumenTale PvP: tier list, build, squadre e team builder</title><link rel="icon" href="favicon.png">
-<meta property="og:title" content="AnimonPvP"><meta property="og:description" content="Tier list, build competitive, 100 squadre, team builder e database per il PvP di LumenTale."><meta property="og:type" content="website"><meta name="keywords" content="AnimonPvP, LumenTale, Animon, PvP, tier list, build, team builder, Lumen Tale">
-<meta name="description" content="AnimonPvP: tier list, build competitive stile Smogon, 100 squadre, team builder e database per il PvP di LumenTale (Animon). Italiano e inglese.">
+<meta property="og:title" content="AnimonPvP"><meta property="og:description" content="Tier list, build competitive, 275 squadre, team builder e database per il PvP di LumenTale."><meta property="og:type" content="website"><meta name="keywords" content="AnimonPvP, LumenTale, Animon, PvP, tier list, build, team builder, Lumen Tale">
+<meta name="description" content="AnimonPvP: tier list, build competitive stile Smogon, 275 squadre, team builder e database per il PvP di LumenTale (Animon). Italiano e inglese.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Barlow:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
 <style>
 /* Layout: sito a strumenti in stile "dex" — barra superiore fissa con le sezioni, contenuto in pannelli; arancio del gioco come accento, griglia teal come sfondo */
@@ -184,6 +184,37 @@ details.fmt[open]>summary::after{content:"−"}
 details.fmt>summary small{margin-left:auto;font-family:var(--body);font-weight:500;color:var(--muted);font-size:.85rem}
 details.fmt>.teams{padding:0 14px 14px}
 .sec h2{flex-wrap:wrap;min-width:0}.sec h2 img,.sec h2 .ini{width:64px;height:50px;object-fit:contain;flex:none}.sec h2 a{min-width:0;overflow-wrap:anywhere}
+.tbbar{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;background:var(--panel);border:1px solid var(--line);border-radius:3px;padding:8px;margin-bottom:12px}
+.tbbar select{font:inherit;color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:3px;padding:6px 8px;max-width:100%}
+.tbmy,.tbact{display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-width:0}
+.tbwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:14px;align-items:start}
+.tbside{display:grid;gap:12px;position:sticky;top:calc(env(safe-area-inset-top,0px) + 64px)}
+.slots6{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,390px),1fr));gap:12px}
+.slot6{background:var(--panel);border:1px solid var(--line);border-radius:3px;padding:10px;display:grid;gap:8px;min-width:0}
+.slot6.empty6{opacity:.85}
+.s6head{display:flex;gap:10px;align-items:center;min-width:0}
+.s6head img,.s6head .ini{width:64px;height:50px;object-fit:contain;flex:none}
+.s6sel{display:grid;gap:4px;flex:1;min-width:0}
+.s6meta{display:flex;flex-wrap:wrap;gap:4px;align-items:center;font-size:.72rem}
+.s6pos{color:var(--muted);margin-left:auto}
+.s6x{background:none;border:1px solid var(--line);color:var(--muted);border-radius:3px;width:28px;height:28px;cursor:pointer;flex:none}
+.s6hint{font-size:.78rem;color:var(--muted)}
+.s6grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:8px}
+.s6left{display:grid;gap:5px;align-content:start}
+.s6left label{display:grid;gap:2px;font-size:.66rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:700}
+.s6moves{display:grid;gap:5px;align-content:start}
+.slot6 select,.slot6 input{font:inherit;font-size:.82rem;color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:3px;padding:5px 6px;min-width:0;width:100%}
+.s6pts{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;align-items:end}
+.s6pts .lab{grid-column:1/-1;width:auto}
+.s6pts label{display:grid;gap:2px;font-family:var(--mono);font-size:.66rem;color:var(--muted);text-align:center}
+.s6pts input{text-align:center;padding:4px 2px}
+.grid6{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:6px}
+.tc6{display:grid;justify-items:center;gap:2px}
+.tc6 .ty{width:100%;text-align:center}
+.tc6 b{font-family:var(--mono);font-size:.85rem}
+#tbtext{min-height:180px}
+@media (max-width:980px){.tbwrap{grid-template-columns:1fr}.tbside{position:static}}
+@media (max-width:440px){.s6grid{grid-template-columns:1fr}}
 .xv{display:block;font-family:var(--mono);font-size:.74rem;color:var(--teal);margin-top:2px}
 </style>
 </head>
@@ -200,7 +231,7 @@ details.fmt>.teams{padding:0 14px 14px}
 const TYPE_COL={Chakra:"#d9734e",Elettro:"#b89300",Aura:"#c0599a",Anomalo:"#7a4fc4",Geo:"#9a6a3a",Virus:"#6f9a1f",Ghiaccio:"#2b9fc4",Antico:"#a8842a",Fuoco:"#e0482b",Demone:"#a3283f",Acqua:"#2f6fd6",Data:"#4a56c9",Erba:"#2f9a48",Normale:"#7d8584","Senza tipo":"#5f6b6a"};
 const TYPE_EN={Elettro:"Electric",Anomalo:"Anomalous",Ghiaccio:"Ice",Antico:"Ancient",Fuoco:"Fire",Demone:"Demon",Acqua:"Water",Erba:"Grass",Normale:"Normal","Senza tipo":"Typeless"};
 const TYPES=["Acqua","Anomalo","Antico","Aura","Chakra","Data","Demone","Elettro","Erba","Fuoco","Geo","Ghiaccio","Virus"];
-const TIERS=[["S","--s"],["A","--a"],["B","--b"],["C","--c"],["D","--d"],["U","--u"],["N","--n"]];
+const TIERS=[["U","--u"],["S","--s"],["A","--a"],["B","--b"],["C","--c"],["D","--d"],["N","--n"]];
 const STK=["PV","ATT","DIF","ATS","DIS","AGI"];
 const ROLES=["Sweeper","Glass cannon","Wallbreaker","Setup","Tank","Supporto","Curatore","Hazard","Disturbo"];
 const ROLE_EN={Supporto:"Support",Curatore:"Healer",Disturbo:"Disruptor"};
@@ -228,7 +259,7 @@ const I18N={
   learn:"Mosse imparabili",lv:"Lv",memo:"Memopietra",notFound:"Animon non trovato.",back:"Torna alle build",
   ov:(a,tot,types,top,sp,roles)=>`${a} è un ${types.attr} di tipo ${types.list} (il secondo è il tipo nascosto) con ${tot} punti base; i suoi punti forti sono ${top}. ${sp}Qui funziona come ${roles}.`,
   sp3:"Porta 3 SP alla riserva comune, un vantaggio enorme in un formato dove gli SP sono condivisi. ",sp1:"Porta solo 1 SP: ogni sua azione pesa sulla squadra. ",
-  teamsH:"Squadre",teamsP:"100 squadre da 4 animon diversi, divise per formato: apri un riquadro per vedere le sue squadre e tocca una squadra per le 4 build pensate per giocare insieme. Ogni squadra ha 2 DPS e altri due ruoli diversi tra Support, Tank e Healer (le squadre di soli leggendari almeno un non-DPS), strumenti tutti diversi, buona copertura di tipi e nessuna debolezza comune a 3 membri.",nTeams:n=>n+" squadre",openTeam:"Apri la squadra",allSets:"Tutti i set",
+  teamsH:"Squadre",teamsP:"275 squadre da 4 animon diversi, nessun quartetto ripetuto, divise per formato: apri un riquadro per vedere le sue squadre e tocca una squadra per le 4 build pensate per giocare insieme. Ogni squadra ha 2 DPS e altri due ruoli diversi tra Support, Tank e Healer (le squadre di soli leggendari almeno un non-DPS), strumenti tutti diversi, buona copertura di tipi e nessuna debolezza comune a 3 membri.",nTeams:n=>n+" squadre",openTeam:"Apri la squadra",allSets:"Tutti i set",
   tAll:"Tutte",tNo:"Senza leggendari",tUber:"Con leggendari",spTurn:"SP per turno",coverage:"Copertura",sharedW:"Debolezze condivise",noneW:"nessuna",openTB:"Apri nel Team Builder",
   tbH:"Team Builder",tbP:"Scegli 4 animon e un set per ciascuno: l'analisi mostra SP per turno, copertura, debolezze in comune e strumenti doppi. La squadra resta salvata in questo browser.",
   clear:"Svuota",copyTeam:"Copia squadra",slot:i=>"Animon "+i,setLbl:i=>"Set "+i,choose:"— scegli —",empty:"Slot vuoto",export:"Esporta",exportLbl:"Squadra in formato testo",
@@ -252,7 +283,7 @@ const I18N={
   learn:"Learnable moves",lv:"Lv",memo:"Memostone",notFound:"Animon not found.",back:"Back to builds",
   ov:(a,tot,types,top,sp,roles)=>`${a} is a ${types.attr} ${types.list} Animon (the second type is the hidden one) with ${tot} base stat points; its strengths are ${top}. ${sp}Here it plays as ${roles}.`,
   sp3:"It brings 3 SP to the shared pool, a huge advantage in a format where SP are shared. ",sp1:"It brings only 1 SP: every action it takes weighs on the team. ",
-  teamsH:"Teams",teamsP:"100 teams of 4 different Animon, grouped by format: open a box to see its teams and tap a team for the 4 builds made to play together. Every team has 2 DPS plus two different roles among Support, Tank and Healer (legendary-only teams at least one non-DPS), all different items, good type coverage and no weakness shared by 3 members.",nTeams:n=>n+" teams",openTeam:"Open team",allSets:"All sets",
+  teamsH:"Teams",teamsP:"275 teams of 4 different Animon, no repeated quartet, grouped by format: open a box to see its teams and tap a team for the 4 builds made to play together. Every team has 2 DPS plus two different roles among Support, Tank and Healer (legendary-only teams at least one non-DPS), all different items, good type coverage and no weakness shared by 3 members.",nTeams:n=>n+" teams",openTeam:"Open team",allSets:"All sets",
   tAll:"All",tNo:"No legendaries",tUber:"With legendaries",spTurn:"SP per turn",coverage:"Coverage",sharedW:"Shared weaknesses",noneW:"none",openTB:"Open in Team Builder",
   tbH:"Team Builder",tbP:"Pick 4 Animon and a set for each: the analysis shows SP per turn, coverage, shared weaknesses and duplicate items. The team stays saved in this browser.",
   clear:"Clear",copyTeam:"Copy team",slot:i=>"Animon "+i,setLbl:i=>"Set "+i,choose:"— choose —",empty:"Empty slot",export:"Export",exportLbl:"Team as text",
@@ -377,7 +408,7 @@ function bindAnimon(id){
   $("#app").addEventListener("click",e=>{
     const mv=e.target.closest(".mvl");if(mv){showMv(mv);return}
     const c=e.target.closest("[data-copy]");if(c){copy(pasteText(a,a.sets[+c.dataset.copy]),c);return}
-    const t=e.target.closest("[data-tb]");if(t){const st=ls("apvp-team")||[null,null,null,null];const k=st.findIndex(x=>!x);st[k<0?3:k]=[a.id,+t.dataset.tb];ls("apvp-team",st);location.hash="builder"}
+    const t=e.target.closest("[data-tb]");if(t){tbAddSet(a.id,+t.dataset.tb)}
   });
   $("#app").addEventListener("keydown",e=>{const mv=e.target.closest(".mvl");if(mv&&(e.key==="Enter"||e.key===" ")){e.preventDefault();showMv(mv)}});
 }
@@ -407,57 +438,143 @@ function pageTeam(i){
 function bindTeam(i){const t=D.teams[i];if(!t)return;
   const b=$("#tcopy");if(b)b.addEventListener("click",()=>copy(t.m.map(([id,si],k)=>pasteText(BYID[id],BYID[id].sets[si],t.items[k])).join("\n\n"),b));
   $("#app").addEventListener("click",e=>{const mv=e.target.closest(".mvl");if(mv){const box=mv.closest(".set").querySelector(".mvdesc");box.hidden=false;box.innerHTML=`<b>${esc(mvn(mv.dataset.mv))}</b>: ${esc(mvd(mv.dataset.mv))}`}})}
-document.addEventListener("click",e=>{const o=e.target.closest("[data-open]");if(o&&D){const t=D.teams[+o.dataset.open];ls("apvp-team",t.m.map((x,k)=>[x[0],x[1],t.items[k]]));location.hash="builder"}});
+document.addEventListener("click",e=>{const o=e.target.closest("[data-open]");if(o&&D){tbLoadTeam(D.teams[+o.dataset.open])}});
 
 /* ---------- TEAM BUILDER ---------- */
-function atkTypes(a,s){if(s.ab==="Noncuranza")return["Senza tipo"];return [...new Set(s.mv.map(m=>D.moves[m]).filter(x=>x&&x.c!=="Stato"&&x.p>0&&x.t!=="Normale").map(x=>x.t))]}
+const TBK="apvp-tb6",MYK="apvp-myteams",ROLE4=["DPS","Support","Tank","Healer"];
+const T2=(it,en)=>EN()?en:it;
+let MDB=null;
+function moveDB(){if(MDB)return MDB;MDB={};
+  for(const m of D.dbmoves){if(/test/i.test(m.en))continue;MDB[m.n]={t:m.t,c:m.c,p:m.p,a:m.a,sp:m.sp,ne:m.en,d:m.d,de:m.de};
+    if(m.px)MDB[m.n+" EX"]={t:m.t,c:m.c,p:m.px,a:m.xa??m.a,sp:m.xc??m.sp,ne:m.en+" EX",d:m.d,de:m.de};}
+  for(const[k,v]of Object.entries(D.moves))if(!MDB[k])MDB[k]={t:v.t,c:v.c,p:v.p,a:v.a,sp:v.sp,ne:v.ne,d:v.d,de:v.de};
+  return MDB}
+const mi=n=>moveDB()[n];
+const mN=n=>EN()?(mi(n)?.ne||n):n;
+function learnable(a){const L0=D.learn[a.id]||{lv:[],memo:[]};const s=new Set();
+  for(const x of [...L0.lv.map(v=>v[0]),...L0.memo.map(v=>v[0])]){if(mi(x))s.add(x);if(mi(x+" EX"))s.add(x+" EX")}
+  a.sets.forEach(st=>st.mv.forEach(m=>s.add(m)));
+  return [...s].sort((x,y)=>mN(x).localeCompare(mN(y)))}
+function inferRole(sl){const ms=sl.mv.filter(Boolean).map(mi).filter(Boolean);
+  const heal=sl.mv.some(m=>/Antidolorifico|Ibuprofene|Energizzazione|Patch|Massoterapia|Vigorcura|Idroterapia|Calore Lenitivo|Dolcemiele/.test(m||""));
+  const dmg=ms.filter(x=>x.c!=="Stato"&&x.p>0).length;
+  if(heal&&dmg<=2)return"Healer";
+  if((sl.pts.PV||0)>=186&&((sl.pts.DIF||0)+(sl.pts.DIS||0))>=150&&dmg<=3)return"Tank";
+  if(dmg<=2)return"Support";return"DPS"}
+function slotFromSet(id,si,item){const a=BYID[id];if(!a)return null;const s=a.sets[si||0];
+  return{id,set:si||0,ab:s.ab,it:item||s.it,mv:[...s.mv],pts:{...s.pts},role:MACRO[s.role]}}
+function emptySlot(id){const a=BYID[id];return{id,set:-1,ab:a.q[0]?.n||"",it:"",mv:["","","","",""],pts:{},role:"DPS"}}
+function tbLoad(){let t=ls(TBK);if(!Array.isArray(t)){const old=ls("apvp-team");t=[null,null,null,null,null,null];
+    if(Array.isArray(old))old.forEach((x,i)=>{if(x&&i<6)t[i]=slotFromSet(x[0],x[1],x[2])})}
+  while(t.length<6)t.push(null);return t.slice(0,6).map(s=>s&&BYID[s.id]?s:null)}
+function tbSave(t){ls(TBK,t)}
+function tbAddSet(id,si,item){const t=tbLoad();let k=t.findIndex(x=>!x);if(k<0)k=5;t[k]=slotFromSet(id,si,item);tbSave(t);location.hash="builder"}
+function tbLoadTeam(tm){const t=[null,null,null,null,null,null];tm.m.forEach(([id,si],k)=>t[k]=slotFromSet(id,si,tm.items?tm.items[k]:null));tbSave(t);location.hash="builder"}
+const ptsSum=p=>STK.reduce((t,k)=>t+(+p[k]||0),0);
+function slotSP(a,sl){return a.sp+(sl.ab==="Supercarica"?1:0)+(sl.ab==="Secondo i piani"?1:0)-(sl.ab==="Tuttofare"?1:0)}
+function slotAtk(sl){if(sl.ab==="Noncuranza")return sl.mv.some(m=>{const x=mi(m);return x&&x.c!=="Stato"&&x.p>0})?["Senza tipo"]:[];
+  return [...new Set(sl.mv.map(mi).filter(x=>x&&x.c!=="Stato"&&x.p>0&&x.t!=="Normale").map(x=>x.t))]}
+function paste(sl){const a=BYID[sl.id];const pts=STK.filter(k=>+sl.pts[k]).map(k=>`${sl.pts[k]} ${stl(k)}`).join(" / ");
+  const ab=a.q.find(q=>q.n===sl.ab);
+  return [`${full(a)}${sl.it?" @ "+itn(sl.it):""}`,`${L().ability}: ${ab?qn(ab):sl.ab}`,`${T2("Ruolo","Role")}: ${sl.role}`,`${L().points}: ${pts||"—"}`,...sl.mv.filter(Boolean).map(m=>"- "+mN(m))].join("\n")}
+function parseTeam(txt){const out=[];const errs=[];
+  const allNames=a=>[full(a),a.name+(a.form?" ("+a.form+")":""),a.name+(a.forme?" ("+a.forme+")":"")].map(x=>x.toLowerCase());
+  const itemBy=n=>{n=n.trim().toLowerCase();return Object.keys(D.items).find(k=>k.toLowerCase()===n||D.items[k].en.toLowerCase()===n)||""};
+  const moveBy=n=>{n=n.trim().toLowerCase();const db=moveDB();return Object.keys(db).find(k=>k.toLowerCase()===n||db[k].ne.toLowerCase()===n)||""};
+  const lab={};["PV","ATT","DIF","ATS","DIS","AGI"].forEach((k,i)=>{lab[k.toLowerCase()]=k;lab[I18N.en.stats[i].toLowerCase()]=k});
+  for(const block of txt.replace(/\r/g,"").split(/\n\s*\n/)){const lines=block.split("\n").map(s=>s.trim()).filter(Boolean);if(!lines.length)continue;
+    const [head,item]=lines[0].split(" @ ");const h=head.trim().toLowerCase();
+    let a=D.animon.find(x=>allNames(x).includes(h))||D.animon.find(x=>x.name.toLowerCase()===h.replace(/\s*\(.*\)$/,""));
+    if(!a){errs.push(lines[0]);continue}
+    const sl=emptySlot(a.id);sl.it=item?itemBy(item):"";const mv=[];
+    for(const l of lines.slice(1)){const m=l.match(/^([^:]+):\s*(.*)$/);
+      if(l.startsWith("-")){const x=moveBy(l.replace(/^-\s*/,""));if(x&&mv.length<5)mv.push(x)}
+      else if(m){const k=m[1].toLowerCase(),v=m[2];
+        if(/abilit/.test(k)){const q=a.q.find(q=>q.n.toLowerCase()===v.toLowerCase()||q.ne.toLowerCase()===v.toLowerCase());if(q)sl.ab=q.n}
+        else if(/ruolo|role/.test(k)){if(ROLE4.includes(v.trim()))sl.role=v.trim()}
+        else if(/punti|points/.test(k)){v.split("/").forEach(p=>{const mm=p.trim().match(/^(\d+)\s+(\S+)/);if(mm&&lab[mm[2].toLowerCase()])sl.pts[lab[mm[2].toLowerCase()]]=Math.min(186,+mm[1])})}}}
+    while(mv.length<5)mv.push("");sl.mv=mv;out.push(sl)}
+  return{out,errs}}
 function pageBuilder(){
-  const opts=`<option value="">${L().choose}</option>`+D.animon.slice().sort((a,b)=>full(a).localeCompare(full(b))).map(a=>`<option value="${a.id}">${esc(full(a))} (${L().tierNames[a.tier]})</option>`).join("");
-  return `<div class="ph"><div><h1>${L().tbH}</h1><p>${L().tbP}</p></div><div style="display:flex;gap:8px"><button class="btn ghost" id="tbclear">${L().clear}</button><button class="btn" id="tbcopy">${L().copyTeam}</button></div></div>
-  <div class="slots">${[0,1,2,3].map(i=>`<div class="slot" data-s="${i}"><label for="tm${i}" class="lab">${L().slot(i+1)}</label><select id="tm${i}">${opts}</select><select id="ts${i}" aria-label="${L().setLbl(i+1)}"></select><select id="ti${i}" aria-label="${L().item} ${i+1}"></select><div class="info"></div></div>`).join("")}</div>
-  <div class="ana" id="ana"></div>
-  <div class="sec"><h2>${L().export}</h2><textarea id="tbtext" readonly aria-label="${L().exportLbl}"></textarea></div>`}
+  return `<div class="ph"><div><h1>${L().tbH}</h1><p>${T2("6 slot liberi: scegli l'animon, poi parti da un set pronto o costruiscilo tu (abilità, strumento, 5 mosse, punti). A destra SP per turno, ruoli, difesa e copertura. I primi 4 slot sono quelli che entrano in campo.","6 free slots: pick an Animon, then start from a ready set or build it yourself (ability, item, 5 moves, points). On the right: SP per turn, roles, defence and coverage. The first 4 slots are the ones that start on the field.")}</p></div></div>
+  <div class="tbbar"><div class="tbmy"><select id="tbmysel" aria-label="${T2("Le mie squadre","My teams")}"></select><button class="btn ghost" id="tbmyload">${T2("Carica","Load")}</button><button class="btn ghost" id="tbmysave">${T2("Salva","Save")}</button><button class="btn ghost" id="tbmydel">${T2("Elimina","Delete")}</button></div>
+  <div class="tbact"><button class="btn ghost" id="tbrand">${T2("Squadra casuale","Random team")}</button><button class="btn ghost" id="tbclear">${L().clear}</button></div></div>
+  <div class="tbwrap"><div class="slots6" id="slots"></div><aside class="tbside" id="tbside"></aside></div>`}
 function bindBuilder(){
-  let team=ls("apvp-team")||[null,null,null,null];
-  const sync=()=>{ls("apvp-team",team);analyse()};
-  [0,1,2,3].forEach(i=>{
-    const m=$("#tm"+i),s=$("#ts"+i);
-    const it=$("#ti"+i);
-    const fillItems=()=>{const a=BYID[m.value];it.innerHTML=a?Object.keys(D.items).map(n=>`<option value="${esc(n)}">${esc(itn(n))}</option>`).join(""):"";it.disabled=!a;if(a&&team[i])it.value=team[i][2]||a.sets[team[i][1]||0].it};
-    const fillSets=()=>{const a=BYID[m.value];s.innerHTML=a?a.sets.map((x,k)=>`<option value="${k}">${esc(sT(x))} · ${esc(rn(x.role))}</option>`).join(""):"";s.disabled=!a};
-    if(team[i]&&BYID[team[i][0]]){m.value=team[i][0];fillSets();s.value=team[i][1]||0;fillItems()}else{fillSets();fillItems()}
-    m.addEventListener("change",()=>{fillSets();team[i]=m.value?[m.value,0,null]:null;fillItems();sync()});
-    s.addEventListener("change",()=>{if(team[i]){team[i][1]=+s.value;team[i][2]=null;fillItems();sync()}});
-    it.addEventListener("change",()=>{if(team[i]){team[i][2]=it.value;sync()}});
-  });
-  $("#tbclear").addEventListener("click",()=>{team=[null,null,null,null];[0,1,2,3].forEach(i=>{$("#tm"+i).value="";$("#ts"+i).innerHTML="";$("#ti"+i).innerHTML=""});sync()});
-  $("#tbcopy").addEventListener("click",e=>copy($("#tbtext").value,e.target));
-  function analyse(){
-    const mem=team.map(x=>x&&BYID[x[0]]?{a:BYID[x[0]],s:BYID[x[0]].sets[x[1]||0],it:x[2]||BYID[x[0]].sets[x[1]||0].it}:null);
-    mem.forEach((x,i)=>{const box=document.querySelector(`.slot[data-s="${i}"] .info`);box.innerHTML=x?`<div class="pick">${pic(x.a)}<div>${mb(x.s)} ${x.a.types.map((t,k)=>ty(t,k>0)).join(" ")}<br><small>${esc(sAb(x.s))}</small></div></div><ul>${x.s.mv.map(m=>`<li>${esc(mvn(m))}</li>`).join("")}</ul>`:`<small style='color:var(--muted)'>${L().empty}</small>`});
-    const M=mem.filter(Boolean);
-    if(!M.length){$("#ana").innerHTML="";$("#tbtext").value="";return}
-    const sp=M.reduce((t,x)=>t+x.a.sp+(x.s.ab==="Supercarica"?1:0)+(x.s.ab==="Secondo i piani"?1:0)-(x.s.ab==="Tuttofare"?1:0),0);
-    const cov=new Set(M.flatMap(x=>atkTypes(x.a,x.s)));
-    const items={};M.forEach(x=>items[x.it]=(items[x.it]||0)+1);
+  let team=tbLoad();
+  const animOpts=`<option value="">${L().choose}</option>`+D.animon.slice().sort((a,b)=>"USABCDN".indexOf(a.tier)-"USABCDN".indexOf(b.tier)||full(a).localeCompare(full(b))).map(a=>`<option value="${a.id}">${esc(full(a))} · ${L().tierNames[a.tier]}</option>`).join("");
+  const itemOpts=`<option value="">${T2("— nessuno —","— none —")}</option>`+Object.keys(D.items).map(n=>`<option value="${esc(n)}">${esc(itn(n))}</option>`).join("");
+  function slotHTML(i){const sl=team[i];const a=sl&&BYID[sl.id];
+    if(!a)return `<div class="slot6 empty6" data-s="${i}"><div class="s6head"><span class="ini">?</span><select class="s6mon" data-i="${i}" aria-label="${L().slot(i+1)}">${animOpts}</select></div><div class="s6hint">${i<4?T2("In campo","On field"):T2("Panchina","Bench")} · ${L().slot(i+1)}</div></div>`;
+    const moves=learnable(a);
+    const mvOpt=cur=>`<option value="">${T2("— mossa —","— move —")}</option>`+moves.map(m=>{const x=mi(m);return `<option value="${esc(m)}"${m===cur?" selected":""}>${esc(mN(m))} · ${tn(x.t)} ${x.c==="Stato"?"":x.p} · ${x.sp}SP</option>`}).join("");
+    const tot=ptsSum(sl.pts);
+    return `<div class="slot6" data-s="${i}">
+      <div class="s6head">${pic(a)}<div class="s6sel"><select class="s6mon" data-i="${i}" aria-label="${L().slot(i+1)}">${animOpts}</select>
+      <div class="s6meta">${a.types.map((t,k)=>ty(t,k>0)).join("")}<span class="attr">${esc(a.attr)}</span><span>SP ${pips(a.sp)}</span><span class="s6pos">${i<4?T2("In campo","On field"):T2("Panchina","Bench")}</span></div></div>
+      <button class="s6x" data-x="${i}" aria-label="${T2("Togli","Remove")}">×</button></div>
+      <div class="s6grid">
+       <div class="s6left">
+        <label>${T2("Set pronto","Ready set")}<select class="s6set" data-i="${i}"><option value="-1">${T2("Personalizzato","Custom")}</option>${a.sets.map((s,k)=>`<option value="${k}"${sl.set===k?" selected":""}>${esc(sT(s))}</option>`).join("")}</select></label>
+        <label>${L().item}<select class="s6it" data-i="${i}">${itemOpts}</select></label>
+        <label>${L().ability}<select class="s6ab" data-i="${i}">${a.q.map(q=>`<option value="${esc(q.n)}"${q.n===sl.ab?" selected":""}>${esc(qn(q))}${q.h?" ("+L().hidden+")":""}</option>`).join("")}</select></label>
+        <label>${T2("Ruolo","Role")}<select class="s6role" data-i="${i}">${ROLE4.map(r=>`<option${r===sl.role?" selected":""}>${r}</option>`).join("")}</select></label>
+       </div>
+       <div class="s6moves">${[0,1,2,3,4].map(k=>`<select class="s6mv" data-i="${i}" data-k="${k}" aria-label="${T2("Mossa","Move")} ${k+1}">${mvOpt(sl.mv[k])}</select>`).join("")}</div>
+      </div>
+      <div class="s6pts"><span class="lab">${L().points} <b class="${tot>408?"ko":tot===408?"ok":""}">${tot}/408</b></span>${STK.map(k=>`<label>${stl(k)}<input type="number" min="0" max="186" step="1" class="s6pt" data-i="${i}" data-k="${k}" value="${sl.pts[k]||0}"></label>`).join("")}</div>
+    </div>`}
+  function drawSlots(){$("#slots").innerHTML=[0,1,2,3,4,5].map(slotHTML).join("");
+    team.forEach((sl,i)=>{if(!sl)return;document.querySelector(`.s6mon[data-i="${i}"]`).value=sl.id;const it=document.querySelector(`.s6it[data-i="${i}"]`);if(it)it.value=sl.it||""})}
+  function save(){tbSave(team);drawSide()}
+  function drawSide(){
+    const M=team.map((sl,i)=>sl?{sl,a:BYID[sl.id],i}:null).filter(Boolean);
+    const field=M.filter(x=>x.i<4);
+    const sp=field.reduce((t,x)=>t+slotSP(x.a,x.sl),0);
+    const defs=TYPES.map(t=>{let v=0;M.forEach(x=>{if(x.a.w.W.includes(t))v--;else if(x.a.w.R.includes(t)||x.a.w.I.includes(t)||x.a.w.X.includes(t))v++});return[t,v]});
+    const offs=TYPES.map(t=>[t,M.filter(x=>slotAtk(x.sl).includes(t)).length]);
+    const typeless=M.filter(x=>slotAtk(x.sl).includes("Senza tipo")).length;
+    const items={};M.forEach(x=>{if(x.sl.it)items[x.sl.it]=(items[x.sl.it]||0)+1});
     const dup=Object.entries(items).filter(([,n])=>n>1).map(([k])=>itn(k));
-    const species={};M.forEach(x=>species[x.a.name]=(species[x.a.name]||0)+1);
-    const roles=M.map(x=>x.s.role);const off=roles.filter(r=>OFF.has(r)).length,df=roles.length-off;
+    const spc={};M.forEach(x=>spc[x.a.name]=(spc[x.a.name]||0)+1);
     const legs=M.filter(x=>x.a.tier==="U").length;
-    let wm=`<table class="wm"><tr><th></th>${M.map(x=>`<th title="${esc(full(x.a))}">${esc(x.a.name.slice(0,4))}</th>`).join("")}<th>${L().weakCol}</th></tr>`;
-    const shared=[];
-    for(const t of TYPES){let w=0,r=0;const cells=M.map(x=>{if(x.a.w.W.includes(t)){w++;return`<td class="w">${L().W}</td>`}if(x.a.w.R.includes(t)||x.a.w.I.includes(t)||x.a.w.X.includes(t)){r++;return`<td class="r">${L().R}</td>`}return"<td></td>"}).join("");
-      if(w>=2)shared.push([t,w,r]);wm+=`<tr><th style="text-align:left">${tn(t)}</th>${cells}<td class="${w>=3?"ko":w==2&&!r?"wa":""}">${w||""}</td></tr>`}
-    wm+="</table>";
-    const notcov=TYPES.filter(t=>!cov.has(t)).map(tn);
-    $("#ana").innerHTML=`<div class="box"><h3>${L().spTurn}</h3><div class="big ${sp>=9?"ok":sp>=8?"wa":"ko"}">${sp}</div><small>${sp>=9?L().great:sp>=8?L().enough:L().few}</small></div>
-    <div class="box"><h3>${L().roles}</h3><div>${M.map(x=>mb(x.s)+(MACRO[x.s.role]!==rn(x.s.role)?` <span class="chip">${esc(rn(x.s.role))}</span>`:"")).join(" ")}</div><small class="${off>=2&&df>=1?"ok":"wa"}">${off<2?L().need2:""}${df<1?L().needDef:""}${off>=2&&df>=1?L().balanced:""}</small></div>
-    <div class="box"><h3>${L().rules}</h3>${dup.length?`<div class="ko">${L().dup}${dup.map(esc).join(", ")}</div>`:`<div class="ok">${L().nodup}</div>`}${Object.values(species).some(n=>n>1)&&!M.every(x=>x.a.name==="Veveso")?`<div class="wa">${L().rep}</div>`:""}<div class="${legs>2?"ko":legs?"wa":"ok"}">${legs?L().legs(legs):L().nolegs}</div></div>
-    <div class="box"><h3>${L().offcov}</h3><div>${[...cov].map(t=>ty(t)).join(" ")||"—"}</div>${cov.has("Senza tipo")?"":`<small>${notcov.length?L().notcov+notcov.join(", "):L().allcov}</small>`}</div>
-    <div class="box" style="grid-column:1/-1"><h3>${L().weakT}</h3><div class="scroll">${wm}</div><small>${shared.length?shared.map(([t,w,r])=>L().sharedTxt(tn(t),w,r)).join(" · "):L().nShared}</small></div>`;
-    $("#tbtext").value=M.map(x=>pasteText(x.a,x.s,x.it)).join("\n\n");
+    const roles=field.map(x=>x.sl.role);const dps=roles.filter(r=>r==="DPS").length,other=roles.length-dps;
+    const ptsBad=M.filter(x=>ptsSum(x.sl.pts)>408||STK.some(k=>(+x.sl.pts[k]||0)>186)).map(x=>x.a.name);
+    const noMoves=M.filter(x=>x.sl.mv.filter(Boolean).length<5).map(x=>x.a.name);
+    const cell=([t,v],pos)=>`<div class="tc6"><span class="ty" style="background:${TYPE_COL[t]}">${esc(tn(t))}</span><b class="${v>0?"ok":v<0?"ko":""}">${v>0?"+"+v:v}</b></div>`;
+    $("#tbside").innerHTML=`
+     <div class="box"><h3>${L().spTurn} <small>(${T2("slot 1-4","slots 1-4")})</small></h3><div class="big ${sp>=9?"ok":sp>=8?"wa":"ko"}">${field.length?sp:"—"}</div><small>${!field.length?"":sp>=9?L().great:sp>=8?L().enough:L().few}</small></div>
+     <div class="box"><h3>${L().roles}</h3><div>${field.map(x=>`<span class="role" style="background:${MCOL[x.sl.role]}">${x.sl.role}</span>`).join(" ")||"—"}</div><small class="${dps>=2&&other>=1?"ok":"wa"}">${field.length<4?T2("Riempi i primi 4 slot.","Fill the first 4 slots."):dps<2?L().need2:other<1?L().needDef:L().balanced}</small></div>
+     <div class="box"><h3>${L().rules}</h3>${dup.length?`<div class="ko">${L().dup}${dup.map(esc).join(", ")}</div>`:`<div class="ok">${L().nodup}</div>`}${Object.values(spc).some(n=>n>1)?`<div class="wa">${L().rep}</div>`:""}<div class="${legs>2?"ko":legs?"wa":"ok"}">${legs?L().legs(legs):L().nolegs}</div>${ptsBad.length?`<div class="ko">${T2("Punti oltre il limite","Points over the limit")}: ${ptsBad.map(esc).join(", ")}</div>`:""}${noMoves.length?`<div class="wa">${T2("Mosse mancanti","Missing moves")}: ${noMoves.map(esc).join(", ")}</div>`:""}</div>
+     <div class="box"><h3>${T2("Difesa della squadra","Team defence")}</h3><div class="grid6">${defs.map(cell).join("")}</div><small>${T2("+1 per chi resiste, è immune o riflette; -1 per chi è debole.","+1 for each resist, immunity or reflect; -1 for each weakness.")}</small></div>
+     <div class="box"><h3>${T2("Copertura offensiva","Offensive coverage")}</h3><div class="grid6">${offs.map(cell).join("")}${typeless?`<div class="tc6"><span class="ty" style="background:${TYPE_COL["Senza tipo"]}">${esc(tn("Senza tipo"))}</span><b class="ok">+${typeless}</b></div>`:""}</div><small>${T2("Quanti membri hanno attacchi di quel tipo.","How many members have attacks of that type.")}</small></div>
+     <div class="box"><h3>${T2("Esporta / Importa","Export / Import")}</h3><textarea id="tbtext" aria-label="${L().exportLbl}">${esc(M.map(x=>paste(x.sl)).join("\n\n"))}</textarea>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px"><button class="btn ghost" id="tbcopy">${T2("Copia","Copy")}</button><button class="btn" id="tbimp">${T2("Importa dal testo","Import from text")}</button></div><small id="tbmsg"></small></div>`;
+    $("#tbcopy").onclick=e=>copy(M.map(x=>paste(x.sl)).join("\n\n"),e.target);
+    $("#tbimp").onclick=()=>{const r=parseTeam($("#tbtext").value);if(!r.out.length){$("#tbmsg").textContent=T2("Nessun animon riconosciuto.","No Animon recognised.");return}
+      team=[null,null,null,null,null,null];r.out.slice(0,6).forEach((s,k)=>team[k]=s);save();drawSlots();
+      $("#tbmsg").textContent=T2(`Importati ${Math.min(6,r.out.length)} animon.`,`Imported ${Math.min(6,r.out.length)} Animon.`)+(r.errs.length?" "+T2("Non riconosciuti: ","Not recognised: ")+r.errs.join(", "):"")};
   }
-  analyse();
+  function drawMy(){const my=ls(MYK)||[];$("#tbmysel").innerHTML=`<option value="">${T2("Le mie squadre","My teams")} (${my.length})</option>`+my.map((t,k)=>`<option value="${k}">${esc(t.name)}</option>`).join("")}
+  const el=$("#slots");
+  el.addEventListener("change",e=>{const x=e.target;const i=+x.dataset.i;
+    if(x.classList.contains("s6mon")){team[i]=x.value?(BYID[x.value].sets.length?slotFromSet(x.value,0):emptySlot(x.value)):null;save();drawSlots();return}
+    const sl=team[i];if(!sl)return;
+    if(x.classList.contains("s6set")){const k=+x.value;if(k>=0){team[i]=slotFromSet(sl.id,k);drawSlots()}else sl.set=-1;save();return}
+    if(x.classList.contains("s6it"))sl.it=x.value;
+    if(x.classList.contains("s6ab"))sl.ab=x.value;
+    if(x.classList.contains("s6role"))sl.role=x.value;
+    if(x.classList.contains("s6mv")){sl.mv[+x.dataset.k]=x.value;sl.role=sl.set>=0?sl.role:inferRole(sl)}
+    if(x.classList.contains("s6pt")){sl.pts[x.dataset.k]=Math.max(0,Math.min(186,+x.value||0));x.value=sl.pts[x.dataset.k];const b=x.closest(".s6pts").querySelector("b");const tt=ptsSum(sl.pts);b.textContent=tt+"/408";b.className=tt>408?"ko":tt===408?"ok":""}
+    if(!x.classList.contains("s6role")&&!x.classList.contains("s6pt")){sl.set=-1;const ss=document.querySelector(`.s6set[data-i="${i}"]`);if(ss)ss.value="-1"}
+    save()});
+  el.addEventListener("click",e=>{const b=e.target.closest("[data-x]");if(b){team[+b.dataset.x]=null;save();drawSlots()}});
+  $("#tbclear").onclick=()=>{team=[null,null,null,null,null,null];save();drawSlots()};
+  $("#tbrand").onclick=()=>{const pool=D.teams.filter(t=>t.cat==="std");const t=pool[Math.floor(Math.random()*pool.length)];team=[null,null,null,null,null,null];t.m.forEach(([id,si],k)=>team[k]=slotFromSet(id,si,t.items[k]));save();drawSlots()};
+  $("#tbmysave").onclick=()=>{const my=ls(MYK)||[];const name=(team.filter(Boolean).map(s=>BYID[s.id].name).join(" / ")||"—")+" · "+new Date().toLocaleDateString();my.unshift({name,team});ls(MYK,my.slice(0,30));drawMy()};
+  $("#tbmyload").onclick=()=>{const k=$("#tbmysel").value;if(k==="")return;const my=ls(MYK)||[];if(!my[+k])return;team=my[+k].team.map(s=>s&&BYID[s.id]?s:null);while(team.length<6)team.push(null);save();drawSlots()};
+  $("#tbmydel").onclick=()=>{const k=$("#tbmysel").value;if(k==="")return;const my=ls(MYK)||[];my.splice(+k,1);ls(MYK,my);drawMy()};
+  drawMy();drawSlots();drawSide();
 }
 
 /* ---------- DATABASE ---------- */
@@ -508,7 +625,7 @@ function render(keepScroll){
 document.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click",()=>{LANG=b.dataset.lang;try{localStorage.setItem("apvp-lang",LANG)}catch(e){}render(true)}));
 async function boot(){
   drawNav("tier");
-  try{D=await (await fetch("data.json?v=2",{cache:"no-cache"})).json()}catch(e){$("#app").innerHTML=`<div class="empty">${L().loadErr}</div>`;return}
+  try{D=await (await fetch("data.json?v=3",{cache:"no-cache"})).json()}catch(e){$("#app").innerHTML=`<div class="empty">${L().loadErr}</div>`;return}
   D.animon.forEach(a=>BYID[a.id]=a);
   window.addEventListener("hashchange",()=>render(false));render(false);
 }
