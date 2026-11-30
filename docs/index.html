@@ -238,7 +238,7 @@ details.fmt>.teams{padding:0 14px 14px}
   <div class="lang" role="group" aria-label="Lingua / Language"><button type="button" data-lang="it">IT</button><button type="button" data-lang="en">EN</button></div>
 </div></header>
 <main id="app"><div class="empty">AnimonPvP…</div></main>
-<footer style="max-width:1240px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px)) 30px;color:var(--muted);font-size:.8rem">AnimonPvP · Fan site non ufficiale / unofficial fan site. LumenTale, gli Animon e le loro immagini appartengono ai rispettivi proprietari.</footer>
+<footer style="max-width:1240px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px)) 30px;color:var(--muted);font-size:.8rem">AnimonPvP · Fan site non ufficiale / unofficial fan site. LumenTale, gli Animon e le loro immagini appartengono ai rispettivi proprietari.<br><a href="a/index.html">Tutti gli animon</a> · <a href="t/index.html">Tutte le squadre</a> · <a href="en/a/index.html">All Animon</a> · <a href="en/t/index.html">All teams</a></footer>
 
 <script>
 const TYPE_COL={Chakra:"#d9734e",Elettro:"#b89300",Aura:"#c0599a",Anomalo:"#7a4fc4",Geo:"#9a6a3a",Virus:"#6f9a1f",Ghiaccio:"#2b9fc4",Antico:"#a8842a",Fuoco:"#e0482b",Demone:"#a3283f",Acqua:"#2f6fd6",Data:"#4a56c9",Erba:"#2f9a48",Normale:"#7d8584","Senza tipo":"#5f6b6a"};
@@ -851,7 +851,7 @@ function render(keepScroll){
 document.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click",()=>{LANG=b.dataset.lang;try{localStorage.setItem("apvp-lang",LANG)}catch(e){}render(true)}));
 async function boot(){
   drawNav("tier");
-  try{D=await (await fetch("data.json?v=10",{cache:"no-cache"})).json()}catch(e){$("#app").innerHTML=`<div class="empty">${L().loadErr}</div>`;return}
+  try{D=await (await fetch("data.json?v=11",{cache:"no-cache"})).json()}catch(e){$("#app").innerHTML=`<div class="empty">${L().loadErr}</div>`;return}
   D.animon.forEach(a=>BYID[a.id]=a);
   window.addEventListener("hashchange",()=>render(false));render(false);
 }
