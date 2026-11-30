@@ -451,28 +451,52 @@ function teamCard(t,i){
   <div class="tinfo"><div style="color:var(--ink)">${esc(EN()?t.whye:t.why)}</div><div><span class="lab">${L().spTurn}</span> <b>${t.sp}</b></div><div><span class="lab">${L().coverage}</span> ${t.cov.map(x=>ty(x)).join(" ")}</div>
   <div><span class="lab">${L().sharedW}</span> ${Object.keys(t.weak).length?Object.entries(t.weak).map(([k,v])=>ty(k)+` <small>x${v}</small>`).join(" "):`<span class='ok'>${L().noneW}</span>`}</div>
   <div style="display:flex;gap:6px;flex-wrap:wrap"><a class="btn" href="#t-${i}" style="padding:3px 10px;font-size:.8rem;text-decoration:none">${L().openTeam}</a><button class="btn ghost" data-open="${i}" style="padding:3px 10px;font-size:.8rem">${L().openTB}</button></div></div></div>`}
-const TF0={cat:"",style:"",mon:"",cov:"",weak:"",attr:"",sort:"num"};
-function tfGet(){return Object.assign({},TF0,ls("apvp-tf")||{})}
+const TF0={cat:"",style:"",mons:[],nomons:[],cov:"",res:"",weak:"",attr:"",role:"",mint:"",strat:"",sort:"num"};
+function tfGet(){const f=Object.assign({},TF0,ls("apvp-tf")||{});f.mons=Array.isArray(f.mons)?[...f.mons]:[];f.nomons=Array.isArray(f.nomons)?[...f.nomons]:[];return f}
+// strategie riconosciute dalle mosse dei set (nomi inglesi del gioco)
+const STRAT={redir:["Attrackt","Provocatio Anima","Protective Wall","Sporallure","Magnetic Wave","Bait"],engine:["Encourage","Director","Zephyrboost"],
+ setup:["Sharpen","Press Up","Cor Leonis","Cor Draconis","Cor Chelys","Photosynthesis","Log Training","Plus Ultra","Trance","Overclock","Enlightenment","Serious Punch","Master Plan","Qi Charge","Warm Up","Focal Point","Sit Up","Bravado","Cold Heart"],
+ speed:["Mud Trap","Solar Flash","Lag_Switch","Sporallure","Tearful","Congestion","Startle","Dazzling Flash","Gentle Breeze"],
+ heal:["Painkiller","Ibuprofen","Treatment","Hydrotherapy","Patch","Energise","Vigourcure","Soothing Heat","Aromasynthesis","Sweet Honey"],
+ drain:["Demonic Roar","Electrocution","Cryospear","Vile Wave"],chaos:["Carrier","Misdirection","Betrayal"],
+ hazard:["Shards Rain","Flaming Arrows","Curse","Riptide","Static Release"]};
+const STRATN={redir:["Attiratore","Redirector"],engine:["Motore di SP","SP engine"],setup:["Setup","Setup"],speed:["Controllo Agilità","Speed control"],heal:["Cure","Healing"],
+ drain:["Ruba-SP","SP denial"],chaos:["Caos","Chaos"],hazard:["Hazard","Hazards"]};
+const setEN=(a,si)=>a.sets[si].mv.map(m=>((D.moves[m]&&D.moves[m].en)||m).replace(/ EX$/,""));
+const teamHas=(t,k)=>t.m.some(([id,si])=>{const a=BYID[id];return (k==="hazard"&&a.sets[si].role==="Hazard")||setEN(a,si).some(x=>STRAT[k].includes(x))});
 function teamsFilterHTML(){const f=tfGet();
   const styles=[...new Set(D.teams.map(t=>t.style))].sort();
   const sel=(id,lab,opts,v)=>`<label for="${id}">${lab}<select id="${id}" data-tf="${id.slice(2)}">${opts.map(([k,l])=>`<option value="${esc(k)}"${k===v?" selected":""}>${esc(l)}</option>`).join("")}</select></label>`;
+  const chips=(ids,k)=>ids.length?`<span class="chiplist" style="text-transform:none;letter-spacing:0">${ids.map(id=>BYID[id]?`<button class="chip" data-tfx="${k}" data-id="${esc(id)}" title="${T2("Togli","Remove")}" style="cursor:pointer;color:var(--ink)">${esc(full(BYID[id]))} ×</button>`:"").join("")}</span>`:"";
   
   return `<div class="ctrl tfbar">
    ${sel("tfcat",T2("Formato","Format"),[["",L().all],...CATS.map(c=>[c,CATN[LANG][c]])],f.cat)}
    ${sel("tfstyle",T2("Stile","Style"),[["",L().all],...styles.map(x=>[x,EN()?(STYLE_EN[x]||x):x])],f.style)}
-   <label for="tfmon">${L().search}<input id="tfmon" data-tf="mon" type="search" value="${esc(f.mon)}" placeholder="${T2("Nome dell'animon…","Animon name…")}" autocomplete="off"></label>
+   <label for="tfmon">${T2("Con questi animon (fino a 4)","With these Animon (up to 4)")}<input id="tfmon" data-tfp="mons" list="tfmonl" type="search" placeholder="${f.mons.length>=4?T2("Massimo 4","Up to 4"):T2("Scegli un animon…","Pick an Animon…")}" ${f.mons.length>=4?"disabled":""} autocomplete="off">${chips(f.mons,"mons")}</label>
+   <label for="tfnomon">${T2("Senza questi animon","Without these Animon")}<input id="tfnomon" data-tfp="nomons" list="tfmonl" type="search" placeholder="${T2("Scegli un animon…","Pick an Animon…")}" autocomplete="off">${chips(f.nomons,"nomons")}</label>
+   <datalist id="tfmonl">${D.animon.slice().sort((a,b)=>full(a).localeCompare(full(b))).map(a=>`<option value="${esc(full(a))}">`).join("")}</datalist>
+   ${sel("tfrole",T2("Con il ruolo","With role"),[["",L().all],...MACROS.map(m=>[m,m])],f.role)}
+   ${sel("tfmint",T2("Tier di ruolo minima","Minimum role tier"),[["",L().all],["S",T2("Tutti S","All S")],["A",T2("Tutti almeno A","All at least A")],["B",T2("Tutti almeno B","All at least B")]],f.mint)}
+   ${sel("tfstrat",T2("Strategia","Strategy"),[["",L().all],...Object.keys(STRAT).map(k=>[k,STRATN[k][EN()?1:0]])],f.strat)}
    ${sel("tfcov",T2("Copre il tipo","Covers type"),[["",L().all],...TYPES.map(t=>[t,tn(t)])],f.cov)}
+   ${sel("tfres",T2("Resiste al tipo","Resists type"),[["",L().all],...TYPES.map(t=>[t,tn(t)])],f.res)}
    ${sel("tfweak",L().sharedW,[["",L().all],["0",T2("Nessuna","None")],["1",T2("Al massimo 1","At most 1")]],f.weak)}
    ${sel("tfattr",T2("Sincronia","Synchronicity"),[["",L().all],...Object.keys(TR).map(x=>[x,x])],f.attr)}
-   ${sel("tfsort",T2("Ordina per","Sort by"),[["num",T2("Numero","Number")],["sp",T2("Più SP per turno","Most SP per turn")],["cov",T2("Più copertura","Most coverage")],["weak",T2("Meno debolezze condivise","Fewest shared weaknesses")],["tier",T2("Tier medio più alto","Best average tier")],["name",T2("Nome","Name")]],f.sort)}
+   ${sel("tfsort",T2("Ordina per","Sort by"),[["num",T2("Numero","Number")],["sp",T2("Più SP per turno","Most SP per turn")],["cov",T2("Più copertura","Most coverage")],["weak",T2("Meno debolezze condivise","Fewest shared weaknesses")],["tier",T2("Tier medio più alto","Best average tier")],["worst",T2("Membro più debole migliore","Best weakest member")],["name",T2("Nome","Name")]],f.sort)}
    <button class="btn ghost" id="tfreset" style="align-self:end">${T2("Azzera","Reset")}</button>
    <span class="count" id="tfcount"></span></div>`}
-function teamsFiltered(){const f=tfGet();const q=f.mon.trim().toLowerCase();
-  const tierOf=t=>t.m.reduce((x,[id,si])=>{const a=BYID[id];return x+"USABCDN".indexOf(rtier(a,MACRO[a.sets[si].role]))},0)/t.m.length; // tier del ruolo che ha nella squadra
+function teamsFiltered(){const f=tfGet();
+  const rti=([id,si])=>{const a=BYID[id];return "USABCDN".indexOf(rtier(a,MACRO[a.sets[si].role]))}; // tier del ruolo che ha nella squadra
+  const tierOf=t=>t.m.reduce((x,m)=>x+rti(m),0)/t.m.length;
+  const worstOf=t=>Math.max(...t.m.map(rti));
+  const resists=(t,ty)=>t.m.some(([id])=>{const w=BYID[id].w;return w.R.includes(ty)||w.I.includes(ty)||w.X.includes(ty)});
   let L0=D.teams.map((t,i)=>[t,i]).filter(([t])=>(!f.cat||t.cat===f.cat)&&(!f.style||t.style===f.style)&&(!f.cov||t.cov.includes(f.cov))
     &&(f.weak===""||Object.keys(t.weak).length<=+f.weak)&&(!f.attr||BYID[t.m[t.sy]?.[0]]?.attr===f.attr)
-    &&(!q||t.m.some(([id])=>{const a=BYID[id];return a.name.toLowerCase().includes(q)||full(a).toLowerCase().includes(q)})));
-  const by={num:([,i])=>i,sp:([t,i])=>-t.sp*1000+i,cov:([t,i])=>-t.cov.length*1000+i,weak:([t,i])=>Object.keys(t.weak).length*1000+Object.values(t.weak).reduce((x,y)=>x+y,0)*10+i/1000,tier:([t,i])=>tierOf(t)*1000+i/1000}[f.sort];
+    &&f.mons.every(id=>t.m.some(m=>m[0]===id))&&!f.nomons.some(id=>t.m.some(m=>m[0]===id))
+    &&(!f.role||t.m.some(([id,si])=>MACRO[BYID[id].sets[si].role]===f.role))
+    &&(!f.mint||t.m.every(m=>{const v=rti(m);return v>=0&&v<="USABCD".indexOf(f.mint)}))
+    &&(!f.strat||teamHas(t,f.strat))&&(!f.res||resists(t,f.res)));
+  const by={num:([,i])=>i,sp:([t,i])=>-t.sp*1000+i,cov:([t,i])=>-t.cov.length*1000+i,weak:([t,i])=>Object.keys(t.weak).length*1000+Object.values(t.weak).reduce((x,y)=>x+y,0)*10+i/1000,tier:([t,i])=>tierOf(t)*1000+i/1000,worst:([t,i])=>worstOf(t)*10000+tierOf(t)*1000+i/1000}[f.sort];
   if(f.sort==="name")L0.sort((x,y)=>teamName(x[0]).localeCompare(teamName(y[0])));else L0.sort((x,y)=>by(x)-by(y));
   return L0}
 function teamsListHTML(){const f=tfGet();const list=teamsFiltered();
@@ -485,6 +509,12 @@ function bindTeams(){
   const draw=()=>{const r=teamsListHTML();$("#tlist").innerHTML=r.html;$("#tfcount").textContent=T2(`${r.n} squadre su ${D.teams.length}`,`${r.n} of ${D.teams.length} teams`);
 };
   document.querySelectorAll("[data-tf]").forEach(el=>el.addEventListener("input",()=>{const f=tfGet();f[el.dataset.tf]=el.value;ls("apvp-tf",f);draw()}));
+  // scelta degli animon: quando il testo coincide con un animon lo aggiunge (fino a 4) e ridisegna i filtri
+  const byFull=Object.fromEntries(D.animon.map(a=>[full(a).toLowerCase(),a.id]));
+  document.querySelectorAll("[data-tfp]").forEach(el=>{const add=()=>{const id=byFull[el.value.trim().toLowerCase()];if(!id)return;const f=tfGet(),k=el.dataset.tfp;
+    if(!f[k].includes(id)&&(k!=="mons"||f[k].length<4)){f[k].push(id);ls("apvp-tf",f);render(false);setTimeout(()=>{const n=document.getElementById(el.id);if(n)n.focus()},0)}};
+    el.addEventListener("input",add);el.addEventListener("change",add)});
+  document.querySelectorAll("[data-tfx]").forEach(b=>b.onclick=()=>{const f=tfGet(),k=b.dataset.tfx;f[k]=f[k].filter(x=>x!==b.dataset.id);ls("apvp-tf",f);render(false)});
   $("#tfreset").onclick=()=>{ls("apvp-tf",TF0);render(true)};
   draw()}
 function pageTeam(i){
@@ -851,7 +881,7 @@ function render(keepScroll){
 document.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click",()=>{LANG=b.dataset.lang;try{localStorage.setItem("apvp-lang",LANG)}catch(e){}render(true)}));
 async function boot(){
   drawNav("tier");
-  try{D=await (await fetch("data.json?v=13",{cache:"no-cache"})).json()}catch(e){$("#app").innerHTML=`<div class="empty">${L().loadErr}</div>`;return}
+  try{D=await (await fetch("data.json?v=14",{cache:"no-cache"})).json()}catch(e){$("#app").innerHTML=`<div class="empty">${L().loadErr}</div>`;return}
   D.animon.forEach(a=>BYID[a.id]=a);
   window.addEventListener("hashchange",()=>{render(false);try{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:location.pathname+location.hash})}catch(e){}});render(false);
 }
