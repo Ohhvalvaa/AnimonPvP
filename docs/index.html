@@ -853,10 +853,11 @@ async function boot(){
   drawNav("tier");
   try{D=await (await fetch("data.json?v=11",{cache:"no-cache"})).json()}catch(e){$("#app").innerHTML=`<div class="empty">${L().loadErr}</div>`;return}
   D.animon.forEach(a=>BYID[a.id]=a);
-  window.addEventListener("hashchange",()=>render(false));render(false);
+  window.addEventListener("hashchange",()=>{render(false);try{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:location.pathname+location.hash})}catch(e){}});render(false);
 }
 boot();
 </script>
 
+<script>window.goatcounter={path:function(){return location.pathname+(location.hash||"#tier")}}</script><script data-goatcounter="https://animonpvp.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
