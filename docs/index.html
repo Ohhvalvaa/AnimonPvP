@@ -270,7 +270,7 @@ const mb=s=>`<span class="role" style="background:${MCOL[MACRO[s.role]]}">${MACR
 const I18N={
  it:{nav:["Tier list","Build","Squadre","Team Builder","Database"],stats:["PV","ATT","DIF","ATS","DIS","AGI"],
   tierNames:{S:"S",A:"A",B:"B",C:"C",D:"D",U:"Uber",N:"NFE"},tierSub:{S:"Top",A:"Forti",B:"Validi",C:"Di nicchia",D:"Deboli",U:"Uber",N:"Non evoluti"},
-  tierH:"Tier list",tierP:"Stima della forza in PvP (Lv 100, 4 contro 4) per ruolo: DPS, Support, Tank e Healer. La pagina Generale fa la media delle tier dei ruoli in cui l'animon ha una build, e il ruolo principale conta il triplo: un ruolo secondario debole non gli toglie la tier (per esempio S da DPS e C da Support = A, S da DPS e A da Support = S). Tocca un animon per aprire le sue build.",
+  tierH:"Tier list",tierP:"Stima della forza in PvP (Lv 100, 4 contro 4) per ruolo: DPS, Support, Tank e Healer. Ogni animon è confrontato con tutti gli altri su: resistenze ai tipi d'attacco più usati, copertura superefficace delle mosse, qualità di mosse e movepool, statistiche (in assoluto, per il ruolo con la sua build e tra gli animon del suo tipo), efficacia della strategia nel ruolo, abilità, Tratto dell'attributo e versatilità. Le resistenze contano anche come difesa: chi è immune a quasi tutto regge anche con statistiche basse. La Generale parte dal ruolo migliore: un ruolo secondario debole non toglie la tier. Tocca un animon per aprire le sue build.",
   tierFoot:"Uber = leggendari e boss, di solito vietati nelle amichevoli. NFE = non evoluti, giocabili con la Scatola Ambigua: nelle pagine per ruolo escono dalla riga NFE solo se in quel ruolo sono più forti della loro forma evoluta. Tutti i dati vengono dai file del gioco.",
   buildH:"Build",buildP:"Tutti gli animon catturabili con i loro set competitivi. Tocca una riga per aprire la scheda.",search:"Cerca",searchPh:"Nome, abilità, mossa, Tratto…",all:"Tutti",type:"Tipo",role:"Ruolo",
   colAnimon:"Animon",colTypes:"Tipi e Tratto",colTier:"Tier",colAb:"Abilità",colTot:"Tot",count:n=>n+" animon",
@@ -294,7 +294,7 @@ const I18N={
   moves:n=>n+" mosse",who:"Chi la ha",exact:"Valore esatto",usedIn:"Usato in",setsN:n=>n+" set",loadErr:"Non riesco a caricare i dati. Ricarica la pagina.",title:"AnimonPvP"},
  en:{nav:["Tier list","Builds","Teams","Team Builder","Database"],stats:["HP","ATK","DEF","SPA","SPD","AGI"],
   tierNames:{S:"S",A:"A",B:"B",C:"C",D:"D",U:"Uber",N:"NFE"},tierSub:{S:"Top",A:"Strong",B:"Viable",C:"Niche",D:"Weak",U:"Uber",N:"Unevolved"},
-  tierH:"Tier list",tierP:"Estimated PvP strength (Lv 100, 4 vs 4) by role: DPS, Support, Tank and Healer. The Overall page averages the tiers of the roles the Animon has a build for, and the main role counts three times: a weak secondary role does not take its tier away (for example S as DPS and C as Support = A, S as DPS and A as Support = S). Tap an Animon to open its builds.",
+  tierH:"Tier list",tierP:"Estimated PvP strength (Lv 100, 4 vs 4) by role: DPS, Support, Tank and Healer. Every Animon is compared with all the others on: resistances to the most used attack types, super-effective move coverage, quality of moves and movepool, stats (overall, for its role with its build and among Animon of its type), effectiveness of its strategy in the role, ability, attribute Trait and versatility. Resistances also count as defence: an Animon immune to almost everything holds up even with low stats. Overall starts from the best role: a weak secondary role does not take the tier away. Tap an Animon to open its builds.",
   tierFoot:"Uber = legendaries and bosses, usually banned in friendlies. NFE = unevolved, playable with Ambigubox: on the role pages they leave the NFE row only if they are stronger in that role than their evolved form. All data comes from the game files.",
   buildH:"Builds",buildP:"Every catchable Animon with its competitive sets. Tap a row to open its page.",search:"Search",searchPh:"Name, ability, move, Trait…",all:"All",type:"Type",role:"Role",
   colAnimon:"Animon",colTypes:"Types and Trait",colTier:"Tier",colAb:"Abilities",colTot:"Tot",count:n=>n+" Animon",
@@ -468,7 +468,7 @@ function teamsFilterHTML(){const f=tfGet();
    <button class="btn ghost" id="tfreset" style="align-self:end">${T2("Azzera","Reset")}</button>
    <span class="count" id="tfcount"></span></div>`}
 function teamsFiltered(){const f=tfGet();const q=f.mon.trim().toLowerCase();
-  const tierOf=t=>t.m.reduce((x,[id])=>x+"USABCDN".indexOf(BYID[id].tier),0)/t.m.length;
+  const tierOf=t=>t.m.reduce((x,[id,si])=>{const a=BYID[id];return x+"USABCDN".indexOf(rtier(a,MACRO[a.sets[si].role]))},0)/t.m.length; // tier del ruolo che ha nella squadra
   let L0=D.teams.map((t,i)=>[t,i]).filter(([t])=>(!f.cat||t.cat===f.cat)&&(!f.style||t.style===f.style)&&(!f.cov||t.cov.includes(f.cov))
     &&(f.weak===""||Object.keys(t.weak).length<=+f.weak)&&(!f.attr||BYID[t.m[t.sy]?.[0]]?.attr===f.attr)
     &&(!q||t.m.some(([id])=>{const a=BYID[id];return a.name.toLowerCase().includes(q)||full(a).toLowerCase().includes(q)})));
@@ -851,7 +851,7 @@ function render(keepScroll){
 document.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click",()=>{LANG=b.dataset.lang;try{localStorage.setItem("apvp-lang",LANG)}catch(e){}render(true)}));
 async function boot(){
   drawNav("tier");
-  try{D=await (await fetch("data.json?v=11",{cache:"no-cache"})).json()}catch(e){$("#app").innerHTML=`<div class="empty">${L().loadErr}</div>`;return}
+  try{D=await (await fetch("data.json?v=12",{cache:"no-cache"})).json()}catch(e){$("#app").innerHTML=`<div class="empty">${L().loadErr}</div>`;return}
   D.animon.forEach(a=>BYID[a.id]=a);
   window.addEventListener("hashchange",()=>{render(false);try{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:location.pathname+location.hash})}catch(e){}});render(false);
 }
