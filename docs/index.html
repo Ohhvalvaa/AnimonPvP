@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>AnimonPvP · LumenTale PvP: tier list, build, squadre e team builder</title><link rel="icon" href="favicon.png">
-<meta property="og:title" content="AnimonPvP"><meta property="og:description" content="Tier list per ruolo, build competitive, 630 squadre, team builder e database per il PvP di LumenTale."><meta property="og:type" content="website"><meta name="keywords" content="AnimonPvP, LumenTale, Animon, PvP, tier list, build, team builder, Lumen Tale">
-<meta name="description" content="AnimonPvP: tier list per ruolo, build competitive stile Smogon, 630 squadre, team builder e database (dove trovare animon e strumenti) per il PvP di LumenTale (Animon). Italiano e inglese.">
+<meta property="og:title" content="AnimonPvP"><meta property="og:description" content="Tier list per ruolo, build competitive, 805 squadre, team builder e database per il PvP di LumenTale."><meta property="og:type" content="website"><meta name="keywords" content="AnimonPvP, LumenTale, Animon, PvP, tier list, build, team builder, Lumen Tale">
+<meta name="description" content="AnimonPvP: tier list per ruolo, build competitive stile Smogon, 805 squadre, team builder e database (dove trovare animon e strumenti) per il PvP di LumenTale (Animon). Italiano e inglese.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Barlow:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
 <style>
 /* Layout: sito a strumenti in stile "dex" — barra superiore fissa con le sezioni, contenuto in pannelli; arancio del gioco come accento, griglia teal come sfondo */
@@ -248,7 +248,7 @@ const TIERS=[["U","--u"],["S","--s"],["A","--a"],["B","--b"],["C","--c"],["D","-
 const STK=["PV","ATT","DIF","ATS","DIS","AGI"];
 const ROLES=["Sweeper","Glass cannon","Wallbreaker","Setup","Tank","Supporto","Curatore","Hazard","Disturbo"];
 const ROLE_EN={Supporto:"Support",Curatore:"Healer",Disturbo:"Disruptor"};
-const STYLE_EN={"Catodo e Anodo":"Cathode & Anode",Offensiva:"Offense",Bilanciata:"Balance","Iper-offensiva":"Hyper Offense","Controllo Agilità":"Speed Control","Guardia del corpo":"Bodyguard","Ruba-SP":"SP Denial",Caos:"Chaos"};
+const STYLE_EN={"Catodo e Anodo":"Cathode & Anode",Offensiva:"Offense",Bilanciata:"Balance","Iper-offensiva":"Hyper Offense","Controllo Agilità":"Speed Control","Guardia del corpo":"Bodyguard","Ruba-SP":"SP Denial",Caos:"Chaos",Variante:"Variant"};
 const AREA_EN={"tutti i nemici":"all enemies","tutti":"everyone","bersaglio + adiacenti":"target + adjacent","singolo":"single target"};
 const CAT_EN={Fisico:"Physical",Speciale:"Special",Stato:"Status"};
 const OFF=new Set(["Sweeper","Glass cannon","Wallbreaker","Setup"]);
@@ -851,7 +851,7 @@ function render(keepScroll){
 document.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click",()=>{LANG=b.dataset.lang;try{localStorage.setItem("apvp-lang",LANG)}catch(e){}render(true)}));
 async function boot(){
   drawNav("tier");
-  try{D=await (await fetch("data.json?v=9",{cache:"no-cache"})).json()}catch(e){$("#app").innerHTML=`<div class="empty">${L().loadErr}</div>`;return}
+  try{D=await (await fetch("data.json?v=10",{cache:"no-cache"})).json()}catch(e){$("#app").innerHTML=`<div class="empty">${L().loadErr}</div>`;return}
   D.animon.forEach(a=>BYID[a.id]=a);
   window.addEventListener("hashchange",()=>render(false));render(false);
 }
