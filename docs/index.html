@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>AnimonPvP · LumenTale PvP: tier list, build, squadre e team builder</title><link rel="icon" href="favicon.png">
-<meta property="og:title" content="AnimonPvP"><meta property="og:description" content="Tier list, build competitive, 275 squadre, team builder e database per il PvP di LumenTale."><meta property="og:type" content="website"><meta name="keywords" content="AnimonPvP, LumenTale, Animon, PvP, tier list, build, team builder, Lumen Tale">
-<meta name="description" content="AnimonPvP: tier list, build competitive stile Smogon, 275 squadre, team builder e database per il PvP di LumenTale (Animon). Italiano e inglese.">
+<meta property="og:title" content="AnimonPvP"><meta property="og:description" content="Tier list per ruolo, build competitive, 630 squadre, team builder e database per il PvP di LumenTale."><meta property="og:type" content="website"><meta name="keywords" content="AnimonPvP, LumenTale, Animon, PvP, tier list, build, team builder, Lumen Tale">
+<meta name="description" content="AnimonPvP: tier list per ruolo, build competitive stile Smogon, 630 squadre, team builder e database (dove trovare animon e strumenti) per il PvP di LumenTale (Animon). Italiano e inglese.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Barlow:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
 <style>
 /* Layout: sito a strumenti in stile "dex" — barra superiore fissa con le sezioni, contenuto in pannelli; arancio del gioco come accento, griglia teal come sfondo */
@@ -63,6 +63,11 @@ main{max-width:1240px;margin:0 auto;padding-block:22px 60px;padding-left:max(16p
 /* chips */
 .ty{display:inline-block;font-family:var(--display);font-weight:600;font-size:.72rem;padding:2px 8px;border-radius:2px;color:#fff;white-space:nowrap}
 .ty.hid{background:transparent!important;border:1px dashed var(--muted);color:var(--muted)}
+.rtl{display:inline-flex;flex-wrap:wrap;gap:6px;align-items:center}.rtl>span{display:inline-flex;align-items:center;gap:3px}.rtl small{font-family:var(--display);font-weight:600;font-size:.68rem;color:var(--muted);text-transform:uppercase}
+.mon .rts{display:flex;gap:2px;margin-top:2px}.mon .rts i{font-style:normal;font-family:var(--display);font-weight:700;font-size:.58rem;color:#fff;border-radius:2px;padding:0 3px;line-height:1.35}
+.getl{display:grid;gap:6px;font-size:.9rem}.getl .lab{display:block}.zlist{display:flex;flex-wrap:wrap;gap:4px}.zchip{border:1px solid var(--line);border-radius:3px;padding:2px 7px;font-size:.82rem;background:var(--panel2)}
+.evo{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.evo .how{font-size:.8rem;color:var(--muted)}.dbh{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;padding:14px}.dbh img{width:150px;height:116px;object-fit:contain}
+.desc{font-style:italic;color:var(--muted);max-width:75ch;margin:6px 0 0}.zone{border-bottom:1px solid var(--line);padding:8px 10px}.zone:last-child{border-bottom:0}.zone h3{margin:0 0 4px;font-size:1rem}
 .tb{display:inline-block;font-family:var(--display);font-weight:700;color:#fff;border-radius:3px;padding:2px 9px;font-size:.85rem;min-width:30px;text-align:center}
 .attr{font-size:.76rem;font-weight:600;border:1px solid var(--line);border-radius:2px;padding:1px 7px}
 .pip{display:inline-block;width:9px;height:9px;border-radius:50%;border:2px solid var(--pip);margin-right:2px;vertical-align:middle}
@@ -265,8 +270,8 @@ const mb=s=>`<span class="role" style="background:${MCOL[MACRO[s.role]]}">${MACR
 const I18N={
  it:{nav:["Tier list","Build","Squadre","Team Builder","Database"],stats:["PV","ATT","DIF","ATS","DIS","AGI"],
   tierNames:{S:"S",A:"A",B:"B",C:"C",D:"D",U:"Uber",N:"NFE"},tierSub:{S:"Top",A:"Forti",B:"Validi",C:"Di nicchia",D:"Deboli",U:"Uber",N:"Non evoluti"},
-  tierH:"Tier list",tierP:"Stima della forza in PvP (Lv 100, 4 contro 4) data da statistiche, SP portati alla squadra, abilità e qualità dei set. Tocca un animon per aprire le sue build.",
-  tierFoot:"Uber = leggendari e boss, di solito vietati nelle amichevoli. NFE = non evoluti, giocabili con la Scatola Ambigua. Tutti i dati vengono dai file del gioco.",
+  tierH:"Tier list",tierP:"Stima della forza in PvP (Lv 100, 4 contro 4) per ruolo: DPS, Support, Tank e Healer. La pagina Generale fa la media delle tier dei ruoli in cui l'animon ha una build, e il ruolo principale conta il triplo: un ruolo secondario debole non gli toglie la tier (per esempio S da DPS e C da Support = A, S da DPS e A da Support = S). Tocca un animon per aprire le sue build.",
+  tierFoot:"Uber = leggendari e boss, di solito vietati nelle amichevoli. NFE = non evoluti, giocabili con la Scatola Ambigua: nelle pagine per ruolo escono dalla riga NFE solo se in quel ruolo sono più forti della loro forma evoluta. Tutti i dati vengono dai file del gioco.",
   buildH:"Build",buildP:"Tutti gli animon catturabili con i loro set competitivi. Tocca una riga per aprire la scheda.",search:"Cerca",searchPh:"Nome, abilità, mossa, Tratto…",all:"Tutti",type:"Tipo",role:"Ruolo",
   colAnimon:"Animon",colTypes:"Tipi e Tratto",colTier:"Tier",colAb:"Abilità",colTot:"Tot",count:n=>n+" animon",
   base:"Statistiche base",total:"Totale",abil:"Abilità",hidden:"nascosta",aff:"Affinità",weak:"Debole a",res:"Resiste a",imm:"Immune a",refl:"Riflette",
@@ -284,13 +289,13 @@ const I18N={
   rules:"Regole",rep:"Specie ripetuta",legs:n=>n+" leggendari (Uber)",nolegs:"Nessun leggendario",
   offcov:"Copertura offensiva",notcov:"Tipi non coperti: ",allcov:"Tutti i tipi coperti",weakT:"Debolezze",weakCol:"Deboli",nShared:"Nessuna debolezza condivisa da 2 o più membri",
   sharedTxt:(t,w,r)=>`${t}: ${w} deboli${r?`, ${r} resiste`:""}`,W:"D",R:"R",
-  dbH:"Database",dbP:"Dati presi dal gioco: statistiche, mosse con versioni + ed EX, abilità con i valori esatti del codice, strumenti tenibili, Tratti e Sincronia.",
-  dbTabs:["Animon","Mosse","Abilità","Strumenti","Tratti e Sincronia"],cat:"Categoria",allF:"Tutte",cost:"Costo SP",moveCol:"Mossa",catCol:"Cat.",pow:"Pot.",acc:"Prec.",target:"Bersaglio",effect:"Effetto",
+  dbH:"Database",dbP:"Tutto dai file del gioco: dove trovare ogni animon e come farlo evolvere, dove comprare o raccogliere gli strumenti, mosse, abilità, Tratti e Sincronia. Tocca un animon per la sua scheda.",
+  dbTabs:["Animon","Zone","Strumenti","Oggetti per evolvere","Mosse","Abilità","Tratti e Sincronia"],cat:"Categoria",allF:"Tutte",cost:"Costo SP",moveCol:"Mossa",catCol:"Cat.",pow:"Pot.",acc:"Prec.",target:"Bersaglio",effect:"Effetto",
   moves:n=>n+" mosse",who:"Chi la ha",exact:"Valore esatto",usedIn:"Usato in",setsN:n=>n+" set",loadErr:"Non riesco a caricare i dati. Ricarica la pagina.",title:"AnimonPvP"},
  en:{nav:["Tier list","Builds","Teams","Team Builder","Database"],stats:["HP","ATK","DEF","SPA","SPD","AGI"],
   tierNames:{S:"S",A:"A",B:"B",C:"C",D:"D",U:"Uber",N:"NFE"},tierSub:{S:"Top",A:"Strong",B:"Viable",C:"Niche",D:"Weak",U:"Uber",N:"Unevolved"},
-  tierH:"Tier list",tierP:"Estimated PvP strength (Lv 100, 4 vs 4) based on stats, SP brought to the team, abilities and set quality. Tap an Animon to open its builds.",
-  tierFoot:"Uber = legendaries and bosses, usually banned in friendlies. NFE = unevolved, playable with Ambigubox. All data comes from the game files.",
+  tierH:"Tier list",tierP:"Estimated PvP strength (Lv 100, 4 vs 4) by role: DPS, Support, Tank and Healer. The Overall page averages the tiers of the roles the Animon has a build for, and the main role counts three times: a weak secondary role does not take its tier away (for example S as DPS and C as Support = A, S as DPS and A as Support = S). Tap an Animon to open its builds.",
+  tierFoot:"Uber = legendaries and bosses, usually banned in friendlies. NFE = unevolved, playable with Ambigubox: on the role pages they leave the NFE row only if they are stronger in that role than their evolved form. All data comes from the game files.",
   buildH:"Builds",buildP:"Every catchable Animon with its competitive sets. Tap a row to open its page.",search:"Search",searchPh:"Name, ability, move, Trait…",all:"All",type:"Type",role:"Role",
   colAnimon:"Animon",colTypes:"Types and Trait",colTier:"Tier",colAb:"Abilities",colTot:"Tot",count:n=>n+" Animon",
   base:"Base stats",total:"Total",abil:"Abilities",hidden:"hidden",aff:"Affinities",weak:"Weak to",res:"Resists",imm:"Immune to",refl:"Reflects",
@@ -308,8 +313,8 @@ const I18N={
   rules:"Rules",rep:"Repeated species",legs:n=>n+" legendaries (Uber)",nolegs:"No legendaries",
   offcov:"Offensive coverage",notcov:"Types not covered: ",allcov:"Every type covered",weakT:"Weaknesses",weakCol:"Weak",nShared:"No weakness shared by 2 or more members",
   sharedTxt:(t,w,r)=>`${t}: ${w} weak${r?`, ${r} resist`:""}`,W:"W",R:"R",
-  dbH:"Database",dbP:"Data from the game: stats, moves with + and EX versions, abilities with exact values from the code, held items, Traits and Synchronicity.",
-  dbTabs:["Animon","Moves","Abilities","Items","Traits and Synchronicity"],cat:"Category",allF:"All",cost:"SP cost",moveCol:"Move",catCol:"Cat.",pow:"Pow.",acc:"Acc.",target:"Target",effect:"Effect",
+  dbH:"Database",dbP:"Everything from the game files: where to find every Animon and how to evolve it, where to buy or pick up items, moves, abilities, Traits and Synchronicity. Tap an Animon for its entry.",
+  dbTabs:["Animon","Zones","Items","Evolution items","Moves","Abilities","Traits and Synchronicity"],cat:"Category",allF:"All",cost:"SP cost",moveCol:"Move",catCol:"Cat.",pow:"Pow.",acc:"Acc.",target:"Target",effect:"Effect",
   moves:n=>n+" moves",who:"Who has it",exact:"Exact value",usedIn:"Used in",setsN:n=>n+" sets",loadErr:"Could not load the data. Reload the page.",title:"AnimonPvP"}};
 let LANG=(()=>{try{return localStorage.getItem("apvp-lang")||((navigator.language||"").startsWith("it")?"it":"en")}catch(e){return "it"}})();
 const L=()=>I18N[LANG];
@@ -332,6 +337,8 @@ const ty=(t,h)=>`<span class="ty${h?" hid":""}" style="background:${TYPE_COL[t]|
 const pic=a=>a.img?`<img src="${a.img}" alt="${esc(full(a))}" loading="lazy">`:`<span class="ini">${esc(a.name.slice(0,2))}</span>`;
 const pips=n=>[0,1,2].map(i=>`<i class="pip ${i<n?"on":""}"></i>`).join("");
 const tb=t=>`<span class="tb" style="background:${tcol(t)}">${L().tierNames[t]}</span>`;
+const rtier=(a,role)=>(a.rt&&a.rt[role])||a.tier;
+const rtb=a=>a.rt?`<span class="rtl">${MACROS.filter(m=>a.rt[m]).map(m=>`<span title="${m}: ${L().tierNames[a.rt[m]]}"><small>${m}</small>${tb(a.rt[m])}</span>`).join("")}</span>`:"";
 const stcol=v=>v>=120?"var(--good)":v>=90?"var(--teal)":v>=70?"var(--warn)":"var(--bad)";
 const stl=k=>L().stats[STK.indexOf(k)];
 function ls(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
@@ -339,13 +346,14 @@ function ls(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k))
 /* ---------- TIER LIST ---------- */
 function pageTier(){
   const order=a=>-(a.st.reduce((x,y)=>x+y,0)+a.sp*40);
-  const f=ls("apvp-tr")||"all";
+  let f=ls("apvp-tr")||"all";if(f!=="all"&&!MACROS.includes(f))f="all";
+  const tierIn=a=>f==="all"?a.tier:(a.rt&&a.rt[f]);
   let h=`<div class="ph"><div><h1>${L().tierH}</h1><p>${L().tierP}</p></div></div>
-  <div class="tabs" role="tablist">${[["all",L().all],...MACROS.map(m=>[m,m])].map(([k,l])=>`<button role="tab" data-tr="${k}" aria-selected="${f===k}">${l}</button>`).join("")}</div><div class="panel">`;
+  <div class="tabs" role="tablist">${[["all",T2("Generale","Overall")],...MACROS.map(m=>[m,m])].map(([k,l])=>`<button role="tab" data-tr="${k}" aria-selected="${f===k}">${l}</button>`).join("")}</div><div class="panel">`;
   for(const [t,v] of TIERS){
-    const list=D.animon.filter(a=>a.tier===t&&(f==="all"||a.sets.some(s=>MACRO[s.role]===f))).sort((a,b)=>order(a)-order(b));
+    const list=D.animon.filter(a=>tierIn(a)===t).sort((a,b)=>order(a)-order(b));
     if(!list.length)continue;
-    h+=`<div class="tier"><div class="tl" style="background:var(${v})">${L().tierNames[t]}<small>${L().tierSub[t]}</small></div><div class="tc">${list.map(a=>`<a class="mon" href="#a-${a.id}" title="${esc(full(a))}">${pic(a)}<span>${esc(a.name)}${fm(a)?`<br><small>${esc(fm(a))}</small>`:""}</span></a>`).join("")}</div></div>`;
+    h+=`<div class="tier"><div class="tl" style="background:var(${v})">${L().tierNames[t]}<small>${L().tierSub[t]}</small></div><div class="tc">${list.map(a=>`<a class="mon" href="#a-${a.id}" title="${esc(full(a))}${a.rt?" · "+MACROS.filter(m=>a.rt[m]).map(m=>m+" "+L().tierNames[a.rt[m]]).join(", "):""}">${pic(a)}<span>${esc(a.name)}${fm(a)?`<br><small>${esc(fm(a))}</small>`:""}</span></a>`).join("")}</div></div>`;
   }
   return h+`</div><p class="foot">${L().tierFoot}</p>`;
 }
@@ -362,11 +370,11 @@ function dexFilters(ctx){dexCtx=ctx||"build";const db=dexCtx==="db";
 function pageBuild(){return `<div class="ph"><div><h1>${L().buildH}</h1><p>${L().buildP}</p></div></div>`+dexFilters("build")}
 function fillDex(){
   const q=$("#dq").value.trim().toLowerCase(),t=$("#dt").value,y=$("#dy").value,r=$("#dr").value;
-  const dexSort=dexSorts[dexCtx],db=dexCtx==="db";const key=a=>({dex:a.dexo,name:full(a),tier:"USABCDN".indexOf(a.tier)*10000-(a.st.reduce((x,z)=>x+z,0)+a.sp*40),types:a.types[0],ab:a.q[0]?qn(a.q[0]):"",tot:a.st.reduce((x,z)=>x+z,0),sp:a.sp,img:full(a),...Object.fromEntries(a.st.map((v,i)=>["s"+i,v]))}[dexSort.k]);
+  const dexSort=dexSorts[dexCtx],db=dexCtx==="db";const T=a=>r?rtier(a,r):a.tier;const key=a=>({dex:a.dexo,name:full(a),tier:"USABCDN".indexOf(T(a))*10000-(a.st.reduce((x,z)=>x+z,0)+a.sp*40),types:a.types[0],ab:a.q[0]?qn(a.q[0]):"",tot:a.st.reduce((x,z)=>x+z,0),sp:a.sp,img:full(a),...Object.fromEntries(a.st.map((v,i)=>["s"+i,v]))}[dexSort.k]);
   const rows=D.animon.filter(a=>{const hay=(full(a)+" "+a.name+" "+a.attr+" "+a.q.map(x=>x.n+" "+x.ne).join(" ")+" "+a.sets.map(s=>s.mv.map(m=>m+" "+(D.moves[m]?.ne||"")).join(" ")+" "+s.ab+" "+s.abe+" "+s.it+" "+s.ite+" "+s.role).join(" ")).toLowerCase();
-    return (!q||hay.includes(q))&&(!t||a.tier===t)&&(!y||a.types.includes(y))&&(!r||a.sets.some(s=>MACRO[s.role]===r))})
+    return (!q||hay.includes(q))&&(!t||T(a)===t)&&(!y||a.types.includes(y))&&(!r||a.sets.some(s=>MACRO[s.role]===r))})
     .sort((a,b)=>{const x=key(a),z=key(b);return (typeof x==="number"?x-z:String(x).localeCompare(z))*dexSort.d});
-  $("#dex tbody").innerHTML=rows.map(a=>{const tot=a.st.reduce((x,y)=>x+y,0);return `<tr class="row" data-id="${a.id}" tabindex="0">${db?`<td class="num">#${String(a.dex).padStart(3,"0")}</td>`:""}<td>${pic(a)}</td><td class="nm">${esc(a.name)}${fm(a)?` <small>${esc(fm(a))}</small>`:""}</td><td>${a.types.map((t,i)=>ty(t,i>0)).join(" ")} <span class="attr">${esc(a.attr)}</span></td><td>${tb(a.tier)}</td><td>${a.q.map(x=>esc(qn(x))+(x.h?'<span class="hidtag">N</span>':"")).join("<br>")}</td>${a.st.map(v=>`<td class="num">${v}</td>`).join("")}<td class="num"><b>${tot}</b></td><td class="num">${a.sp}</td></tr>`}).join("");
+  $("#dex tbody").innerHTML=rows.map(a=>{const tot=a.st.reduce((x,y)=>x+y,0);return `<tr class="row" data-id="${a.id}" tabindex="0">${db?`<td class="num">#${String(a.dex).padStart(3,"0")}</td>`:""}<td>${pic(a)}</td><td class="nm">${esc(a.name)}${fm(a)?` <small>${esc(fm(a))}</small>`:""}</td><td>${a.types.map((t,i)=>ty(t,i>0)).join(" ")} <span class="attr">${esc(a.attr)}</span></td><td>${tb(T(a))}</td><td>${a.q.map(x=>esc(qn(x))+(x.h?'<span class="hidtag">N</span>':"")).join("<br>")}</td>${a.st.map(v=>`<td class="num">${v}</td>`).join("")}<td class="num"><b>${tot}</b></td><td class="num">${a.sp}</td></tr>`}).join("");
   $("#dc").textContent=L().count(rows.length);
 }
 function bindDex(){["dq","dt","dy","dr"].forEach(i=>$("#"+i).addEventListener("input",fillDex));
@@ -403,7 +411,7 @@ function pageAnimon(id){
   const aff=(k,l)=>a.w[k].length?`<div><span class="lab">${l}</span>${a.w[k].map(t=>ty(t)).join("")}</div>`:"";
   const inTeams=D.teams.map((t,i)=>[t,i]).filter(([t])=>t.m.some(m=>m[0]===a.id));
   const Lr=D.learn[a.id]||{lv:[],memo:[]};
-  return `<div class="panel"><div class="ahead">${pic(a)}<div><h1>${esc(a.name)}${fm(a)?`<em>${esc(fm(a))}</em>`:""}</h1><div class="meta">${a.types.map((t,i)=>ty(t,i>0)).join("")}<span class="attr">${esc(a.attr)}</span><span title="SP">SP ${pips(a.sp)}</span><span style="color:var(--muted);font-size:.85rem">${esc(EN()?a.ruoloe:a.ruolo)}</span></div></div><div class="tbbox">${tb(a.tier)}</div></div></div>
+  return `<div class="panel"><div class="ahead">${pic(a)}<div><h1>${esc(a.name)}${fm(a)?`<em>${esc(fm(a))}</em>`:""}</h1><div class="meta">${a.types.map((t,i)=>ty(t,i>0)).join("")}<span class="attr">${esc(a.attr)}</span><span title="SP">SP ${pips(a.sp)}</span><span style="color:var(--muted);font-size:.85rem">${esc(EN()?a.ruoloe:a.ruolo)}</span></div></div><div class="tbbox" style="display:grid;gap:6px;justify-items:end">${tb(a.tier)}${a.rt&&!a.leg&&Object.values(a.rt).some(t=>t!=="N")?rtb(a):""}<a href="#d-${a.id}" style="font-size:.8rem">${T2("Dove trovarlo","Where to find it")}</a></div></div></div>
   <div class="cols"><div class="side">
    <div class="panel"><div class="bar">${L().base}</div><div class="pad"><div class="stats">${a.st.map((v,i)=>`<div class="st"><span>${L().stats[i]}</span><span>${v}</span><span class="tr"><i style="width:${Math.min(100,v/170*100)}%;background:${stcol(v)}"></i></span></div>`).join("")}</div><div style="font-family:var(--mono);font-size:.78rem;color:var(--muted);margin-top:6px">${L().total} ${tot}</div></div></div>
    <div class="panel"><div class="bar">${T2("Con la Sincronia","With Synchronicity")}</div><div class="pad" style="font-size:.86rem"><div class="stats">${SYK.map(k=>`<div class="st"><span>${stl(k)}</span><span>+${a.sy[k]}%</span><span class="tr"><i style="width:${Math.min(100,a.sy[k]/50*100)}%;background:#8a4fd0"></i></span></div>`).join("")}</div>${TR[a.attr]?`<p class="trl"><b>${T2("Tratto","Trait")} ${esc(a.attr)}:</b> ${esc(EN()?TR[a.attr].syen:TR[a.attr].syit)}</p>`:""}<p class="trl"><a href="#database" data-gotr>${T2("Come funziona","How it works")}</a></p></div></div>
@@ -485,7 +493,7 @@ function pageTeam(i){
   return `<div class="ph"><div><p style="margin:0"><a href="#squadre">${L().teamsH}</a> · ${esc(CATN[LANG][t.cat])}</p><h1>${esc(teamName(t))}</h1><p>${esc(EN()?t.whye:t.why)}</p></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost" id="tcopy">${L().copyTeam}</button><button class="btn" data-open="${i}">${L().openTB}</button></div></div>
   <div class="panel pad" style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-bottom:14px"><div><span class="lab">${L().spTurn}</span> <b class="big" style="font-size:1.2rem">${t.sp}</b></div><div><span class="lab">${L().coverage}</span> ${t.cov.map(x=>ty(x)).join(" ")}</div><div><span class="lab">${L().sharedW}</span> ${Object.keys(t.weak).length?Object.entries(t.weak).map(([k,v])=>ty(k)+` <small>x${v}</small>`).join(" "):`<span class="ok">${L().noneW}</span>`}</div></div>
   ${t.syw?`<p class="syl">${esc(EN()?t.sywe:t.syw)}</p>`:""}
-  ${t.m.map(([id,si],k)=>{const a=BYID[id];return `<div class="sec"><h2 style="display:flex;align-items:center;gap:10px"><a href="#a-${a.id}" style="display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none">${pic(a)}${esc(full(a))}</a> ${tb(a.tier)} <span class="attr">${esc(a.attr)}</span>${k===t.sy?syBadge():""}</h2>${setHTML(a,a.sets[si],si,t.items[k],notes[k],k)}</div>`}).join("")}`}
+  ${t.m.map(([id,si],k)=>{const a=BYID[id];return `<div class="sec"><h2 style="display:flex;align-items:center;gap:10px"><a href="#a-${a.id}" style="display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none">${pic(a)}${esc(full(a))}</a> ${tb(rtier(a,MACRO[a.sets[si].role]))} <span class="attr">${esc(a.attr)}</span>${k===t.sy?syBadge():""}</h2>${setHTML(a,a.sets[si],si,t.items[k],notes[k],k)}</div>`}).join("")}`}
 function bindTeam(i){const t=D.teams[i];if(!t)return;
   const b=$("#tcopy");if(b)b.addEventListener("click",()=>copy(t.m.map(([id,si],k)=>pasteText(BYID[id],BYID[id].sets[si],t.items[k])).join("\n\n"),b));
   $("#app").addEventListener("click",e=>{const mv=e.target.closest(".mvl");if(mv){const box=mv.closest(".set").querySelector(".mvdesc");box.hidden=false;box.innerHTML=`<b>${esc(mvn(mv.dataset.mv))}</b>: ${esc(mvd(mv.dataset.mv))}`}})}
@@ -588,16 +596,16 @@ function autoFill(team,mode,fmt){
     return st.map(x=>{if(!x||x.user)return x;const it=x.c.its[0]||"";if(!it)miss++;
       const sl=slotFromSet(x.c.a.id,x.c.si,it);return{a:x.c.a,sl,c:x.c}}).concat([miss])}
   function score(st){const b=build(st);const miss=b.pop();const M=b.filter(Boolean),field=b.slice(0,4).filter(Boolean);let v=-3*miss;
-    M.forEach(x=>{if(!x.user)v+=1.2*(TW[x.a.tier]||0)});
+    M.forEach(x=>{if(!x.user)v+=1.8*(TW[rtier(x.a,x.sl.role)]||0)-(x.a.id==="carrigante"?4:0)});
     const dps=field.filter(x=>x.sl.role==="DPS").length,oth=field.filter(x=>x.sl.role!=="DPS").map(x=>x.sl.role);
-    v-=8*Math.max(0,dps-tgt)+8*Math.max(0,oth.length-(4-tgt))+(mode==="caos"?0:6*(oth.length-new Set(oth).size));v+=3*Math.min(dps,tgt)+3*new Set(oth).size;
+    v-=8*Math.max(0,dps-tgt)+8*Math.max(0,oth.length-(4-tgt))+(field.length===4?25*Math.max(0,tgt-dps):0)+(mode==="caos"?0:6*(oth.length-new Set(oth).size));v+=3*Math.min(dps,tgt)+3*new Set(oth).size;
     if(SN){const full4=field.length===4;
       const c1=field.filter(SN.who).length;v+=12*Math.min(c1,SN.n);if(full4&&c1<SN.n)v-=40*(SN.n-c1);
       if(SN.who2){const c2=field.filter(SN.who2).length;v+=12*Math.min(c2,SN.n2);if(full4&&c2<SN.n2)v-=40}
       if(mode==="speed")field.forEach(x=>{if(x.sl.role==="DPS"&&x.a.st[5]>85)v-=6})}
     const bench=b.slice(4).filter(Boolean).map(x=>x.sl.role);if(bench.length===2&&bench[0]===bench[1])v-=2;
     const sp=field.reduce((t,x)=>t+slotSP(x.a,x.sl),0);v+=2*Math.min(sp,10);if(field.length===4&&sp<8)v-=10*(8-sp);
-    TYPES.forEach(t=>{let n=0;M.forEach(x=>{if(x.a.w.W.includes(t))n--;else if(x.a.w.R.includes(t)||x.a.w.I.includes(t)||x.a.w.X.includes(t))n++});v+=n<=-2?-4*(-n-1)-2:n===-1?-1.5:Math.min(n,2)*0.6});
+    TYPES.forEach(t=>{let n=0;M.forEach(x=>{const good=x.a.w.R.length+x.a.w.I.length+x.a.w.X.length;if(x.a.w.W.includes(t))n--;else if(x.a.w.R.includes(t)||x.a.w.I.includes(t)||x.a.w.X.includes(t))n+=Math.min(1,4/good)});v+=n<=-2?-4*(-n-1)-2:n===-1?-1.5:Math.min(n,2)*0.6});
     const cov=new Set();M.forEach(x=>slotAtk(x.sl).forEach(t=>cov.add(t)));v+=2*Math.min(cov.size,10);
     if(!FM){if(M.filter(x=>x.a.leg).length>2)v-=50}
     else{const L=M.filter(x=>x.a.leg).length,S=M.filter(x=>isStarter(x.a)).length,full6=M.length===6,tl=fmt==="leg1"?1:fmt==="leg2"?2:null;
@@ -708,12 +716,58 @@ function bindBuilder(){
 
 /* ---------- DATABASE ---------- */
 let dbTab="animon",mvSort={k:"n",d:1};
+const DBT=["animon","zone","strumenti","evo","mosse","abilita","tratti"];
+const nmz=z=>EN()?z.en:z.it;
+function getMaps(a){return (a.get&&a.get.maps)||[]}
+function itemGet(g){if(!g)return"—";const out=[];
+  if(g.shop&&g.shop.length)out.push(`<span><b>${T2("Negozio","Shop")}:</b> ${g.shop.map(x=>`${esc(nmz(x))} (${x.p})`).join(", ")}</span>`);
+  if(g.maps&&g.maps.length)out.push(`<span><b>${T2("Da raccogliere","Pick up")}:</b> ${g.maps.map(x=>esc(nmz(x))).join(", ")}</span>`);
+  if(g.gift&&g.gift.length)out.push(`<span><b>${T2("Regalo","Gift")}:</b> ${g.gift.map(x=>esc(nmz(x))).join(", ")}</span>`);
+  if(g.craft&&g.craft.length)out.push(`<span><b>${T2("Creazione","Crafting")}:</b> ${g.craft.map(r=>r.map(q=>`${q.n} ${esc(nmz(q))}`).join(" + ")).join(" · ")}</span>`);
+  return out.length?`<div class="getl">${out.join("")}</div>`:"—"}
 function pageDB(){
   return `<div class="ph"><div><h1>${L().dbH}</h1><p>${L().dbP}</p></div></div>
-  <div class="tabs" role="tablist">${["animon","mosse","abilita","strumenti","tratti"].map((k,i)=>`<button role="tab" data-db="${k}" aria-selected="${dbTab===k}">${L().dbTabs[i]}</button>`).join("")}</div><div id="dbc"></div>`}
+  <div class="tabs" role="tablist">${DBT.map((k,i)=>`<button role="tab" data-db="${k}" aria-selected="${dbTab===k}">${L().dbTabs[i]}</button>`).join("")}</div><div id="dbc"></div>`}
+let dbSort={k:"dex",d:1};
+function animonDB(){
+  return `<div class="ctrl"><label for="aq">${L().search}<input id="aq" type="search" placeholder="${T2("Nome, zona, tipo…","Name, zone, type…")}" autocomplete="off"></label>
+  <label for="ay">${L().type}<select id="ay"><option value="">${L().all}</option>${TYPES.map(t=>`<option value="${t}">${tn(t)}</option>`).join("")}</select></label>
+  <label for="ah">${T2("Come si ottiene","How to get it")}<select id="ah"><option value="">${L().all}</option><option value="wild">${T2("In natura","In the wild")}</option><option value="evo">${T2("Solo per evoluzione","Evolution only")}</option><option value="leg">${T2("Leggendari","Legendaries")}</option></select></label>
+  <span class="count" id="ac"></span></div>
+  <div class="panel scroll"><table class="dt" id="adb"><thead><tr><th data-k="dex" data-num>N°</th><th></th><th data-k="name">${L().colAnimon}</th><th data-k="types">${T2("Tipi","Types")}</th><th data-k="zone">${T2("Dove si trova","Where to find it")}</th><th data-k="evo">${T2("Evoluzione","Evolution")}</th><th data-k="cr" data-num>${T2("Cattura","Catch")}</th><th data-k="sp" data-num>SP</th></tr></thead><tbody></tbody></table></div>`}
+function fillAnimonDB(){
+  const q=$("#aq").value.trim().toLowerCase(),y=$("#ay").value,h=$("#ah").value;
+  const key=a=>({dex:a.dexo,name:full(a),types:a.types[0],zone:-getMaps(a).length,evo:(a.get.from[0]?1:0),cr:a.get.cr,sp:a.sp}[dbSort.k]);
+  const rows=D.animon.filter(a=>{const g=a.get;const hay=(full(a)+" "+a.name+" "+a.types.join(" ")+" "+getMaps(a).map(z=>z.it+" "+z.en).join(" ")+" "+g.from.map(x=>x.it+" "+x.how+" "+x.howe).join(" ")).toLowerCase();
+    return (!q||hay.includes(q))&&(!y||a.types.includes(y))&&(!h||(h==="wild"&&getMaps(a).length)||(h==="evo"&&!getMaps(a).length&&g.from.length)||(h==="leg"&&a.leg))})
+    .sort((a,b)=>{const x=key(a),z=key(b);return (typeof x==="number"?x-z:String(x).localeCompare(z))*dbSort.d});
+  $("#adb tbody").innerHTML=rows.map(a=>{const g=a.get,z=getMaps(a);
+    const where=z.length?esc(z.slice(0,3).map(nmz).join(", "))+(z.length>3?` <small>+${z.length-3}</small>`:""):g.x?`<small>${esc((EN()?g.xe:g.x).split(":")[0].split(".")[0])}</small>`:"<small>—</small>";
+    const ev=g.from.length?`<small>${T2("da","from")} ${esc(EN()?g.from[0].en:g.from[0].it)}${(EN()?g.from[0].howe:g.from[0].how)?": "+esc(EN()?g.from[0].howe:g.from[0].how):""}</small>`:"<small>—</small>";
+    return `<tr class="row" data-id="${a.id}" tabindex="0"><td class="num">#${String(a.dex).padStart(3,"0")}</td><td>${pic(a)}</td><td class="nm">${esc(a.name)}${fm(a)?` <small>${esc(fm(a))}</small>`:""}</td><td>${a.types.map((t,i)=>ty(t,i>0)).join(" ")}</td><td>${where}</td><td>${ev}</td><td class="num">${g.cr}</td><td class="num">${a.sp}</td></tr>`}).join("");
+  $("#ac").textContent=L().count(rows.length)}
+function bindAnimonDB(){["aq","ay","ah"].forEach(i=>$("#"+i).addEventListener("input",fillAnimonDB));
+  $("#adb thead").addEventListener("click",e=>{const th=e.target.closest("th");if(!th||!th.dataset.k)return;dbSort=dbSort.k===th.dataset.k?{k:th.dataset.k,d:-dbSort.d}:{k:th.dataset.k,d:1};fillAnimonDB()});
+  $("#adb tbody").addEventListener("click",e=>{const tr=e.target.closest("tr.row");if(tr)location.hash="d-"+tr.dataset.id});
+  $("#adb tbody").addEventListener("keydown",e=>{const tr=e.target.closest("tr.row");if(tr&&e.key==="Enter")location.hash="d-"+tr.dataset.id});
+  fillAnimonDB()}
+function zonesDB(){const Z={};
+  D.animon.forEach(a=>getMaps(a).forEach(z=>{const k=z.it;(Z[k]=Z[k]||{z,list:[]}).list.push(a)}));
+  const ks=Object.keys(Z).sort((x,y)=>{const ax=/^Area \d/.test(x),ay=/^Area \d/.test(y);return ax!==ay?(ax?1:-1):x.localeCompare(y,undefined,{numeric:true})});
+  return `<div class="ctrl"><label for="zq">${L().search}<input id="zq" type="search" placeholder="${T2("Zona o animon…","Zone or Animon…")}" autocomplete="off"></label><span class="count" id="zc"></span></div>
+  <div class="panel" id="zl">${ks.map(k=>{const x=Z[k];return `<div class="zone" data-z="${esc((x.z.it+" "+x.z.en+" "+x.list.map(a=>full(a)).join(" ")).toLowerCase())}"><h3>${esc(nmz(x.z))} <small style="color:var(--muted)">${x.list.length}</small></h3><div class="minis">${x.list.sort((a,b)=>a.dexo-b.dexo).map(a=>`<a class="mini" href="#d-${a.id}">${pic(a)}<span><b>${esc(full(a))}</b><small>${T2("cattura","catch")} ${a.get.cr}</small></span></a>`).join("")}</div></div>`}).join("")}</div>`}
+function bindZones(){const f=()=>{const q=$("#zq").value.trim().toLowerCase();let n=0;document.querySelectorAll("#zl .zone").forEach(z=>{const ok=!q||z.dataset.z.includes(q);z.hidden=!ok;n+=ok});$("#zc").textContent=T2(n+" zone",n+" zones")};$("#zq").addEventListener("input",f);f()}
+function itemsDB(){
+  return `<div class="panel scroll"><table class="dt"><thead><tr><th>${L().item}</th><th>${L().effect}</th><th>${T2("Come ottenerlo","How to get it")}</th><th>${L().usedIn}</th></tr></thead><tbody>${Object.keys(D.items).map(n=>`<tr><td class="nm">${esc(itn(n))}<br><small>${esc(EN()?n:D.items[n].en)}</small></td><td>${esc(itd(n))}</td><td>${itemGet(D.items[n].get)}</td><td class="num" style="text-align:left">${L().setsN(D.animon.reduce((t,a)=>t+a.sets.filter(s=>s.it===n).length,0))}</td></tr>`).join("")}</tbody></table></div>
+  <p class="foot">${T2("Il negozio è quello del Quartiere Commerciale di Magnolia (dopo la storia). “Da raccogliere” = scintilla nella mappa indicata, una volta per partita.","The shop is the one in Magnolia's Shopping Quarter (after the story). “Pick up” = a sparkle on the listed map, once per save.")}</p>`}
+function evoDB(){
+  return `<div class="panel scroll"><table class="dt"><thead><tr><th>${T2("Oggetto","Item")}</th><th>${L().effect}</th><th>${T2("Serve a","Used by")}</th><th>${T2("Come ottenerlo","How to get it")}</th></tr></thead><tbody>${(D.evoitems||[]).map(e=>{const seen=new Set();const who=e.who.filter(w=>{const k=w.to+w.from;if(seen.has(w.to))return false;seen.add(w.to);return true});
+    return `<tr><td class="nm">${esc(EN()?e.en:e.n)}<br><small>${esc(EN()?e.n:e.en)}</small></td><td><small>${esc(EN()?(e.de||e.d):e.d)}</small></td><td>${who.map(w=>`${w.fid?`<a href="#d-${w.fid}">${esc(EN()?w.frome:w.from)}</a>`:esc(EN()?w.frome:w.from)} → ${w.tid?`<a href="#d-${w.tid}">${esc(EN()?w.toe:w.to)}</a>`:esc(EN()?w.toe:w.to)}`).join("<br>")}</td><td>${itemGet(e.get)}</td></tr>`}).join("")}</tbody></table></div>`}
 function fillDB(){
   const c=$("#dbc");
-  if(dbTab==="animon"){c.innerHTML=dexFilters("db");bindDex();return}
+  if(dbTab==="animon"){c.innerHTML=animonDB();bindAnimonDB();return}
+  if(dbTab==="zone"){c.innerHTML=zonesDB();bindZones();return}
+  if(dbTab==="evo"){c.innerHTML=evoDB();return}
   if(dbTab==="mosse"){
     c.innerHTML=`<div class="ctrl"><label for="mq">${L().search}<input id="mq" type="search" placeholder="${L().searchPh}" autocomplete="off"></label><label for="mt">${L().type}<select id="mt"><option value="">${L().all}</option>${[...TYPES,"Normale"].map(t=>`<option value="${t}">${tn(t)}</option>`).join("")}</select></label><label for="mc">${L().cat}<select id="mc"><option value="">${L().allF}</option>${["Fisico","Speciale","Stato"].map(c=>`<option value="${c}">${EN()?CAT_EN[c]:c}</option>`).join("")}</select></label><label for="ms">${L().cost}<select id="ms"><option value="">${L().all}</option>${[0,1,2,3,4,5].map(n=>`<option>${n}</option>`).join("")}</select></label><span class="count" id="mcnt"></span></div>
     <div class="panel scroll"><table class="dt" id="mvt"><thead><tr><th data-k="n">${L().moveCol}</th><th data-k="t">${L().type}</th><th data-k="c">${L().catCol}</th><th data-k="p" data-num>${L().pow}</th><th data-k="pp" data-num>+</th><th data-k="px" data-num>EX</th><th data-k="a" data-num>${L().acc}</th><th data-k="sp" data-num>SP</th><th data-k="area">${L().target}</th><th data-k="d">${L().effect}</th></tr></thead><tbody></tbody></table></div>`;
@@ -728,7 +782,7 @@ function fillDB(){
     draw();return}
   if(dbTab==="abilita"){c.innerHTML=`<div class="panel scroll"><table class="dt"><thead><tr><th>${L().colAb}</th><th>${L().effect}</th><th>${L().exact}</th><th>${L().who}</th></tr></thead><tbody>${D.abil.slice().sort((a,b)=>(EN()?a.ne:a.n).localeCompare(EN()?b.ne:b.n)).map(x=>{const who=D.animon.filter(a=>!a.nfe&&a.q.some(q=>q.n===x.n));return `<tr><td class="nm">${esc(EN()?x.ne:x.n)}<br><small>${esc(EN()?x.n:x.ne)}</small></td><td>${esc(EN()?x.de:x.d)}</td><td><small>${esc(EN()?x.xe:x.x)}</small></td><td>${who.map(a=>`<a href="#a-${a.id}">${esc(full(a))}</a>`).join(", ")}</td></tr>`}).join("")}</tbody></table></div>`;return}
   if(dbTab==="tratti"){c.innerHTML=traitsDB();return}
-  if(dbTab==="strumenti"){c.innerHTML=`<div class="panel scroll"><table class="dt"><thead><tr><th>${L().item}</th><th>${L().effect}</th><th>${L().usedIn}</th></tr></thead><tbody>${Object.keys(D.items).map(n=>`<tr><td class="nm">${esc(itn(n))}<br><small>${esc(EN()?n:D.items[n].en)}</small></td><td>${esc(itd(n))}</td><td class="num" style="text-align:left">${L().setsN(D.animon.reduce((t,a)=>t+a.sets.filter(s=>s.it===n).length,0))}</td></tr>`).join("")}</tbody></table></div>`;return}
+  if(dbTab==="strumenti"){c.innerHTML=itemsDB();return}
 }
 function traitsDB(){
   const rows=Object.keys(TR).map(at=>{const who=D.animon.filter(a=>a.attr===at&&!a.nfe).sort((x,y)=>"USABCDN".indexOf(x.tier)-"USABCDN".indexOf(y.tier));const T=TR[at];
@@ -748,6 +802,31 @@ function traitsDB(){
   <div class="sec"><h2>${T2("Chi guadagna di più dalla Sincronia","Who gains the most from Synchronicity")}</h2><div class="minis">${top.map(x=>`<a class="mini" href="#a-${x.a.id}">${pic(x.a)}<span><b>${esc(full(x.a))}</b><small>${stl(x.k)} +${x.v}% · ${esc(x.a.attr)}</small></span></a>`).join("")}</div></div>`}
 function bindDB(){$("#app").addEventListener("click",e=>{const b=e.target.closest("[data-db]");if(b){dbTab=b.dataset.db;document.querySelectorAll("[data-db]").forEach(x=>x.setAttribute("aria-selected",x===b));fillDB()}});fillDB()}
 
+/* ---------- SCHEDA DATABASE ---------- */
+function pageDex(id){
+  const a=BYID[id];if(!a)return `<div class="empty">${L().notFound}</div>`;const g=a.get||{maps:[],from:[],to:[],drops:[]};
+  const tot=a.st.reduce((x,y)=>x+y,0);const Lr=D.learn[a.id]||{lv:[],memo:[]};
+  const aff=(k,l)=>a.w[k].length?`<div><span class="lab">${l}</span>${a.w[k].map(t=>ty(t)).join("")}</div>`:"";
+  const link=(x)=>x.id?`<a class="mini" href="#d-${x.id}">${BYID[x.id]?pic(BYID[x.id]):""}<span><b>${esc(EN()?x.en:x.it)}</b><small>${esc(EN()?x.howe:x.how)||"—"}</small></span></a>`:`<span class="mini"><span><b>${esc(EN()?x.en:x.it)}</b><small>${esc(EN()?x.howe:x.how)}</small></span></span>`;
+  const uniq=l=>{const s=new Set();return l.filter(x=>{const k=(x.id||x.it)+"|"+x.how;if(s.has(k))return false;s.add(k);return true})};
+  return `<div class="panel"><div class="dbh">${pic(a)}<div><p style="margin:0"><a href="#database">${L().dbH}</a> · #${String(a.dex).padStart(3,"0")}</p><h1 style="margin:2px 0">${esc(a.name)}${fm(a)?` <em style="font-style:normal;font-size:1rem;color:var(--muted)">${esc(fm(a))}</em>`:""}</h1>
+   <div class="meta" style="display:flex;flex-wrap:wrap;gap:6px;align-items:center">${a.types.map((t,i)=>ty(t,i>0)).join("")}<span class="attr">${esc(a.attr)}</span><span title="SP">SP ${pips(a.sp)}</span>${a.leg?`<span class="tb" style="background:var(--u)">Uber</span>`:a.nfe?`<span class="tb" style="background:var(--n)">NFE</span>`:""}</div>
+   ${(EN()?g.de:g.d)?`<p class="desc">${esc(EN()?g.de:g.d)}</p>`:""}
+   <p style="margin:8px 0 0"><a class="btn" href="#a-${a.id}" style="text-decoration:none;padding:4px 12px;font-size:.85rem">${T2("Build per il PvP","PvP builds")} →</a></p></div></div></div>
+  <div class="cols"><div class="side">
+   <div class="panel"><div class="bar">${T2("Cattura","Catching")}</div><div class="pad getl"><div><span class="lab">${T2("Tasso di cattura","Catch rate")}</span><b style="font-family:var(--mono)">${g.cr}</b> <small style="color:var(--muted)">${g.cr>=60?T2("facile","easy"):g.cr>=25?T2("medio","medium"):T2("difficile","hard")}</small></div>
+    ${g.drops.length?`<div><span class="lab">${T2("Oggetti che lascia","Items it drops")}</span>${g.drops.map(d=>`${esc(EN()?d.en:d.it)} <small>×${d.a[0]}–${d.a[1]}</small>`).join("<br>")}</div>`:""}</div></div>
+   <div class="panel"><div class="bar">${L().base}</div><div class="pad"><div class="stats">${a.st.map((v,i)=>`<div class="st"><span>${L().stats[i]}</span><span>${v}</span><span class="tr"><i style="width:${Math.min(100,v/170*100)}%;background:${stcol(v)}"></i></span></div>`).join("")}</div><div style="font-family:var(--mono);font-size:.78rem;color:var(--muted);margin-top:6px">${L().total} ${tot}</div></div></div>
+   <div class="panel"><div class="bar">${L().abil}</div><div class="pad" style="display:grid;gap:8px;font-size:.86rem">${a.q.map(q=>`<div><b>${esc(qn(q))}</b>${q.h?`<span class="hidtag">${L().hidden}</span>`:""}<br><span style="color:var(--muted)">${esc(qd(q))}</span></div>`).join("")||"—"}</div></div>
+   <div class="panel"><div class="bar">${L().aff}</div><div class="pad aff">${aff("W",L().weak)}${aff("R",L().res)}${aff("I",L().imm)}${aff("X",L().refl)}</div></div>
+  </div><div>
+   <div class="sec" style="margin-top:0"><h2>${T2("Dove si trova","Where to find it")}</h2>${g.maps.length?`<div class="zlist">${g.maps.map(z=>`<span class="zchip">${esc(nmz(z))}</span>`).join("")}</div>`:`<p class="overview" style="color:var(--muted)">${g.x?esc(EN()?g.xe:g.x):g.from.length?T2("Non compare in natura: si ottiene solo facendo evolvere la forma precedente.","It does not appear in the wild: you only get it by evolving its previous form."):"—"}</p>`}
+    ${g.maps.length&&g.x?`<p class="overview" style="margin-top:6px">${esc(EN()?g.xe:g.x)}</p>`:""}${g.st?`<p class="overview" style="margin-top:6px">${T2("È anche uno degli starter.","It is also one of the starters.")}</p>`:""}</div>
+   ${g.from.length?`<div class="sec"><h2>${T2("Si evolve da","Evolves from")}</h2><div class="minis">${uniq(g.from).map(link).join("")}</div></div>`:""}
+   ${g.to.length?`<div class="sec"><h2>${T2("Si evolve in","Evolves into")}</h2><div class="minis">${uniq(g.to).map(link).join("")}</div></div>`:""}
+   <div class="sec"><h2>${L().learn}</h2><div class="panel pad"><div class="learn">${Lr.lv.map(([n,ne,l])=>`<div>${esc(EN()?ne:n)}<span>${L().lv} ${l||1}</span></div>`).join("")}${Lr.memo.map(([n,ne])=>`<div>${esc(EN()?ne:n)}<span>${L().memo}</span></div>`).join("")}</div></div></div>
+  </div></div>`}
+
 /* ---------- ROUTER + LINGUA ---------- */
 const ROUTES=["tier","build","squadre","builder","database"];
 function drawNav(sec){$("#mainnav").innerHTML=ROUTES.map((r,i)=>`<a href="#${r}" data-r="${r}"${r===sec?' aria-current="page"':""}>${L().nav[i]}</a>`).join("");
@@ -755,11 +834,12 @@ function drawNav(sec){$("#mainnav").innerHTML=ROUTES.map((r,i)=>`<a href="#${r}"
 function render(keepScroll){
   const h=(location.hash||"#tier").slice(1);const app=$("#app");
   const fresh=app.cloneNode(false);app.replaceWith(fresh);
-  const sec=h.startsWith("a-")?"build":h.startsWith("t-")?"squadre":(ROUTES.includes(h)?h:"tier");
+  const sec=h.startsWith("a-")?"build":h.startsWith("t-")?"squadre":h.startsWith("d-")?"database":(ROUTES.includes(h)?h:"tier");
   drawNav(sec);
   const T=L().title;
-  if(h==="tier"||!ROUTES.includes(h)&&!h.startsWith("a-")&&!h.startsWith("t-"))setTimeout(()=>{document.querySelectorAll("[data-tr]").forEach(b=>b.addEventListener("click",()=>{ls("apvp-tr",b.dataset.tr);render(true)}))},0);
+  if(h==="tier"||!ROUTES.includes(h)&&!h.startsWith("a-")&&!h.startsWith("t-")&&!h.startsWith("d-"))setTimeout(()=>{document.querySelectorAll("[data-tr]").forEach(b=>b.addEventListener("click",()=>{ls("apvp-tr",b.dataset.tr);render(true)}))},0);
   if(h.startsWith("t-")){fresh.innerHTML=pageTeam(+h.slice(2));bindTeam(+h.slice(2));document.title=`${D.teams[+h.slice(2)]?teamName(D.teams[+h.slice(2)]):""} · ${T}`}
+  else if(h.startsWith("d-")){fresh.innerHTML=pageDex(h.slice(2));document.title=`${BYID[h.slice(2)]?full(BYID[h.slice(2)]):"Animon"} · ${L().dbH} · ${T}`}
   else if(h.startsWith("a-")){fresh.innerHTML=pageAnimon(h.slice(2));bindAnimon(h.slice(2));document.title=`${BYID[h.slice(2)]?full(BYID[h.slice(2)]):"Animon"} · ${T}`}
   else if(h==="build"){fresh.innerHTML=pageBuild();bindDex();document.title=`${L().nav[1]} · ${T}`}
   else if(h==="squadre"){fresh.innerHTML=pageTeams();bindTeams();document.title=`${L().nav[2]} · ${T}`}
@@ -771,7 +851,7 @@ function render(keepScroll){
 document.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click",()=>{LANG=b.dataset.lang;try{localStorage.setItem("apvp-lang",LANG)}catch(e){}render(true)}));
 async function boot(){
   drawNav("tier");
-  try{D=await (await fetch("data.json?v=8",{cache:"no-cache"})).json()}catch(e){$("#app").innerHTML=`<div class="empty">${L().loadErr}</div>`;return}
+  try{D=await (await fetch("data.json?v=9",{cache:"no-cache"})).json()}catch(e){$("#app").innerHTML=`<div class="empty">${L().loadErr}</div>`;return}
   D.animon.forEach(a=>BYID[a.id]=a);
   window.addEventListener("hashchange",()=>render(false));render(false);
 }
