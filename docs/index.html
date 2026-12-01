@@ -606,13 +606,10 @@ const STRUCT_NEED={
   drain:{n:2,who:x=>x.sl.ab==="Tensione"||["Urlodemone","Elettrocuzione","Criolancia","Obbrobrionda"].some(m=>MVSET(x.sl).has(m))},
   caos:{n:2,who:x=>["Vettore","Sviamento","Tradimento"].some(m=>MVSET(x.sl).has(m))}};
 /* Formati per "Completa squadra" (stesse regole delle squadre del sito, applicate ai 6 slot) */
-const STARTER_SP=new Set(["Megamitosa","Dolegamii","Weaphoon","Fursazen","Byazevolt","Zenicore","Horrogre","Goldrago","Barangu","Meterier","Mewaii","Maidelly","Vortail","Furtex","Ozelash","Kouzear","Salabel","Vilender","Queccha","Quequator"]);
-const isStarter=a=>STARTER_SP.has(a.name);
 const FMT_OK={leg4:a=>a.leg,nfe:a=>a.nfe,std:a=>!a.leg&&!a.nfe,leg1:a=>!a.nfe,leg2:a=>!a.nfe};
 function fmtProblem(fmt,list){if(!FMT_OK[fmt])return"";const bad=list.filter(a=>!FMT_OK[fmt](a));if(bad.length)return bad.map(full).join(", ");
-  const L=list.filter(a=>a.leg).length,S=list.filter(isStarter).length;
-  if(fmt==="leg1"&&L!==1||fmt==="leg2"&&L!==2)return T2(`${L} leggendari`,`${L} legendaries`);
-  if(fmt==="std"&&S>1)return T2(`${S} starter`,`${S} starters`);return""}
+  const L=list.filter(a=>a.leg).length;
+  if(fmt==="leg1"&&L!==1||fmt==="leg2"&&L!==2)return T2(`${L} leggendari`,`${L} legendaries`);return""}
 /* Completa squadra v2 (1/12): il gioco e' bilanciato -> la tier pesa meno; contano i BISOGNI della squadra (Healer, motore di SP per DPS
    che spendono molto, attiratore per chi fa setup e viceversa, Tank se ci sono gia' Support e Healer), la copertura VERA (quota di avversari
    colpiti in superefficace / che resistono a tutto), le resistenze, i Tratti, le sinergie di abilita'; varieta' con rotazione, popolarita' e un po' di caso */
@@ -698,9 +695,8 @@ function autoFill(team,mode,fmt,opt){opt=opt||{};
     M.forEach(x=>M.forEach(y=>{if(x!==y&&(x.a.mates||[]).some(m=>m.id===y.a.id))v+=0.8}));
     const syn=synPick(field);if(syn)v+=syn.v/12;
     if(!FM){if(M.filter(x=>x.a.leg).length>2)v-=50}
-    else{const L=M.filter(x=>x.a.leg).length,S=M.filter(x=>isStarter(x.a)).length,tl=fmt==="leg1"?1:fmt==="leg2"?2:null;
-      if(tl!=null){v+=10*Math.min(L,tl);if(L>tl)v-=60*(L-tl);if(full6&&L<tl)v-=60*(tl-L)}
-      if(fmt==="std"&&S>1)v-=60*(S-1)}
+    else{const L=M.filter(x=>x.a.leg).length,tl=fmt==="leg1"?1:fmt==="leg2"?2:null;
+      if(tl!=null){v+=10*Math.min(L,tl);if(L>tl)v-=60*(L-tl);if(full6&&L<tl)v-=60*(tl-L)}}
     return v}
   const user0=team.map(sl=>sl?{a:BYID[sl.id],sl,user:true,str:slotStrat(sl),atk:slotAtk(sl),cost:spCost(sl)}:null);
   let beam=[{st:user0,sp:new Set(have.map(x=>x.a.name))}];
