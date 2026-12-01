@@ -250,7 +250,7 @@ const TIERS=[["U","--u"],["S","--s"],["A","--a"],["B","--b"],["C","--c"],["D","-
 const STK=["PV","ATT","DIF","ATS","DIS","AGI"];
 const ROLES=["Sweeper","Glass cannon","Wallbreaker","Setup","Tank","Supporto","Curatore","Hazard","Disturbo"];
 const ROLE_EN={Supporto:"Support",Curatore:"Healer",Disturbo:"Disruptor"};
-const STYLE_EN={"Catodo e Anodo":"Cathode & Anode",Offensiva:"Offense",Bilanciata:"Balance","Iper-offensiva":"Hyper Offense","Controllo Agilità":"Speed Control","Guardia del corpo":"Bodyguard","Ruba-SP":"SP Denial",Caos:"Chaos",Variante:"Variant","Totem Veveso":"Veveso Totem"};
+const STYLE_EN={"Catodo e Anodo":"Cathode & Anode",Offensiva:"Offense",Bilanciata:"Balance","Iper-offensiva":"Hyper Offense","Controllo Agilità":"Speed Control","Guardia del corpo":"Bodyguard","Ruba-SP":"SP Denial",Caos:"Chaos",Variante:"Variant","Totem Veveso":"Veveso Totem",Ibrida:"Hybrid"};
 const AREA_EN={"tutti i nemici":"all enemies","tutti":"everyone","bersaglio + adiacenti":"target + adjacent","singolo":"single target"};
 const CAT_EN={Fisico:"Physical",Speciale:"Special",Stato:"Status"};
 const OFF=new Set(["Sweeper","Glass cannon","Wallbreaker","Setup"]);
@@ -978,7 +978,7 @@ function render(keepScroll){
 document.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click",()=>{LANG=b.dataset.lang;try{localStorage.setItem("apvp-lang",LANG)}catch(e){}render(true)}));
 async function boot(){
   drawNav("tier");
-  try{D=await (await fetch("data.json?v=16",{cache:"no-cache"})).json()}catch(e){$("#app").innerHTML=`<div class="empty">${L().loadErr}</div>`;return}
+  try{D=await (await fetch("data.json?v=17",{cache:"no-cache"})).json()}catch(e){$("#app").innerHTML=`<div class="empty">${L().loadErr}</div>`;return}
   D.animon.forEach(a=>BYID[a.id]=a);
   window.addEventListener("hashchange",()=>{render(false);try{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:location.pathname+location.hash})}catch(e){}});render(false);
 }
