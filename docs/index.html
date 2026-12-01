@@ -177,6 +177,8 @@ textarea{width:100%;min-height:200px;font-family:var(--mono);font-size:.8rem;bac
 .empty{padding:30px;text-align:center;color:var(--muted)}
 .foot{color:var(--muted);font-size:.82rem;margin-top:30px;max-width:80ch}
 @media (max-width:760px){.cols{grid-template-columns:1fr}.setb{grid-template-columns:1fr}.paste{border-right:0;border-bottom:1px solid var(--line)}.ahead{grid-template-columns:auto 1fr}.ahead .tbbox{grid-column:1/-1}.ahead img{width:96px;height:76px}.tier{grid-template-columns:56px 1fr}.mon{width:72px}.mon img{width:62px;height:48px}}
+.tbwhy{margin:6px 0 0;padding-left:18px;line-height:1.5}.tbwhy li{margin:2px 0}.tbwhy .role{font-size:11px;padding:0 6px}
+.benchl{display:inline-block;font-size:.7rem;color:var(--muted);border:1px solid var(--line,#888);border-radius:6px;padding:0 6px}
 </style>
 
 <style>
@@ -248,14 +250,14 @@ const TIERS=[["U","--u"],["S","--s"],["A","--a"],["B","--b"],["C","--c"],["D","-
 const STK=["PV","ATT","DIF","ATS","DIS","AGI"];
 const ROLES=["Sweeper","Glass cannon","Wallbreaker","Setup","Tank","Supporto","Curatore","Hazard","Disturbo"];
 const ROLE_EN={Supporto:"Support",Curatore:"Healer",Disturbo:"Disruptor"};
-const STYLE_EN={"Catodo e Anodo":"Cathode & Anode",Offensiva:"Offense",Bilanciata:"Balance","Iper-offensiva":"Hyper Offense","Controllo Agilità":"Speed Control","Guardia del corpo":"Bodyguard","Ruba-SP":"SP Denial",Caos:"Chaos",Variante:"Variant"};
+const STYLE_EN={"Catodo e Anodo":"Cathode & Anode",Offensiva:"Offense",Bilanciata:"Balance","Iper-offensiva":"Hyper Offense","Controllo Agilità":"Speed Control","Guardia del corpo":"Bodyguard","Ruba-SP":"SP Denial",Caos:"Chaos",Variante:"Variant","Totem Veveso":"Veveso Totem"};
 const AREA_EN={"tutti i nemici":"all enemies","tutti":"everyone","bersaglio + adiacenti":"target + adjacent","singolo":"single target"};
 const CAT_EN={Fisico:"Physical",Speciale:"Special",Stato:"Status"};
 const OFF=new Set(["Sweeper","Glass cannon","Wallbreaker","Setup"]);
 const MACRO={Sweeper:"DPS","Glass cannon":"DPS",Wallbreaker:"DPS",Setup:"DPS",Tank:"Tank",Curatore:"Healer",Supporto:"Support",Hazard:"Support",Disturbo:"Support"};
 const MACROS=["DPS","Support","Tank","Healer"];
 const CATS=["leg4","leg2","leg1","starter","nfe","std"];
-const CATN={it:{leg4:"Solo leggendari",leg2:"Due leggendari",leg1:"Un leggendario",starter:"Un solo starter",nfe:"Solo non evoluti",std:"Competitiva"},en:{leg4:"Legendaries only",leg2:"Two legendaries",leg1:"One legendary",starter:"One starter",nfe:"Unevolved only",std:"Ranked"}};
+const CATN={it:{leg4:"Solo leggendari",leg2:"Due leggendari",leg1:"Un leggendario",starter:"Un solo starter",nfe:"Solo non evoluti",std:"Competitiva",six:"Squadre da 6"},en:{leg4:"Legendaries only",leg2:"Two legendaries",leg1:"One legendary",starter:"One starter",nfe:"Unevolved only",std:"Ranked",six:"6-member teams"}};
 const MCOL={DPS:"#d2452b",Support:"#2f7fd0",Tank:"#7a6a52",Healer:"#2c9a6a"};
 const TR={
  Felicis:{it:"Dopo l'attacco cura ogni alleato in campo del 10% dei suoi PV massimi.",en:"After the attack it heals every ally on the field by 10% of their max HP.",syit:"20% dei PV massimi",syen:"20% of max HP",crit:"+15% (25%, con Sincronia 35%)",cren:"+15% (25%, with Synchronicity 35%)",use:["Sui Support e sui Tank che attaccano spesso: ogni colpo cura tutta la squadra.","On Supports and Tanks that attack often: every hit heals the whole team."]},
@@ -447,11 +449,11 @@ function copy(text,btn){const done=()=>{const o=btn.textContent;btn.textContent=
 function teamName(t){const star=t.m.map(m=>BYID[m[0]]).find(a=>a&&(a.name+(a.form?" "+a.form:""))===t.star);return `${EN()?(STYLE_EN[t.style]||t.style):t.style} · ${star?full(star):t.star}`}
 function teamCard(t,i){
   return `<div class="team"><h3><a href="#t-${i}" style="color:inherit">${esc(teamName(t))}</a>${t.leg?'<span class="tb" style="background:var(--u);font-size:.7rem">Uber</span>':""}<small class="tfmt">${esc(CATN[LANG][t.cat])} · #${i+1}</small></h3>
-  <div class="tmem">${t.m.map(([id,si],k)=>{const a=BYID[id];const s=a.sets[si];return `<a href="#t-${i}" title="${esc(full(a))}: ${esc(sT(s))}">${pic(a)}<b>${esc(a.name)}</b>${mb(s)}${k===t.sy?syBadge():""}<span style="color:var(--muted)">${esc(itn(t.items[k]))}</span></a>`}).join("")}</div>
+  <div class="tmem">${t.m.map(([id,si],k)=>{const a=BYID[id];const s=a.sets[si];return `<a href="#t-${i}" title="${esc(full(a))}: ${esc(sT(s))}">${pic(a)}<b>${esc(a.name)}</b>${mb(s)}${k===t.sy?syBadge():""}<span style="color:var(--muted)">${esc(itn(t.items[k]))}</span>${t.m.length>4&&k>=4?`<small class="benchl">${T2("Panchina","Bench")}</small>`:""}</a>`}).join("")}</div>
   <div class="tinfo"><div style="color:var(--ink)">${esc(EN()?t.whye:t.why)}</div><div><span class="lab">${L().spTurn}</span> <b>${t.sp}</b></div><div><span class="lab">${L().coverage}</span> ${t.cov.map(x=>ty(x)).join(" ")}</div>
   <div><span class="lab">${L().sharedW}</span> ${Object.keys(t.weak).length?Object.entries(t.weak).map(([k,v])=>ty(k)+` <small>x${v}</small>`).join(" "):`<span class='ok'>${L().noneW}</span>`}</div>
   <div style="display:flex;gap:6px;flex-wrap:wrap"><a class="btn" href="#t-${i}" style="padding:3px 10px;font-size:.8rem;text-decoration:none">${L().openTeam}</a><button class="btn ghost" data-open="${i}" style="padding:3px 10px;font-size:.8rem">${L().openTB}</button></div></div></div>`}
-const TF0={cat:"",style:"",mons:[],nomons:[],cov:"",res:"",weak:"",attr:"",role:"",mint:"",strat:"",sort:"num"};
+const TF0={size:"4",cat:"",style:"",mons:[],nomons:[],cov:"",res:"",weak:"",attr:"",role:"",mint:"",strat:"",sort:"num"};
 function tfGet(){const f=Object.assign({},TF0,ls("apvp-tf")||{});f.mons=Array.isArray(f.mons)?[...f.mons]:[];f.nomons=Array.isArray(f.nomons)?[...f.nomons]:[];return f}
 // strategie riconosciute dalle mosse dei set (nomi inglesi del gioco)
 const STRAT={redir:["Attrackt","Provocatio Anima","Protective Wall","Sporallure","Magnetic Wave","Bait"],engine:["Encourage","Director","Zephyrboost"],
@@ -470,6 +472,7 @@ function teamsFilterHTML(){const f=tfGet();
   const chips=(ids,k)=>ids.length?`<span class="chiplist" style="text-transform:none;letter-spacing:0">${ids.map(id=>BYID[id]?`<button class="chip" data-tfx="${k}" data-id="${esc(id)}" title="${T2("Togli","Remove")}" style="cursor:pointer;color:var(--ink)">${esc(full(BYID[id]))} ×</button>`:"").join("")}</span>`:"";
   
   return `<div class="ctrl tfbar">
+   ${sel("tfsize",T2("Squadre da","Team size"),[["4",T2("4 animon","4 Animon")],["6",T2("6 animon (4 in campo + 2 in panchina)","6 Animon (4 on field + 2 on bench)")]],f.size)}
    ${sel("tfcat",T2("Formato","Format"),[["",L().all],...CATS.map(c=>[c,CATN[LANG][c]])],f.cat)}
    ${sel("tfstyle",T2("Stile","Style"),[["",L().all],...styles.map(x=>[x,EN()?(STYLE_EN[x]||x):x])],f.style)}
    <label for="tfmon">${T2("Con questi animon (fino a 4)","With these Animon (up to 4)")}<input id="tfmon" data-tfp="mons" list="tfmonl" type="search" placeholder="${f.mons.length>=4?T2("Massimo 4","Up to 4"):T2("Scegli un animon…","Pick an Animon…")}" ${f.mons.length>=4?"disabled":""} autocomplete="off">${chips(f.mons,"mons")}</label>
@@ -487,10 +490,10 @@ function teamsFilterHTML(){const f=tfGet();
    <span class="count" id="tfcount"></span></div>`}
 function teamsFiltered(){const f=tfGet();
   const rti=([id,si])=>{const a=BYID[id];return "USABCDN".indexOf(rtier(a,MACRO[a.sets[si].role]))}; // tier del ruolo che ha nella squadra
-  const tierOf=t=>t.m.reduce((x,m)=>x+rti(m),0)/t.m.length;
+  const tierOf=t=>t.m.slice(0,4).reduce((x,m)=>x+rti(m),0)/4;
   const worstOf=t=>Math.max(...t.m.map(rti));
   const resists=(t,ty)=>t.m.some(([id])=>{const w=BYID[id].w;return w.R.includes(ty)||w.I.includes(ty)||w.X.includes(ty)});
-  let L0=D.teams.map((t,i)=>[t,i]).filter(([t])=>(!f.cat||t.cat===f.cat)&&(!f.style||t.style===f.style)&&(!f.cov||t.cov.includes(f.cov))
+  let L0=D.teams.map((t,i)=>[t,i]).filter(([t])=>t.m.length===(+f.size||4)&&(!f.cat||t.cat===f.cat)&&(!f.style||t.style===f.style)&&(!f.cov||t.cov.includes(f.cov))
     &&(f.weak===""||Object.keys(t.weak).length<=+f.weak)&&(!f.attr||BYID[t.m[t.sy]?.[0]]?.attr===f.attr)
     &&f.mons.every(id=>t.m.some(m=>m[0]===id))&&!f.nomons.some(id=>t.m.some(m=>m[0]===id))
     &&(!f.role||t.m.some(([id,si])=>MACRO[BYID[id].sets[si].role]===f.role))
@@ -503,10 +506,10 @@ function teamsListHTML(){const f=tfGet();const list=teamsFiltered();
   const html=list.length?`<div class="teams">${list.map(([t,i])=>teamCard(t,i)).join("")}</div>`:"";
   return {html:html||`<div class="empty">${T2("Nessuna squadra con questi filtri.","No team matches these filters.")}</div>`,n:list.length}}
 function pageTeams(){
-  return `<div class="ph"><div><h1>${L().teamsH}</h1><p>${L().teamsP.replace("275",D.teams.length)} ${T2("Per ogni squadra è indicato chi deve usare la Sincronia (una sola volta per lotta).","Each team shows who should use Synchronicity (once per battle).")}</p></div></div>
+  return `<div class="ph"><div><h1>${L().teamsH}</h1><p>${L().teamsP.replace("275",D.teams.filter(t=>t.m.length===4).length)} ${T2(`In più ${D.teams.filter(t=>t.m.length>4).length} squadre da 6 (tendina "Squadre da"): ogni squadra Competitiva e Un solo starter da 4 con 2 animon in panchina scelti per coprire quello che manca (ruoli, resistenze, copertura, sinergie, varietà dei DPS).`,`Plus ${D.teams.filter(t=>t.m.length>4).length} teams of 6 ("Team size" menu): every Ranked and One starter team of 4 with 2 bench Animon picked to cover what is missing (roles, resistances, coverage, synergies, DPS variety).`)} ${T2("Per ogni squadra è indicato chi deve usare la Sincronia (una sola volta per lotta).","Each team shows who should use Synchronicity (once per battle).")}</p></div></div>
   ${teamsFilterHTML()}<div id="tlist"></div>`}
 function bindTeams(){
-  const draw=()=>{const r=teamsListHTML();$("#tlist").innerHTML=r.html;$("#tfcount").textContent=T2(`${r.n} squadre su ${D.teams.length}`,`${r.n} of ${D.teams.length} teams`);
+  const draw=()=>{const r=teamsListHTML();$("#tlist").innerHTML=r.html;const tot=D.teams.filter(t=>t.m.length===(+tfGet().size||4)).length;$("#tfcount").textContent=T2(`${r.n} squadre su ${tot}`,`${r.n} of ${tot} teams`);
 };
   document.querySelectorAll("[data-tf]").forEach(el=>el.addEventListener("input",()=>{const f=tfGet();f[el.dataset.tf]=el.value;ls("apvp-tf",f);draw()}));
   // scelta degli animon: quando il testo coincide con un animon lo aggiunge (fino a 4) e ridisegna i filtri
@@ -523,7 +526,7 @@ function pageTeam(i){
   return `<div class="ph"><div><p style="margin:0"><a href="#squadre">${L().teamsH}</a> · ${esc(CATN[LANG][t.cat])}</p><h1>${esc(teamName(t))}</h1><p>${esc(EN()?t.whye:t.why)}</p></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost" id="tcopy">${L().copyTeam}</button><button class="btn" data-open="${i}">${L().openTB}</button></div></div>
   <div class="panel pad" style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-bottom:14px"><div><span class="lab">${L().spTurn}</span> <b class="big" style="font-size:1.2rem">${t.sp}</b></div><div><span class="lab">${L().coverage}</span> ${t.cov.map(x=>ty(x)).join(" ")}</div><div><span class="lab">${L().sharedW}</span> ${Object.keys(t.weak).length?Object.entries(t.weak).map(([k,v])=>ty(k)+` <small>x${v}</small>`).join(" "):`<span class="ok">${L().noneW}</span>`}</div></div>
   ${t.syw?`<p class="syl">${esc(EN()?t.sywe:t.syw)}</p>`:""}
-  ${t.m.map(([id,si],k)=>{const a=BYID[id];return `<div class="sec"><h2 style="display:flex;align-items:center;gap:10px"><a href="#a-${a.id}" style="display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none">${pic(a)}${esc(full(a))}</a> ${tb(rtier(a,MACRO[a.sets[si].role]))} <span class="attr">${esc(a.attr)}</span>${k===t.sy?syBadge():""}</h2>${setHTML(a,a.sets[si],si,t.items[k],notes[k],k)}</div>`}).join("")}`}
+  ${t.m.map(([id,si],k)=>{const a=BYID[id];return `<div class="sec"><h2 style="display:flex;align-items:center;gap:10px"><a href="#a-${a.id}" style="display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none">${pic(a)}${esc(full(a))}</a> ${tb(rtier(a,MACRO[a.sets[si].role]))} <span class="attr">${esc(a.attr)}</span>${k===t.sy?syBadge():""}${t.m.length>4?`<small class="benchl">${k>=4?T2("Panchina","Bench"):T2("In campo","On field")}</small>`:""}</h2>${setHTML(a,a.sets[si],si,t.items[k],notes[k],k)}</div>`}).join("")}`}
 function bindTeam(i){const t=D.teams[i];if(!t)return;
   const b=$("#tcopy");if(b)b.addEventListener("click",()=>copy(t.m.map(([id,si],k)=>pasteText(BYID[id],BYID[id].sets[si],t.items[k])).join("\n\n"),b));
   $("#app").addEventListener("click",e=>{const mv=e.target.closest(".mvl");if(mv){const box=mv.closest(".set").querySelector(".mvdesc");box.hidden=false;box.innerHTML=`<b>${esc(mvn(mv.dataset.mv))}</b>: ${esc(mvd(mv.dataset.mv))}`}})}
@@ -610,47 +613,140 @@ function fmtProblem(fmt,list){if(!FMT_OK[fmt])return"";const bad=list.filter(a=>
   const L=list.filter(a=>a.leg).length,S=list.filter(isStarter).length;
   if(fmt==="leg1"&&L!==1||fmt==="leg2"&&L!==2)return T2(`${L} leggendari`,`${L} legendaries`);
   if(fmt==="starter"&&S!==1||fmt==="std"&&S>1)return T2(`${S} starter`,`${S} starters`);return""}
-function autoFill(team,mode,fmt){
+/* Completa squadra v2 (1/12): il gioco e' bilanciato -> la tier pesa meno; contano i BISOGNI della squadra (Healer, motore di SP per DPS
+   che spendono molto, attiratore per chi fa setup e viceversa, Tank se ci sono gia' Support e Healer), la copertura VERA (quota di avversari
+   colpiti in superefficace / che resistono a tutto), le resistenze, i Tratti, le sinergie di abilita'; varieta' con rotazione, popolarita' e un po' di caso */
+const enOf=m=>((D.moves[m]&&D.moves[m].en)||m).replace(/ EX$/,"");
+function slotStrat(sl){const en=sl.mv.filter(Boolean).map(enOf);const o={};for(const k in STRAT)o[k]=en.some(x=>STRAT[k].includes(x));return o}
+function spCost(sl){const ms=sl.mv.map(mi).filter(x=>x&&x.c!=="Stato"&&x.p>0);return ms.length?ms.reduce((t,x)=>t+x.sp,0)/ms.length:0}
+const AB_WEAK={"Arco Elettrico":"Elettro","Contagio":"Virus","Corruzione":"Demone","Faro Guida":"Aura","Spaccatura":"Geo"};
+const TBHK="apvp-tbhist";
+function autoFill(team,mode,fmt,opt){opt=opt||{};
   const TW={U:10,S:9,A:7,B:5,C:3,D:1,N:4};const SN=STRUCT_NEED[mode];const tgt=mode==="iper"?3:2;
   const IALT={};D.teams.forEach(t=>t.m.forEach(([id,si],k)=>{const key=id+"|"+(si||0),it=t.items&&t.items[k];if(!it)return;(IALT[key]=IALT[key]||{})[it]=(IALT[key][it]||0)+1}));
   const itemsFor=(id,si,s)=>{const c=IALT[id+"|"+si]||{};return [s.it,...Object.keys(c).sort((x,y)=>c[y]-c[x])].filter((x,k,a)=>x&&a.indexOf(x)===k)};
+  /* varieta': chi compare in tante squadre del sito o e' stato appena consigliato perde qualche punto */
+  const POP={};D.teams.forEach(t=>t.m.forEach(([id])=>POP[id]=(POP[id]||0)+1));
+  const popAvg=Object.values(POP).reduce((t,x)=>t+x,0)/Math.max(1,Object.keys(POP).length);
+  const popW=id=>3*Math.log2(1+(POP[id]||0)/popAvg);
+  const hist=opt.det?[]:(ls(TBHK)||[]);const HIST={};hist.forEach((ids,age)=>ids.forEach(id=>HIST[id]=(HIST[id]||0)+Math.max(0,3.5-age)));
   const have=team.map((sl,i)=>sl?{i,a:BYID[sl.id],sl}:null).filter(Boolean);
   const empty=[0,1,2,3,4,5].filter(i=>!team[i]);
   const allNfe=have.every(x=>x.a.nfe),legs0=have.filter(x=>x.a.leg).length;
   const cands=[];
   const FM=FMT_OK[fmt];
   for(const a of D.animon){if(FM){if(!FM(a))continue}else{if(allNfe?!a.nfe:a.nfe)continue;if(a.leg&&!legs0)continue}
-    a.sets.forEach((s,si)=>cands.push({a,si,s,role:MACRO[s.role],its:itemsFor(a.id,si,s)}))}
-  function build(st){/* st: array of 6 {a,sl} */
-    let miss=0; /* strumenti uguali ammessi: ognuno porta quello ideale del suo set */
-    return st.map(x=>{if(!x||x.user)return x;const it=x.c.its[0]||"";if(!it)miss++;
-      const sl=slotFromSet(x.c.a.id,x.c.si,it);return{a:x.c.a,sl,c:x.c}}).concat([miss])}
+    a.sets.forEach((s,si)=>{const its=itemsFor(a.id,si,s);const sl=slotFromSet(a.id,si,its[0]||"");
+      cands.push({a,si,s,role:MACRO[s.role],its,sl,str:slotStrat(sl),atk:slotAtk(sl),cost:spCost(sl),noise:opt.det?0:(Math.random()-0.5)*4.5,pen:(MACRO[s.role]==="DPS"?1.7:0.5)*(popW(a.id)+(HIST[a.id]||0))})})}
+  /* avversari possibili = gli animon del formato; maschere di bit per tipo: chi e' debole / chi resiste */
+  const OPP=[...new Map(cands.map(c=>[c.a.id,c.a])).values()];const NW=Math.ceil(OPP.length/32)||1;
+  const WK={},RS={};[...TYPES,"Senza tipo"].forEach(t=>{WK[t]=new Uint32Array(NW);RS[t]=new Uint32Array(NW)});
+  OPP.forEach((o,k)=>{const w=k>>5,bit=(1<<(k&31))>>>0;TYPES.forEach(t=>{if(o.w.W.includes(t))WK[t][w]|=bit;if(o.w.R.includes(t)||o.w.I.includes(t)||o.w.X.includes(t))RS[t][w]|=bit})});
+  const bulk=a=>a.st[0]+a.st[2]+a.st[4];const BULK=OPP.reduce((t,o)=>t+bulk(o),0)/Math.max(1,OPP.length);
+  const pc=x=>{x=x-((x>>>1)&0x55555555);x=(x&0x33333333)+((x>>>2)&0x33333333);return(((x+(x>>>4))&0x0F0F0F0F)*0x01010101)>>>24};
+  const LAST=OPP.length%32?(Math.pow(2,OPP.length%32)-1)>>>0:0xFFFFFFFF;
+  function covStats(types){if(!types.size)return{hit:0,wall:1};const hit=new Uint32Array(NW),wall=new Uint32Array(NW).fill(0xFFFFFFFF);let h=0,w=0;
+    types.forEach(t=>{if(!WK[t])return;for(let k=0;k<NW;k++){hit[k]|=WK[t][k];wall[k]&=RS[t][k]}});
+    for(let k=0;k<NW;k++){const m=k===NW-1?LAST:0xFFFFFFFF;h+=pc((hit[k]&m)>>>0);w+=pc((wall[k]&m)>>>0)}
+    return{hit:h/OPP.length,wall:w/OPP.length}}
+  function build(st){/* strumenti uguali ammessi: ognuno porta quello ideale del suo set */
+    let miss=0;
+    return st.map(x=>{if(!x||x.user)return x;if(!x.c.its[0])miss++;return{a:x.c.a,sl:x.c.sl,c:x.c,str:x.c.str,atk:x.c.atk,cost:x.c.cost}}).concat([miss])}
   function score(st){const b=build(st);const miss=b.pop();const M=b.filter(Boolean),field=b.slice(0,4).filter(Boolean);let v=-3*miss;
-    M.forEach(x=>{if(!x.user)v+=1.8*(TW[rtier(x.a,x.sl.role)]||0)-(x.a.id==="carrigante"?4:0)});
+    const full4=field.length===4,full6=M.length===6;
+    M.forEach(x=>{if(!x.user)v+=1.0*(TW[rtier(x.a,x.sl.role)]||0)-(x.a.id==="carrigante"?4:0)-x.c.pen+x.c.noise});
     const dps=field.filter(x=>x.sl.role==="DPS").length,oth=field.filter(x=>x.sl.role!=="DPS").map(x=>x.sl.role);
-    v-=8*Math.max(0,dps-tgt)+8*Math.max(0,oth.length-(4-tgt))+(field.length===4?25*Math.max(0,tgt-dps):0)+(mode==="caos"?0:6*(oth.length-new Set(oth).size));v+=3*Math.min(dps,tgt)+3*new Set(oth).size;
-    if(SN){const full4=field.length===4;
-      const c1=field.filter(SN.who).length;v+=12*Math.min(c1,SN.n);if(full4&&c1<SN.n)v-=40*(SN.n-c1);
-      if(SN.who2){const c2=field.filter(SN.who2).length;v+=12*Math.min(c2,SN.n2);if(full4&&c2<SN.n2)v-=40}
+    v-=8*Math.max(0,dps-tgt)+8*Math.max(0,oth.length-(4-tgt))+(full4?60*Math.max(0,tgt-dps):0)+(mode==="caos"?0:6*(oth.length-new Set(oth).size));v+=3*Math.min(dps,tgt)+3*new Set(oth).size;
+    if(SN){const c1=field.filter(SN.who).length;v+=12*Math.min(c1,SN.n);if(full4&&c1<SN.n)v-=70*(SN.n-c1);
+      if(SN.who2){const c2=field.filter(SN.who2).length;v+=12*Math.min(c2,SN.n2);if(full4&&c2<SN.n2)v-=70}
       if(mode==="speed")field.forEach(x=>{if(x.sl.role==="DPS"&&x.a.st[5]>85)v-=6})}
-    const bench=b.slice(4).filter(Boolean).map(x=>x.sl.role);if(bench.length===2&&bench[0]===bench[1])v-=2;
-    const sp=field.reduce((t,x)=>t+slotSP(x.a,x.sl),0);v+=2*Math.min(sp,10);if(field.length===4&&sp<8)v-=10*(8-sp);
+    /* campo non ancora pieno: deve restare posto per i DPS e la struttura che mancano */
+    if(!full4){const free=4-field.length;const need=Math.max(0,tgt-dps)+(SN?Math.max(0,SN.n-field.filter(SN.who).length)+(SN.who2?Math.max(0,SN.n2-field.filter(SN.who2).length):0):0);if(need>free)v-=60*(need-free)}
+    /* panchina: meglio ruoli diversi */
+    const bench=b.slice(4).filter(Boolean).map(x=>x.sl.role);if(bench.length===2&&bench[0]===bench[1])v-=3;
+    /* SP */
+    const sp=field.reduce((t,x)=>t+slotSP(x.a,x.sl),0);v+=2*Math.min(sp,10);if(full4&&sp<8)v-=10*(8-sp);
+    /* BISOGNI della squadra */
+    const N=tbNeeds(M,field);const nv=v;
+    if(N.heal)v+=7;else if(N.healAny)v+=3;else if(full6)v-=7;
+    if(N.heavy.length){if(N.engM.length)v+=3+3*N.heavy.length;else if(full6)v-=2.5*N.heavy.length}
+    if(N.setupM.length){if(N.redirF.length&&N.setupF.length)v+=6+2*N.setupF.length;else if(N.redirM.length)v+=3;else if(full6)v-=5}
+    if(N.redirM.length&&!N.setupM.length&&full6)v-=6;
+    if(N.sup&&N.heal){if(N.tank)v+=6;else if(full6)v-=4}
+    /* niente Tank: chi non e' DPS conta di piu' se e' robusto (PV/Dif/DifSp) */
+    if(!N.tank)M.forEach(x=>{if(x.sl.role!=="DPS")v+=5*Math.max(-0.5,Math.min(0.6,bulk(x.a)/BULK-1))});
+    if(N.engM.length>1)v-=2*(N.engM.length-1);if(N.redirM.length>1)v-=3*(N.redirM.length-1);
+    /* criteri di squadra: controllo dell'Agilita', una "spina dorsale" robusta che resiste a molti tipi, una condizione di vittoria */
+    if(M.some(x=>x.str.speed))v+=3;
+    const bb=M.filter(x=>x.sl.role!=="DPS"&&bulk(x.a)/BULK>=1.1&&(x.a.w.R.length+x.a.w.I.length+x.a.w.X.length)>=4).length;if(bb)v+=3;else if(full6)v-=2;
+    if(N.setupM.length||field.some(x=>x.sl.role==="DPS"&&rtier(x.a,"DPS")==="S"))v+=2;
+    if(SN)v=nv+(v-nv)*0.5; /* con una struttura scelta, la struttura viene prima dei bisogni */
+    /* RESISTENZE: per ogni tipo d'attacco, chi resiste contro chi e' debole */
     TYPES.forEach(t=>{let n=0;M.forEach(x=>{const good=x.a.w.R.length+x.a.w.I.length+x.a.w.X.length;if(x.a.w.W.includes(t))n--;else if(x.a.w.R.includes(t)||x.a.w.I.includes(t)||x.a.w.X.includes(t))n+=Math.min(1,4/good)});v+=n<=-2?-4*(-n-1)-2:n===-1?-1.5:Math.min(n,2)*0.6});
-    const cov=new Set();M.forEach(x=>slotAtk(x.sl).forEach(t=>cov.add(t)));v+=2*Math.min(cov.size,10);
+    /* COPERTURA OFFENSIVA vera (avversari del formato colpiti in superefficace, e quelli che resistono a tutto) */
+    const cov=new Set();M.forEach(x=>x.atk.forEach(t=>cov.add(t)));const cs=covStats(cov);v+=30*cs.hit-18*cs.wall+0.7*Math.min(cov.size,10);
+    const covF=new Set();field.forEach(x=>x.atk.forEach(t=>covF.add(t)));v+=10*covStats(covF).hit;
+    /* DPS in campo con gli stessi tipi d'attacco valgono meno */
+    const dF=field.filter(x=>x.sl.role==="DPS");for(let i=0;i<dF.length;i++)for(let j=i+1;j<dF.length;j++)v-=2*dF[i].atk.filter(t=>dF[j].atk.includes(t)).length;
+    /* TRATTI */
+    field.forEach(x=>{const at=x.a.attr,r=x.sl.role;
+      if(r==="DPS"&&at==="Furor")v+=1.5;else if(r==="DPS"&&(at==="Sereum"||at==="Horrens"))v+=1;else if(r==="DPS"&&at==="Mestus")v+=0.8;
+      if(at==="Felicis"&&r!=="DPS")v+=N.heal?1.5:3;if(at==="Mestus"&&r==="Support"&&x.atk.length)v+=0.8});
+    v+=0.8*new Set(field.map(x=>x.a.attr)).size;
+    /* SINERGIE: abilita' che danno una debolezza + compagni che usano quel tipo, compagni consigliati, Sincronia */
+    M.forEach(x=>{const wt=AB_WEAK[x.sl.ab];if(wt)M.forEach(y=>{if(y!==x&&y.atk.includes(wt))v+=1.5})});
+    M.forEach(x=>M.forEach(y=>{if(x!==y&&(x.a.mates||[]).some(m=>m.id===y.a.id))v+=0.8}));
+    const syn=synPick(field);if(syn)v+=syn.v/12;
     if(!FM){if(M.filter(x=>x.a.leg).length>2)v-=50}
-    else{const L=M.filter(x=>x.a.leg).length,S=M.filter(x=>isStarter(x.a)).length,full6=M.length===6,tl=fmt==="leg1"?1:fmt==="leg2"?2:null;
+    else{const L=M.filter(x=>x.a.leg).length,S=M.filter(x=>isStarter(x.a)).length,tl=fmt==="leg1"?1:fmt==="leg2"?2:null;
       if(tl!=null){v+=10*Math.min(L,tl);if(L>tl)v-=60*(L-tl);if(full6&&L<tl)v-=60*(tl-L)}
       if(fmt==="starter"){v+=10*Math.min(S,1);if(S>1)v-=60*(S-1);if(full6&&S<1)v-=60}
       if(fmt==="std"&&S>1)v-=60*(S-1)}
-    M.forEach(x=>M.forEach(y=>{if(x!==y&&(x.a.mates||[]).some(m=>m.id===y.a.id))v+=1.5}));
-    const syn=synPick(field);if(syn)v+=syn.v/12;
     return v}
-  let beam=[{st:team.map((sl,i)=>sl?{a:BYID[sl.id],sl,user:true}:null),sp:new Set(have.map(x=>x.a.name))}];
+  const user0=team.map(sl=>sl?{a:BYID[sl.id],sl,user:true,str:slotStrat(sl),atk:slotAtk(sl),cost:spCost(sl)}:null);
+  let beam=[{st:user0,sp:new Set(have.map(x=>x.a.name))}];
   for(const i of empty){const next=[];
     for(const n of beam)for(const c of cands){if(n.sp.has(c.a.name))continue;const st=n.st.slice();st[i]={c};next.push({st,sp:new Set([...n.sp,c.a.name])})}
     next.forEach(n=>n.v=score(n.st));next.sort((x,y)=>y.v-x.v);
-    const seen=new Set();beam=[];for(const n of next){const k=[...n.sp].sort().join()+"|"+n.st.map(x=>x&&x.c?x.c.si:"").join();if(seen.has(k))continue;seen.add(k);beam.push(n);if(beam.length>=25)break}}
-  const b=build(beam[0].st);b.pop();return b.map(x=>x?x.sl:null)}
+    const seen=new Set();beam=[];for(const n of next){const k=[...n.sp].sort().join()+"|"+n.st.map(x=>x&&x.c?x.c.si:"").join();if(seen.has(k))continue;seen.add(k);beam.push(n);if(beam.length>=40)break}}
+  /* scelta finale: una a caso tra le squadre quasi forti come la migliore */
+  const top=beam.filter(n=>n.v>=beam[0].v-2.5);const pick=opt.det?beam[0]:(top[Math.floor(Math.random()*top.length)]||beam[0]);
+  const b=build(pick.st);b.pop();
+  const added=b.filter(x=>x&&!x.user).map(x=>x.a.id);if(added.length&&!opt.det){hist.unshift(added);ls(TBHK,hist.slice(0,4))}
+  autoFill.why=fillWhy(b,covStats,a=>bulk(a)/BULK);
+  return b.map(x=>x?x.sl:null)}
+/* cosa ha (e cosa manca) la squadra */
+function tbNeeds(M,field){const roleIn=r=>M.some(x=>x.sl.role===r);const dpsM=M.filter(x=>x.sl.role==="DPS");
+  const heal=roleIn("Healer"),healAny=heal||M.some(x=>x.sl.role!=="DPS"&&x.str.heal);
+  return{dpsM,heal,healAny,heavy:dpsM.filter(x=>x.cost>=2.5),setupF:field.filter(x=>x.sl.role==="DPS"&&x.str.setup),setupM:dpsM.filter(x=>x.str.setup),
+    redirF:field.filter(x=>x.str.redir),redirM:M.filter(x=>x.str.redir),engM:M.filter(x=>x.sl.role!=="DPS"&&x.str.engine),sup:roleIn("Support"),tank:roleIn("Tank")}}
+/* perche' e' stato scelto ognuno degli animon aggiunti */
+function fillWhy(b,covStats,bulkR){const out=[];const M=b.filter(Boolean);const list=a=>a.map(y=>full(y.a)).join(", ");const pl=(a,s,p)=>a.length>1?p:s;
+  const isRes=(y,t)=>y.a.w.R.includes(t)||y.a.w.I.includes(t)||y.a.w.X.includes(t);
+  b.forEach((x,i)=>{if(!x||x.user)return;const r=[];const others=M.filter(y=>y!==x),role=x.sl.role;
+    const N0=tbNeeds(others,b.slice(0,4).filter(y=>y&&y!==x));
+    if(role==="Healer"&&!N0.heal)r.push(T2("mancava chi cura","the team had no healer"));
+    if(role==="Tank"&&N0.sup&&N0.heal&&!N0.tank)r.push(T2("c'erano già Support e Healer, mancava chi incassa","Support and Healer were there, a damage sponge was missing"));
+    if(role!=="DPS"&&role!=="Tank"&&!M.some(y=>y.sl.role==="Tank")&&bulkR(x.a)>=1.1)r.push(T2("molto robusto (PV e difese alte): regge i colpi al posto del Tank che manca","very bulky (high HP and defences): takes hits in place of the missing Tank"));
+    if(x.str.engine&&role!=="DPS"&&N0.heavy.length)r.push(T2(`motore di SP per ${list(N0.heavy)}, ${pl(N0.heavy,"che spende","che spendono")} molti SP`,`SP engine for ${list(N0.heavy)}, ${pl(N0.heavy,"who spends","who spend")} a lot of SP`));
+    if(x.str.redir&&N0.setupM.length)r.push(T2(`attiratore: protegge il setup di ${list(N0.setupM)}`,`redirector: protects ${list(N0.setupM)} while setting up`));
+    if(role==="DPS"&&x.str.setup&&N0.redirM.length)r.push(T2(`fa setup protetto ${pl(N0.redirM,"dall'attiratore","dagli attiratori")} ${list(N0.redirM)}`,`sets up behind ${pl(N0.redirM,"redirector","redirectors")} ${list(N0.redirM)}`));
+    const cov0=new Set();others.forEach(y=>y.atk.forEach(t=>cov0.add(t)));const nt=x.atk.filter(t=>!cov0.has(t));
+    if(nt.length){const d=Math.round(100*(covStats(new Set([...cov0,...x.atk])).hit-covStats(cov0).hit));
+      r.push(T2(`porta attacchi ${nt.map(tn).join(", ")}${d>=3?` (+${d}% di avversari colpiti in superefficace)`:""}`,`adds ${nt.map(tn).join(", ")} attacks${d>=3?` (+${d}% of opponents hit super effectively)`:""}`))}
+    const holes=TYPES.filter(t=>{let n=0;others.forEach(y=>{if(y.a.w.W.includes(t))n--;else if(isRes(y,t))n++});return n<0&&isRes(x,t)});
+    if(holes.length)r.push(T2(`resiste a ${holes.map(tn).join(", ")}, punti deboli della squadra`,`resists ${holes.map(tn).join(", ")}, the team's weak spots`));
+    if(x.str.speed&&!others.some(y=>y.str.speed))r.push(T2("controllo dell'Agilità: rallenta gli avversari","speed control: slows the opponents"));
+    if(role!=="DPS"&&bulkR(x.a)>=1.1&&(x.a.w.R.length+x.a.w.I.length+x.a.w.X.length)>=4&&!others.some(y=>y.sl.role!=="DPS"&&bulkR(y.a)>=1.1&&(y.a.w.R.length+y.a.w.I.length+y.a.w.X.length)>=4))r.push(T2("spina dorsale: robusto e resiste a molti tipi","defensive backbone: bulky and resists many types"));
+    const at=x.a.attr;if(i<4){if(at==="Felicis"&&role!=="DPS")r.push(T2("Tratto Felicis: cura la squadra a ogni colpo","Felicis Trait: heals the team with every hit"));
+      else if(role==="DPS"&&at==="Furor")r.push(T2("Tratto Furor: danni ×1,31","Furor Trait: ×1.31 damage"));
+      else if(role==="DPS"&&at==="Mestus")r.push(T2("Tratto Mestus: danno extra contro chi ha tanti PV","Mestus Trait: extra damage against bulky targets"))}
+    const wt=AB_WEAK[x.sl.ab];if(wt){const u=others.filter(y=>y.atk.includes(wt));if(u.length)r.push(T2(`la sua abilità rende deboli al tipo ${tn(wt)}: ${pl(u,"lo sfrutta","lo sfruttano")} ${list(u)}`,`its ability adds a ${tn(wt)} weakness for ${list(u)}`))}
+    const us=others.filter(y=>AB_WEAK[y.sl.ab]&&x.atk.includes(AB_WEAK[y.sl.ab]));if(us.length)r.push(T2(`sfrutta la debolezza data da ${list(us)}`,`exploits the weakness added by ${list(us)}`));
+    const mt=others.filter(y=>(x.a.mates||[]).some(m=>m.id===y.a.id)||(y.a.mates||[]).some(m=>m.id===x.a.id));
+    if(mt.length)r.push(T2(`si coprono a vicenda con ${list(mt)}`,`covers weaknesses with ${list(mt)}`));
+    out.push({i,name:full(x.a),role,why:r.slice(0,4)})});
+  return out}
 function pageBuilder(){
   return `<div class="ph"><div><h1>${L().tbH}</h1><p>${T2("6 slot liberi: scegli l'animon, poi parti da un set pronto o costruiscilo tu (abilità, strumento, 5 mosse, punti). A destra SP per turno, ruoli, difesa e copertura. I primi 4 slot sono quelli che entrano in campo.","6 free slots: pick an Animon, then start from a ready set or build it yourself (ability, item, 5 moves, points). On the right: SP per turn, roles, defence and coverage. The first 4 slots are the ones that start on the field.")}</p></div></div>
   <div class="tbbar"><div class="tbmy"><select id="tbmysel" aria-label="${T2("Le mie squadre","My teams")}"></select><button class="btn ghost" id="tbmyload">${T2("Carica","Load")}</button><button class="btn ghost" id="tbmysave">${T2("Salva","Save")}</button><button class="btn ghost" id="tbmydel">${T2("Elimina","Delete")}</button></div>
@@ -737,7 +833,8 @@ function bindBuilder(){
     const SN=STRUCT_NEED[mode];let ok=true;
     if(SN){const field=team.slice(0,4).map(sl=>sl?{sl,a:BYID[sl.id]}:null).filter(Boolean);ok=field.filter(SN.who).length>=SN.n&&(!SN.who2||field.filter(SN.who2).length>=SN.n2)}
     const nm=TBMODES.find(x=>x[0]===mode);
-    m.className=ok?"ok":"wa";m.textContent=T2("Aggiunti: ","Added: ")+added.join(", ")+(SN?(ok?T2(` (struttura ${nm[1]}).`,` (${nm[2]} structure).`):T2(`. Con gli animon già scelti non si riesce a fare una vera ${nm[1]}: prova a togliere o spostare qualcuno.`,`. With the Animon already chosen a real ${nm[2]} is not possible: try removing or moving someone.`)):".")+(()=>{const pr=fmtProblem(fmt,team.filter(Boolean).map(s=>BYID[s.id]));if(!FMT_OK[fmt])return"";if(pr){ok=false;m.className="wa";return T2(` Formato ${CATN.it[fmt]} non rispettato (${pr}): togli o cambia gli animon che non ci stanno.`,` ${CATN.en[fmt]} format not met (${pr}): remove or change the Animon that do not fit.`)}return T2(` Formato: ${CATN.it[fmt]}.`,` Format: ${CATN.en[fmt]}.`)})()+T2(" Puoi cambiarli, oppure togliere quelli che non vuoi e premere di nuovo."," You can change them, or remove the ones you don't want and press again.")};
+    m.className=ok?"ok":"wa";m.textContent=T2("Aggiunti: ","Added: ")+added.join(", ")+(SN?(ok?T2(` (struttura ${nm[1]}).`,` (${nm[2]} structure).`):T2(`. Con gli animon già scelti non si riesce a fare una vera ${nm[1]}: prova a togliere o spostare qualcuno.`,`. With the Animon already chosen a real ${nm[2]} is not possible: try removing or moving someone.`)):".")+(()=>{const pr=fmtProblem(fmt,team.filter(Boolean).map(s=>BYID[s.id]));if(!FMT_OK[fmt])return"";if(pr){ok=false;m.className="wa";return T2(` Formato ${CATN.it[fmt]} non rispettato (${pr}): togli o cambia gli animon che non ci stanno.`,` ${CATN.en[fmt]} format not met (${pr}): remove or change the Animon that do not fit.`)}return T2(` Formato: ${CATN.it[fmt]}.`,` Format: ${CATN.en[fmt]}.`)})()+T2(" Puoi cambiarli, oppure togliere quelli che non vuoi e premere di nuovo."," You can change them, or remove the ones you don't want and press again.");
+    const W=autoFill.why||[];if(W.length)m.innerHTML=esc(m.textContent)+`<ul class="tbwhy">`+W.map(w=>`<li><b>${esc(w.name)}</b> <span class="role" style="background:${MCOL[w.role]}">${w.role}</span>${w.why.length?" "+esc(w.why.join(" · ")):""}</li>`).join("")+`</ul>`};
   $("#tbmysave").onclick=()=>{const my=ls(MYK)||[];const name=(team.filter(Boolean).map(s=>BYID[s.id].name).join(" / ")||"—")+" · "+new Date().toLocaleDateString();my.unshift({name,team});ls(MYK,my.slice(0,30));drawMy()};
   $("#tbmyload").onclick=()=>{const k=$("#tbmysel").value;if(k==="")return;const my=ls(MYK)||[];if(!my[+k])return;team=my[+k].team.map(s=>s&&BYID[s.id]?s:null);while(team.length<6)team.push(null);save();drawSlots()};
   $("#tbmydel").onclick=()=>{const k=$("#tbmysel").value;if(k==="")return;const my=ls(MYK)||[];my.splice(+k,1);ls(MYK,my);drawMy()};
@@ -881,7 +978,7 @@ function render(keepScroll){
 document.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click",()=>{LANG=b.dataset.lang;try{localStorage.setItem("apvp-lang",LANG)}catch(e){}render(true)}));
 async function boot(){
   drawNav("tier");
-  try{D=await (await fetch("data.json?v=15",{cache:"no-cache"})).json()}catch(e){$("#app").innerHTML=`<div class="empty">${L().loadErr}</div>`;return}
+  try{D=await (await fetch("data.json?v=16",{cache:"no-cache"})).json()}catch(e){$("#app").innerHTML=`<div class="empty">${L().loadErr}</div>`;return}
   D.animon.forEach(a=>BYID[a.id]=a);
   window.addEventListener("hashchange",()=>{render(false);try{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:location.pathname+location.hash})}catch(e){}});render(false);
 }
